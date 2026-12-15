@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import {
   ArrowUpRight,
   ArrowDown,
@@ -28,10 +28,7 @@ import { useCustomization } from '../context/CustomizationContext.tsx';
 import { SEOHead } from '../components/SEOHead.tsx';
 import { HeroEmojiActionWidget } from '../components/HeroEmojiActionWidget.tsx';
 import { RecentWorksSection } from '../components/RecentWorksSection.tsx';
-
-const CyberBreakout = lazy(() =>
-  import('../components/CyberBreakout.tsx').then((m) => ({ default: m.CyberBreakout }))
-);
+import { CyberBreakout } from '../components/CyberBreakout.tsx';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -641,9 +638,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* ===================== CYBER BREAKOUT ARCADE SECTION ===================== */}
-      <Suspense fallback={<div className="py-24" />}>
-        <CyberBreakout />
-      </Suspense>
+      <CyberBreakout />
 
       {/* ===================== FAQ PREVIEW SECTION ===================== */}
       <section

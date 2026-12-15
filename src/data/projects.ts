@@ -325,6 +325,7 @@ export const MY_WORKS: BuiltWorkItem[] = [
     frontImage: '/images/work-hammad-front.png',
     imageAlt:
       'Front design screenshot of Hammad Patel Electronics & Communication Engineering Portfolio website built by Saad M',
+    liveUrl: 'https://hammadpatel.vercel.app',
     briefDescription:
       'A dark-mode cyber telemetry portfolio engineered for final-year ECE undergraduate Hammad Patel (GEC Bharuch), featuring a built-in Live Signal Lab, IIT Bombay CircuitJS & eSim showcase, and instant PDF CV download.',
     summary:
@@ -475,6 +476,7 @@ export const MY_WORKS: BuiltWorkItem[] = [
       'IIT Bombay CircuitJS & eSim Internship Showcase',
       'Academic Coursework & Skills Matrix',
       'One-Click PDF CV & WhatsApp Recruiter Flow',
+      'Live Vercel Production Deployment (hammadpatel.vercel.app)',
     ],
     accentColor: '#00F0FF',
   },
@@ -492,6 +494,7 @@ export const MY_WORKS: BuiltWorkItem[] = [
     frontImage: '/images/work-owais-front.png',
     imageAlt:
       'Front design screenshot of Bhola Mohammed Owais Artificial Intelligence and Data Science Portfolio website built by Saad M',
+    liveUrl: 'https://owaisdashboard.vercel.app',
     briefDescription:
       'A crisp light-mode editorial research portfolio built for B.Tech CSE (AI) engineer Bhola Mohammed Owais (Parul University, 7.57 CGPA), spotlighting his 99.4% PII-masking Financial RAG system, 468-pt Face Mesh pipeline, and Interactive Data Lab.',
     summary:
@@ -641,6 +644,7 @@ export const MY_WORKS: BuiltWorkItem[] = [
       'Interactive Data Lab Showcase Module',
       'Parul University & NPTEL Academic Credentials Section',
       'Recruiter-Ready Resume & Contact Flow',
+      'Live Vercel Production Deployment (owaisdashboard.vercel.app)',
     ],
     accentColor: '#2563EB',
   },

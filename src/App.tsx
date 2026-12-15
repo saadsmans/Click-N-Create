@@ -19,23 +19,89 @@ import { LivePreviewBar } from './components/LivePreviewBar.tsx';
 // Eager initial landing page; code-split secondary routes & heavy modals for instant first paint
 import { HomePage } from './pages/HomePage.tsx';
 
-const ServicesPage = lazy(() => import('./pages/ServicesPage.tsx').then((m) => ({ default: m.ServicesPage })));
-const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage.tsx').then((m) => ({ default: m.ServiceDetailPage })));
-const MyWorksPage = lazy(() => import('./pages/MyWorksPage.tsx').then((m) => ({ default: m.MyWorksPage })));
-const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage.tsx').then((m) => ({ default: m.ProjectDetailPage })));
-const PortfolioPage = lazy(() => import('./pages/PortfolioPage.tsx').then((m) => ({ default: m.PortfolioPage })));
-const AboutPage = lazy(() => import('./pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage })));
-const PricingPage = lazy(() => import('./pages/PricingPage.tsx').then((m) => ({ default: m.PricingPage })));
-const ProcessPage = lazy(() => import('./pages/ProcessPage.tsx').then((m) => ({ default: m.ProcessPage })));
-const FAQPage = lazy(() => import('./pages/FAQPage.tsx').then((m) => ({ default: m.FAQPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage.tsx').then((m) => ({ default: m.ContactPage })));
-const EstimatorPage = lazy(() => import('./pages/EstimatorPage.tsx').then((m) => ({ default: m.EstimatorPage })));
-const StandardsPage = lazy(() => import('./pages/StandardsPage.tsx').then((m) => ({ default: m.StandardsPage })));
-const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage.tsx').then((m) => ({ default: m.PrivacyPolicyPage })));
-const TermsPage = lazy(() => import('./pages/TermsPage.tsx').then((m) => ({ default: m.TermsPage })));
-const AdminPage = lazy(() => import('./pages/AdminPage.tsx').then((m) => ({ default: m.AdminPage })));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage.tsx').then((m) => ({ default: m.NotFoundPage })));
-const ThemeStudioModal = lazy(() => import('./components/ThemeStudioModal.tsx').then((m) => ({ default: m.ThemeStudioModal })));
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  loader: () => Promise<{ default: T }>,
+  retries = 2
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    let lastError: unknown;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        return await loader();
+      } catch (err) {
+        lastError = err;
+        if (attempt < retries) {
+          await new Promise((resolve) => window.setTimeout(resolve, 350 * (attempt + 1)));
+        }
+      }
+    }
+    throw lastError;
+  });
+}
+
+class ChunkErrorBoundary extends React.Component<
+  { children: React.ReactNode; resetKey: string },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode; resetKey: string }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.hasError) {
+      this.setState({ hasError: false });
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[60vh] flex flex-col items-center justify-center px-6 py-24 text-center">
+          <p className="text-sm font-mono uppercase tracking-widest text-cyan-600 dark:text-[#00F0FF] mb-2">
+            Connection Interrupted
+          </p>
+          <h2 className="text-2xl font-display font-bold mb-3">
+            Could not load this page module
+          </h2>
+          <p className="text-sm opacity-75 max-w-md mb-6">
+            A temporary network hiccup prevented loading the page chunk. Click below to reload cleanly.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-[#00F0FF] text-white dark:text-slate-950 font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            Reload Page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const ServicesPage = lazyWithRetry(() => import('./pages/ServicesPage.tsx').then((m) => ({ default: m.ServicesPage })));
+const ServiceDetailPage = lazyWithRetry(() => import('./pages/ServiceDetailPage.tsx').then((m) => ({ default: m.ServiceDetailPage })));
+const MyWorksPage = lazyWithRetry(() => import('./pages/MyWorksPage.tsx').then((m) => ({ default: m.MyWorksPage })));
+const ProjectDetailPage = lazyWithRetry(() => import('./pages/ProjectDetailPage.tsx').then((m) => ({ default: m.ProjectDetailPage })));
+const PortfolioPage = lazyWithRetry(() => import('./pages/PortfolioPage.tsx').then((m) => ({ default: m.PortfolioPage })));
+const AboutPage = lazyWithRetry(() => import('./pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage })));
+const PricingPage = lazyWithRetry(() => import('./pages/PricingPage.tsx').then((m) => ({ default: m.PricingPage })));
+const ProcessPage = lazyWithRetry(() => import('./pages/ProcessPage.tsx').then((m) => ({ default: m.ProcessPage })));
+const FAQPage = lazyWithRetry(() => import('./pages/FAQPage.tsx').then((m) => ({ default: m.FAQPage })));
+const ContactPage = lazyWithRetry(() => import('./pages/ContactPage.tsx').then((m) => ({ default: m.ContactPage })));
+const EstimatorPage = lazyWithRetry(() => import('./pages/EstimatorPage.tsx').then((m) => ({ default: m.EstimatorPage })));
+const StandardsPage = lazyWithRetry(() => import('./pages/StandardsPage.tsx').then((m) => ({ default: m.StandardsPage })));
+const PrivacyPolicyPage = lazyWithRetry(() => import('./pages/PrivacyPolicyPage.tsx').then((m) => ({ default: m.PrivacyPolicyPage })));
+const TermsPage = lazyWithRetry(() => import('./pages/TermsPage.tsx').then((m) => ({ default: m.TermsPage })));
+const AdminPage = lazyWithRetry(() => import('./pages/AdminPage.tsx').then((m) => ({ default: m.AdminPage })));
+const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage.tsx').then((m) => ({ default: m.NotFoundPage })));
+const ThemeStudioModal = lazyWithRetry(() => import('./components/ThemeStudioModal.tsx').then((m) => ({ default: m.ThemeStudioModal })));
 
 function normalizePath(rawPath: string): string {
   if (!rawPath) return '/';
@@ -246,17 +312,19 @@ function AppContent() {
 
       {/* Main Page Viewport with Crisp GPU-Composited Page Transitions */}
       <main className="flex-1 w-full max-w-full overflow-x-clip relative">
-        <Suspense fallback={<PageChunkFallback />}>
-          <motion.div
-            key={currentPath}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full"
-          >
-            {renderCurrentPage()}
-          </motion.div>
-        </Suspense>
+        <ChunkErrorBoundary resetKey={currentPath}>
+          <Suspense fallback={<PageChunkFallback />}>
+            <motion.div
+              key={currentPath}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full"
+            >
+              {renderCurrentPage()}
+            </motion.div>
+          </Suspense>
+        </ChunkErrorBoundary>
       </main>
 
       {/* Footer */}
