@@ -15,21 +15,20 @@ export interface SEOHeadProps {
 }
 
 const DEFAULT_KEYWORDS = [
-  'freelance web developer UK',
   'Click N Create',
+  'Saad M',
   'clickncreate.co.uk',
-  'Saad M developer',
-  'hire freelance web developer',
-  'custom website design UK',
-  'React TypeScript developer UK',
+  'freelance web developer UK',
+  'independent web developer',
+  'custom website design',
+  'React TypeScript freelance developer',
   'WordPress developer UK',
   'Shopify ecommerce developer',
-  'affordable web developer £35/hr',
+  'transparent web development £35/hr',
   'high speed website optimization',
-  'custom web applications UK',
+  'custom web applications',
   'interactive price calculator',
-  'freelance UI UX designer',
-  'front end developer London UK'
+  'UI UX freelance designer'
 ];
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
@@ -50,7 +49,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   const effectiveDesc = pageOverride?.description || defaultDesc;
   const effectiveKeywords = pageOverride?.keywords && pageOverride.keywords.length > 0 ? pageOverride.keywords : keywords;
 
-  const fullTitle = effectiveTitle.includes('Click N Create') ? effectiveTitle : `${effectiveTitle} | Click N Create — Saad M`;
+  const fullTitle = effectiveTitle.includes('Click N Create') ? effectiveTitle : `${effectiveTitle} | Click N Create`;
   const combinedKeywords = Array.from(new Set([...effectiveKeywords, ...DEFAULT_KEYWORDS])).join(', ');
   
   const siteDomain = 'https://clickncreate.co.uk';
@@ -137,20 +136,20 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
       {/* OpenGraph / Facebook / LinkedIn / WhatsApp */}
       <meta property="og:type" content={ogType} />
-      <meta property="og:site_name" content="Click N Create | Saad M — Freelance Web Developer" />
+      <meta property="og:site_name" content="Click N Create" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={effectiveDesc} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={fullOgImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Click N Create — Freelance Web Developer Saad M" />
+      <meta property="og:image:alt" content="Click N Create — Saad M Freelance Web Developer & Designer" />
       <meta property="og:locale" content="en_GB" />
 
       {/* Twitter / X */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content="@ClickNCreate" />
-      <meta name="twitter:creator" content="@ClickNCreate" />
+      <meta name="twitter:creator" content="@saads_125" />
       <meta name="twitter:url" content={canonicalUrl} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={effectiveDesc} />

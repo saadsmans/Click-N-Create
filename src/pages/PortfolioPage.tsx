@@ -1,769 +1,554 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { jsPDF } from 'jspdf';
 import {
-  Download,
-  FileText,
-  Briefcase,
-  GraduationCap,
-  Code2,
-  Cpu,
+  Sparkles,
+  MapPin,
   Mail,
   Phone,
-  MapPin,
-  Sparkles,
-  CheckCircle2,
+  Download,
+  FileText,
   MessageSquare,
-  Eye,
+  Briefcase,
+  Settings,
+  GraduationCap,
+  CheckCircle2,
+  ArrowRight,
+  ExternalLink,
+  Code2,
+  Cpu,
+  Globe,
+  Maximize2,
   X,
-  Languages,
-  Award,
-  ArrowUpRight,
-  UserCheck,
-  Printer,
+  Instagram,
+  Linkedin,
 } from 'lucide-react';
-import { SAAD_PORTFOLIO } from '../data/portfolio.ts';
-import { ENGINEERING_COURSEWORK_MODULES, WORK_ARCHITECTURAL_SPECS } from '../data/websiteContent.ts';
-import { ClickNCreateLogo } from '../components/ClickNCreateLogo.tsx';
-import { SaadPortrait } from '../components/SaadPortrait.tsx';
-import { useTheme } from '../context/ThemeContext.tsx';
-import { SITE_CONFIG } from '../data/site.ts';
 import { SEOHead } from '../components/SEOHead.tsx';
+import { MY_WORKS, BuiltWorkItem } from '../data/projects.ts';
+import { SITE_CONFIG } from '../data/site.ts';
+import { ENGINEERING_COURSEWORK_MODULES, PORTFOLIO_LAUNCH_CHECKLIST } from '../data/websiteContent.ts';
 
 interface PortfolioPageProps {
   onNavigate: (path: string) => void;
 }
 
-// Project visual card helper that never breaks
-const ProjectVisualCard: React.FC<{ projectId: string; title: string; category: string; liveUrl?: string }> = ({
-  projectId,
-  title,
-  category,
-  liveUrl,
-}) => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
+type PortfolioTab = 'projects' | 'cv' | 'skills';
 
-  if (projectId === 'owais-academic-portfolio') {
-    return (
-      <div
-        className={`w-full aspect-video rounded-2xl border p-3.5 sm:p-5 flex flex-col justify-between relative overflow-hidden transition-all group ${
-          isDark
-            ? 'border-[#2B303D] bg-gradient-to-br from-[#161922] via-[#12151C] to-[#0D0F14] shadow-[0_15px_35px_rgba(0,0,0,0.45)]'
-            : 'border-[#E6E2D8] bg-gradient-to-br from-[#FBF9F5] via-white to-[#F4F0E7] shadow-sm'
-        }`}
-      >
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none bg-[#38BDF8]" />
-        <div className="absolute -bottom-10 -left-10 w-44 h-44 rounded-full blur-3xl opacity-15 pointer-events-none bg-[#10B981]" />
-
-        {/* Browser Top Window Bar */}
-        <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 relative z-10">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/85 shadow-xs" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/85 shadow-xs" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/85 shadow-xs" />
-            <div className={`ml-2 px-2.5 py-0.5 rounded-md font-mono text-[10px] flex items-center gap-1.5 ${
-              isDark ? 'bg-white/10 text-[#BAE6FD]' : 'bg-[#F3E9DC] text-[#1E40AF]'
-            }`}>
-              <span className="opacity-65">https://</span>
-              <span className="font-bold">owaisdashboard.vercel.app</span>
-            </div>
-          </div>
-
-          <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md border font-bold flex items-center gap-1.5 ${
-            isDark
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-              : 'border-emerald-600/30 bg-emerald-50 text-emerald-700'
-          }`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span>LIVE CLIENT WORK</span>
-          </span>
-        </div>
-
-        {/* Dashboard Preview Cards Layout */}
-        <div className="my-auto py-2 relative z-10 space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 shadow-sm ${
-                isDark
-                  ? 'bg-[#38BDF8]/15 border-[#38BDF8]/35 text-[#BAE6FD]'
-                  : 'bg-[#F3E9DC] border-[#38BDF8]/40 text-[#1D4ED8]'
-              }`}>
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className={`font-display font-black text-sm sm:text-base leading-tight ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                  Owais <span className={isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}>Portfolio &amp; Dashboard</span>
-                </h4>
-                <span className={`text-[10px] font-mono block ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                  Academic Trajectory &amp; Technical Skills
-                </span>
-              </div>
-            </div>
-
-            <div className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-mono ${
-              isDark ? 'border-white/10 bg-white/5 text-[#94A3B8]' : 'border-[#E6E2D8] bg-[#F3F6FA] text-[#475569]'
-            }`}>
-              <Sparkles className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-              <span>Full Academic Records</span>
-            </div>
-          </div>
-
-          {/* Mini Dashboard Widgets */}
-          <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[10px]">
-            <div className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'border-[#38BDF8]/25 bg-[#38BDF8]/5 text-[#BAE6FD]' : 'border-[#38BDF8]/30 bg-[#FBF7F1] text-[#1E40AF]'
-            }`}>
-              <span className={`text-[9px] uppercase ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Education</span>
-              <span className="font-bold truncate">Academic Record</span>
-            </div>
-            <div className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'border-white/10 bg-white/5 text-[#F1F5F9]' : 'border-[#E6E2D8] bg-[#F3F6FA] text-[#0F172A]'
-            }`}>
-              <span className={`text-[9px] uppercase ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Skills Matrix</span>
-              <span className="font-bold truncate">Tech &amp; Soft Skills</span>
-            </div>
-            <div className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'border-emerald-500/25 bg-emerald-500/5 text-emerald-400' : 'border-emerald-600/25 bg-emerald-50 text-emerald-700'
-            }`}>
-              <span className={`text-[9px] uppercase ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Hosting</span>
-              <span className="font-bold truncate">Vercel Edge</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Bar with Live Site Link */}
-        <div className={`flex items-center justify-between text-[11px] font-mono border-t pt-2 relative z-10 ${
-          isDark ? 'border-white/10 text-[#94A3B8]' : 'border-black/10 text-[#475569]'
-        }`}>
-          <span className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Built &amp; Delivered by Saad M</span>
-          </span>
-          <a
-            href="https://owaisdashboard.vercel.app"
-            target="_blank"
-            rel="noreferrer"
-            className={`flex items-center gap-1 font-bold hover:underline ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}
-          >
-            <span>owaisdashboard.vercel.app</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
-        </div>
-      </div>
-    );
-  }
-
-  if (projectId === 'hammad-patel-portfolio') {
-    return (
-      <div
-        className={`w-full aspect-video rounded-2xl border p-3.5 sm:p-5 flex flex-col justify-between relative overflow-hidden transition-all group ${
-          isDark
-            ? 'border-[#2B303D] bg-gradient-to-br from-[#171923] via-[#12151C] to-[#0D0F14] shadow-[0_15px_35px_rgba(0,0,0,0.45)]'
-            : 'border-[#E6E2D8] bg-gradient-to-br from-[#FBF9F5] via-white to-[#F4F0E7] shadow-sm'
-        }`}
-      >
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none bg-[#38BDF8]" />
-        <div className="absolute -bottom-10 -left-10 w-44 h-44 rounded-full blur-3xl opacity-15 pointer-events-none bg-[#0EA5E9]" />
-
-        {/* Browser Top Window Bar */}
-        <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 relative z-10">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/85 shadow-xs" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/85 shadow-xs" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/85 shadow-xs" />
-            <div className={`ml-2 px-2.5 py-0.5 rounded-md font-mono text-[10px] flex items-center gap-1.5 ${
-              isDark ? 'bg-white/10 text-[#BAE6FD]' : 'bg-[#F3E9DC] text-[#1E40AF]'
-            }`}>
-              <span className="opacity-65">https://</span>
-              <span className="font-bold">hammadpatel.vercel.app</span>
-            </div>
-          </div>
-
-          <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md border font-bold flex items-center gap-1.5 ${
-            isDark
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-              : 'border-emerald-600/30 bg-emerald-50 text-emerald-700'
-          }`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span>LIVE CLIENT WORK</span>
-          </span>
-        </div>
-
-        {/* Portfolio Preview Cards Layout */}
-        <div className="my-auto py-2 relative z-10 space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 shadow-sm ${
-                isDark
-                  ? 'bg-[#38BDF8]/15 border-[#38BDF8]/35 text-[#BAE6FD]'
-                  : 'bg-[#F3E9DC] border-[#38BDF8]/40 text-[#1D4ED8]'
-              }`}>
-                <Cpu className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className={`font-display font-black text-sm sm:text-base leading-tight ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                  Hammad Patel <span className={isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}>ECE Virtual Lab</span>
-                </h4>
-                <span className={`text-[10px] font-mono block ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                  Interactive ECE Field Lab Studio &amp; Portfolio
-                </span>
-              </div>
-            </div>
-
-            <div className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-mono ${
-              isDark ? 'border-white/10 bg-white/5 text-[#94A3B8]' : 'border-[#E6E2D8] bg-[#F3F6FA] text-[#475569]'
-            }`}>
-              <Sparkles className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-              <span>Full ECE Studies Lab</span>
-            </div>
-          </div>
-
-          {/* Mini Portfolio Widgets */}
-          <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[10px]">
-            <div className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'border-[#38BDF8]/25 bg-[#38BDF8]/5 text-[#BAE6FD]' : 'border-[#38BDF8]/30 bg-[#FBF7F1] text-[#1E40AF]'
-            }`}>
-              <span className={`text-[9px] uppercase ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Virtual Lab</span>
-              <span className="font-bold truncate">ECE Field Studio</span>
-            </div>
-            <div className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'border-white/10 bg-white/5 text-[#F1F5F9]' : 'border-[#E6E2D8] bg-[#F3F6FA] text-[#0F172A]'
-            }`}>
-              <span className={`text-[9px] uppercase ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Coursework</span>
-              <span className="font-bold truncate">All ECE Topics</span>
-            </div>
-            <div className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'border-emerald-500/25 bg-emerald-500/5 text-emerald-400' : 'border-emerald-600/25 bg-emerald-50 text-emerald-700'
-            }`}>
-              <span className={`text-[9px] uppercase ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Hosting</span>
-              <span className="font-bold truncate">Vercel Edge</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Bar with Live Site Link */}
-        <div className={`flex items-center justify-between text-[11px] font-mono border-t pt-2 relative z-10 ${
-          isDark ? 'border-white/10 text-[#94A3B8]' : 'border-black/10 text-[#475569]'
-        }`}>
-          <span className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Built &amp; Delivered by Saad M</span>
-          </span>
-          <a
-            href="https://hammadpatel.vercel.app"
-            target="_blank"
-            rel="noreferrer"
-            className={`flex items-center gap-1 font-bold hover:underline ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}
-          >
-            <span>hammadpatel.vercel.app</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
-        </div>
-      </div>
-    );
-  }
-
-  if (projectId === 'click-n-create-platform') {
-    return (
-      <div
-        className={`w-full aspect-video rounded-2xl border p-3.5 sm:p-5 flex flex-col justify-between relative overflow-hidden transition-all group ${
-          isDark
-            ? 'border-[#2B303D] bg-gradient-to-br from-[#161922] via-[#12151C] to-[#0D0F14] shadow-[0_15px_35px_rgba(0,0,0,0.45)]'
-            : 'border-[#E6E2D8] bg-gradient-to-br from-[#FBF9F5] via-white to-[#F4F0E7] shadow-sm'
-        }`}
-      >
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none bg-[#38BDF8]" />
-        <div className="absolute -bottom-10 -left-10 w-44 h-44 rounded-full blur-3xl opacity-15 pointer-events-none bg-[#1D4ED8]" />
-
-        {/* Top Window Bar */}
-        <div className="flex items-center justify-between pb-2.5 border-b border-black/10 dark:border-white/10 relative z-10">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/85 shadow-xs" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/85 shadow-xs" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/85 shadow-xs" />
-            <div className={`ml-2 px-2.5 py-0.5 rounded-md font-mono text-[10px] flex items-center gap-1.5 ${
-              isDark ? 'bg-white/10 text-[#BAE6FD]' : 'bg-[#F3E9DC] text-[#1E40AF]'
-            }`}>
-              <span className="opacity-65">https://</span>
-              <span className="font-bold">clickncreate.co.uk</span>
-            </div>
-          </div>
-
-          <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md border font-bold ${
-            isDark
-              ? 'border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#BAE6FD]'
-              : 'border-[#1D4ED8]/35 bg-[#F3E9DC] text-[#1E40AF]'
-          }`}>
-            FLAGSHIP PLATFORM
-          </span>
-        </div>
-
-        {/* Middle Brand Showcase with Click N Create Logo */}
-        <div className="my-auto py-3 relative z-10 flex flex-col items-center justify-center text-center space-y-2">
-          <div className={`p-2.5 rounded-2xl border ${
-            isDark ? 'bg-[#0D0F14]/80 border-white/10' : 'bg-white/90 border-[#E6E2D8] shadow-xs'
-          }`}>
-            <ClickNCreateLogo size="md" />
-          </div>
-          <p className={`text-[11px] font-mono ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-            Freelance Web Development &amp; Custom Estimator
-          </p>
-        </div>
-
-        {/* Bottom Status */}
-        <div className={`flex items-center justify-between text-[11px] font-mono border-t pt-2 relative z-10 ${
-          isDark ? 'border-white/10 text-[#94A3B8]' : 'border-black/10 text-[#475569]'
-        }`}>
-          <span className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Founder &amp; Lead Developer · Saad M</span>
-          </span>
-          <span className={`font-bold ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>clickncreate.co.uk</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={`w-full aspect-video rounded-2xl border p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-all ${
-        isDark
-          ? 'border-[#2B303D] bg-gradient-to-br from-[#161922] via-[#12151C] to-[#0D0F14]'
-          : 'border-[#E6E2D8] bg-gradient-to-br from-[#FBF9F5] via-white to-[#F4F0E7]'
-      }`}
-    >
-      <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full blur-3xl opacity-20 pointer-events-none bg-[#38BDF8]" />
-
-      <div className="flex items-center justify-between relative z-10">
-        <div className="flex items-center gap-2">
-          <div className={`p-2 rounded-xl ${isDark ? 'bg-[#38BDF8]/15 text-[#7DD3FC]' : 'bg-[#F3E9DC] text-[#1D4ED8]'}`}>
-            <Code2 className="w-5 h-5" />
-          </div>
-          <span className={`text-[10px] font-mono uppercase tracking-wider ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-            {category}
-          </span>
-        </div>
-
-        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md border ${
-          isDark ? 'border-white/10 bg-white/5 text-[#94A3B8]' : 'border-[#E6E2D8] bg-[#F3F6FA] text-[#475569]'
-        }`}>
-          PROD 2026
-        </span>
-      </div>
-
-      <div className="space-y-1 relative z-10 my-auto py-2">
-        <div className={`text-lg font-bold font-display leading-snug ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>{title}</div>
-      </div>
-
-      <div className={`flex items-center justify-between text-[11px] font-mono border-t pt-2 relative z-10 ${
-        isDark ? 'border-white/10 text-[#94A3B8]' : 'border-black/10 text-[#475569]'
-      }`}>
-        <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          <span>Active Architecture</span>
-        </span>
-        <span className="text-xs">Saad M</span>
-      </div>
-    </div>
-  );
-};
+const SKILL_GROUPS = [
+  {
+    title: 'Frontend & Interactive UI',
+    icon: Code2,
+    skills: [
+      { name: 'React 19 & TypeScript', level: 95 },
+      { name: 'Tailwind CSS & Responsive Design', level: 96 },
+      { name: 'Next.js, Framer Motion & GSAP', level: 88 },
+      { name: 'HTML5, CSS3 & Accessibility (WCAG AA)', level: 94 },
+    ],
+  },
+  {
+    title: 'E-Commerce, CMS & Backend',
+    icon: Globe,
+    skills: [
+      { name: 'Shopify & WooCommerce Storefronts', level: 92 },
+      { name: 'WordPress Custom Builds & Elementor', level: 94 },
+      { name: 'Node.js, Express & REST APIs', level: 88 },
+      { name: 'Stripe, PayPal & Cloud Deployment', level: 90 },
+    ],
+  },
+  {
+    title: 'Electronics & Communication Engineering',
+    icon: Cpu,
+    skills: [
+      { name: 'Circuit Simulation (IIT Bombay eSim / CircuitJS)', level: 90 },
+      { name: 'Digital Logic, Signals & Communication Systems', level: 86 },
+      { name: 'Microcontrollers & Embedded C Fundamentals', level: 84 },
+      { name: 'Technical SEO, Performance & Analytics', level: 92 },
+    ],
+  },
+];
 
 export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
+  const [activeTab, setActiveTab] = useState<PortfolioTab>('projects');
+  const [previewWork, setPreviewWork] = useState<BuiltWorkItem | null>(null);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<'projects' | 'resume' | 'skills'>('projects');
-  const [showCvModal, setShowCvModal] = useState<boolean>(false);
-  const [downloading, setDownloading] = useState<boolean>(false);
-
-  const handleDownloadPdf = async () => {
-    setDownloading(true);
+  const handleDownloadCvPdf = () => {
     try {
-      const { generateCvPdf } = await import('../utils/cvPdfGenerator.ts');
-      await generateCvPdf();
-    } catch (e) {
-      console.error('PDF generation error', e);
+      setDownloadingPdf(true);
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      let y = 52;
+
+      const drawFooter = () => {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text(
+          'clickncreate.co.uk  ·  meridianplanner.vercel.app  ·  LinkedIn: Saad M  ·  Instagram: @saads.125',
+          44,
+          pageHeight - 28
+        );
+      };
+
+      const ensureSpace = (needed: number) => {
+        if (y + needed > pageHeight - 54) {
+          drawFooter();
+          doc.addPage();
+          y = 52;
+        }
+      };
+
+      // Header Banner
+      doc.setFillColor(10, 15, 29);
+      doc.rect(0, 0, pageWidth, 120, 'F');
+      doc.setTextColor(0, 240, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text('OFFICIAL CURRICULUM VITAE · CLICK N CREATE', 44, 34);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(26);
+      doc.text('SAAD M', 44, 66);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(203, 213, 225);
+      doc.text('Electronics & Communication Engineer | Independent Freelance Web Developer', 44, 86);
+      doc.setFontSize(9.5);
+      doc.text(
+        'Bharuch, Gujarat, India  |  saadm.clickncreate@gmail.com  |  +91 9265129400 / +44 7927 548123',
+        44,
+        104
+      );
+
+      y = 146;
+      const addSectionHeading = (title: string) => {
+        ensureSpace(44);
+        doc.setTextColor(8, 145, 178);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.text(title.toUpperCase(), 44, y);
+        doc.setDrawColor(226, 232, 240);
+        doc.line(44, y + 6, pageWidth - 44, y + 6);
+        y += 22;
+      };
+
+      // Profile Summary
+      addSectionHeading('Profile Summary');
+      doc.setTextColor(30, 41, 59);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.8);
+      const summaryLines = doc.splitTextToSize(
+        'Electronics & Communication Engineering undergraduate (GEC Bharuch, 2023–2027) and Founder of Click N Create. Specialising in high-speed React & TypeScript web platforms (including Meridian — a 140-country luxury travel & itinerary planner), Shopify & WooCommerce e-commerce stores, interactive engineering portfolios, and clean brand identities for UK, Indian, and worldwide remote clients.',
+        pageWidth - 88
+      );
+      doc.text(summaryLines, 44, y);
+      y += summaryLines.length * 13.5 + 14;
+
+      // Education
+      addSectionHeading('Education & Technical Training');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.text('Bachelor of Engineering (B.E.) — Electronics & Communication Engineering', 44, y);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(71, 85, 105);
+      doc.setFontSize(9.5);
+      doc.text('Government Engineering College (GEC), Bharuch, Gujarat, India  |  2023 – 2027', 44, y + 14);
+      y += 32;
+
+      doc.setTextColor(30, 41, 59);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.text('IIT Bombay Spoken Tutorial — Circuit Simulation & SPICE Training', 44, y);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(71, 85, 105);
+      doc.setFontSize(9.5);
+      doc.text('Hands-on simulation using eSim and CircuitJS for analog & digital circuit verification.', 44, y + 14);
+      y += 32;
+
+      // Freelance Experience
+      addSectionHeading('Experience & Studio Leadership');
+      doc.setTextColor(30, 41, 59);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.text('Founder & Lead Web Developer — Click N Create (clickncreate.co.uk)', 44, y);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(71, 85, 105);
+      doc.setFontSize(9.5);
+      doc.text('UK & Worldwide Remote  |  Standard Rate: £35/hr or Fixed Milestones', 44, y + 14);
+      y += 28;
+
+      const bullets = [
+        'Architected Meridian (meridianplanner.vercel.app), a luxury editorial multi-country travel & itinerary planner covering 140 countries across 7 continents with 2026 cost intelligence, 7-step wizard, compare studio, and 8-category budget splitter.',
+        'Delivered bespoke client websites including Hammad Patel’s ECE Signal Lab Portfolio and Bhola Mohammed Owais’s AI & Data Science Portfolio.',
+        'Engineered sub-second React, TypeScript, Next.js, and WordPress websites with full SEO, Schema.org JSON-LD, and dual dark/light theme systems.',
+        'Built Shopify and WooCommerce e-commerce stores integrating Stripe, Apple Pay, PayPal, and mobile carts.',
+      ];
+      doc.setTextColor(30, 41, 59);
+      bullets.forEach((b) => {
+        const lines = doc.splitTextToSize(`• ${b}`, pageWidth - 96);
+        ensureSpace(lines.length * 13 + 8);
+        doc.text(lines, 50, y);
+        y += lines.length * 13 + 4;
+      });
+      y += 10;
+
+      // Selected Built Websites & Flagship Platforms
+      addSectionHeading('Flagship Platforms & Built Websites');
+      MY_WORKS.forEach((w) => {
+        const titleLine = w.liveUrl
+          ? `${w.title}  (${w.liveUrl.replace(/^https?:\/\//, '')})`
+          : `${w.clientName} — ${w.category}`;
+        const wLines = doc.splitTextToSize(w.summary, pageWidth - 88);
+        const craftCount = w.keyFeaturesCraft ? w.keyFeaturesCraft.length : 0;
+        ensureSpace(26 + wLines.length * 12.5 + (craftCount > 0 ? 40 : 0));
+
+        doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text(titleLine, 44, y);
+        y += 13;
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(71, 85, 105);
+        doc.setFontSize(9.3);
+        doc.text(wLines, 44, y);
+        y += wLines.length * 12.5 + 6;
+
+        if (w.keyFeaturesCraft && w.keyFeaturesCraft.length > 0) {
+          w.keyFeaturesCraft.forEach((feat) => {
+            const fLines = doc.splitTextToSize(`– ${feat.title}: ${feat.detail}`, pageWidth - 100);
+            ensureSpace(fLines.length * 12 + 4);
+            doc.setTextColor(30, 41, 59);
+            doc.setFontSize(8.8);
+            doc.text(fLines, 54, y);
+            y += fLines.length * 11.8 + 3;
+          });
+          y += 6;
+        } else {
+          y += 4;
+        }
+      });
+
+      // Technical Skills
+      addSectionHeading('Core Technical Stack');
+      doc.setTextColor(30, 41, 59);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      const skillsText = doc.splitTextToSize(
+        'Web & Frontend: React 19, TypeScript, JavaScript, Next.js, Tailwind CSS, Playfair Display Editorial Systems, Framer Motion, GSAP, Keyboard-First UX (Cmd+K), Local Persistence & Print Dossiers.  |  Backend & E-Commerce: Node.js, Express, Shopify, WooCommerce, WordPress, Stripe, REST APIs, Cloud DNS/SSL.  |  Engineering: Digital Electronics, Signals & Systems, eSim SPICE, CircuitJS, Embedded C.',
+        pageWidth - 88
+      );
+      ensureSpace(skillsText.length * 13 + 12);
+      doc.text(skillsText, 44, y);
+
+      drawFooter();
+      doc.save('Saad_M_Click_N_Create_CV.pdf');
     } finally {
-      setTimeout(() => setDownloading(false), 800);
+      setDownloadingPdf(false);
+    }
+  };
+
+  const scrollToCv = () => {
+    setActiveTab('cv');
+    const el = document.getElementById('portfolio-tab-content');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
-    <div className="pt-28 pb-24 md:pt-36 relative overflow-x-clip w-full max-w-full">
+    <div className="min-h-screen pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <SEOHead
-        title="Web Developer Portfolio & Case Studies UK | Click N Create — Saad M"
-        description="Explore Saad M's freelance web development portfolio: high-converting React apps, Shopify e-commerce, custom UI design, and live verified client projects."
+        title="Saad M — Official Portfolio & Verified Credentials | Click N Create"
+        description="Official portfolio, verified CV, engineering credentials, and featured websites by Saad M — Electronics & Communication Engineer and Freelance Web Developer at Click N Create."
         canonicalPath="/portfolio"
-        keywords={[
-          'freelance web developer portfolio UK',
-          'Saad M portfolio',
-          'Click N Create portfolio',
-          'clickncreate.co.uk portfolio',
-          'React web developer case studies',
-          'hire front end developer UK',
-          'download CV PDF web developer',
-          'custom e-commerce developer portfolio'
-        ]}
-        schemaJson={{
-          '@context': 'https://schema.org',
-          '@type': 'ProfilePage',
-          mainEntity: {
-            '@type': 'Person',
-            name: 'Saad M',
-            jobTitle: 'Freelance Web Developer & UI Designer',
-            url: 'https://clickncreate.co.uk/about',
-            worksFor: {
-              '@type': 'Organization',
-              name: 'Click N Create',
-              url: 'https://clickncreate.co.uk'
-            },
-            knowsAbout: [
-              'React 19',
-              'TypeScript',
-              'Next.js',
-              'Tailwind CSS',
-              'Shopify Development',
-              'WordPress',
-              'Full-Stack Architecture',
-              'Technical SEO & Core Web Vitals'
-            ]
-          }
-        }}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* ===================== HERO PROFILE BANNER ===================== */}
-        <div
-          className={`rounded-3xl border p-6 sm:p-10 md:p-12 mb-12 relative overflow-hidden backdrop-blur-2xl transition-all duration-300 ${
-            isDark
-              ? 'border-[#252A36] bg-[#0C1222]/95 shadow-[0_20px_60px_rgba(0,0,0,0.65)]'
-              : 'border-[#E6E2D8] bg-white/95 shadow-lg'
-          }`}
-        >
-          {/* Subtle Warm Amber architectural backdrop */}
-          <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[140px] pointer-events-none bg-[#38BDF8]/12" />
-          <div className="absolute bottom-0 left-1/4 w-80 h-80 rounded-full blur-[130px] pointer-events-none bg-[#1D4ED8]/8" />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Hero Profile Content */}
-            <div className="lg:col-span-8 space-y-6">
-              <div>
-                <div
-                  className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-md border text-xs font-mono uppercase tracking-wider mb-3 ${
-                    isDark
-                      ? 'border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#BAE6FD]'
-                      : 'border-[#38BDF8]/40 bg-[#F3E9DC] text-[#1E40AF] font-semibold'
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Official Portfolio &amp; Verified Credentials</span>
-                </div>
+      {/* ===================== HERO CREDENTIALS CARD (Matches Original Spec, Permanent Avatar, NO Camera Button) ===================== */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="relative rounded-3xl p-6 sm:p-10 lg:p-12 bg-white/90 dark:bg-[#0A0F1D]/90 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden mb-10"
+      >
+        {/* Soft background atmospheric accent */}
+        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-purple-500/10 blur-3xl" />
 
-                <h1
-                  className={`text-3xl sm:text-5xl md:text-6xl font-black font-display tracking-tight leading-[1.1] ${
-                    isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'
-                  }`}
-                >
-                  SAAD M
-                </h1>
-
-                <p className={`text-base sm:text-xl font-medium mt-1.5 font-mono ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                  {SAAD_PORTFOLIO.title}
-                </p>
-
-                <p
-                  className={`mt-4 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl ${
-                    isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
-                  }`}
-                >
-                  {SAAD_PORTFOLIO.tagline}
-                </p>
-              </div>
-
-              {/* Contact Meta Badges */}
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-                <div
-                  className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 ${
-                    isDark ? 'border-white/10 bg-white/5 text-[#F1F5F9]' : 'border-[#E6E2D8] bg-[#F3F6FA] text-[#0F172A]'
-                  }`}
-                >
-                  <MapPin className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                  <span>{SAAD_PORTFOLIO.location}</span>
-                </div>
-
-                <a
-                  href={`mailto:${SAAD_PORTFOLIO.email}`}
-                  className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition-colors ${
-                    isDark
-                      ? 'border-white/10 bg-white/5 hover:border-[#38BDF8]/45 text-[#F1F5F9]'
-                      : 'border-[#E6E2D8] bg-[#F3F6FA] hover:border-[#1D4ED8] text-[#0F172A]'
-                  }`}
-                >
-                  <Mail className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                  <span>{SAAD_PORTFOLIO.email}</span>
-                </a>
-
-                <div
-                  className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 ${
-                    isDark ? 'border-white/10 bg-white/5 text-[#F1F5F9]' : 'border-[#E6E2D8] bg-[#F3F6FA] text-[#0F172A]'
-                  }`}
-                >
-                  <Phone className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                  <span>{SAAD_PORTFOLIO.phone} / {SAAD_PORTFOLIO.ukPhone}</span>
-                </div>
-
-                <div
-                  className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 ${
-                    isDark
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-                      : 'border-emerald-600/30 bg-emerald-50 text-emerald-700 font-semibold'
-                  }`}
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span>Open for Worldwide Projects</span>
-                </div>
-              </div>
-
-              {/* Action Buttons (Download CV, View Original, WhatsApp) */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                {/* 1. PDF Download Button */}
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  disabled={downloading}
-                  className="px-6 py-3.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#111318] shadow-[0_8px_22px_rgba(56, 189, 248,0.28)] transition-all cursor-pointer flex items-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>{downloading ? 'Creating PDF...' : 'Download CV (PDF)'}</span>
-                </button>
-
-                {/* 2. View Original CV Document Modal */}
-                <button
-                  type="button"
-                  onClick={() => setShowCvModal(true)}
-                  className={`px-5 py-3.5 rounded-xl border font-mono text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
-                    isDark
-                      ? 'border-white/15 bg-white/5 hover:bg-white/10 text-[#F1F5F9]'
-                      : 'border-[#D6CFC2] bg-white hover:bg-[#F3F6FA] text-[#0F172A] shadow-2xs'
-                  }`}
-                >
-                  <FileText className={`w-4 h-4 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                  <span>View Full CV Document</span>
-                </button>
-
-                {/* 3. WhatsApp Direct Chat */}
-                <a
-                  href={SAAD_PORTFOLIO.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold flex items-center gap-2 transition-colors"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>WhatsApp Saad</span>
-                </a>
-              </div>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Identity, Bio, Meta Chips & Action Buttons */}
+          <div className="lg:col-span-8 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 text-[11px] font-mono font-bold uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5 text-cyan-600 dark:text-[#00F0FF]" />
+              <span>OFFICIAL PORTFOLIO &amp; VERIFIED CREDENTIALS</span>
             </div>
 
-            {/* Permanent Saad Portrait Card */}
-            <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <SaadPortrait size="hero" />
+            <div className="space-y-2">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black uppercase tracking-tight text-slate-950 dark:text-white leading-none">
+                SAAD M
+              </h1>
+              <p className="text-lg sm:text-xl font-semibold text-blue-600 dark:text-[#38BDF8]">
+                Electronics &amp; Communication Engineer | Web Developer
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Engineering modern, high-speed websites and innovative digital solutions with a solid technical foundation.
+            </p>
+
+            {/* Contact & Location Chips */}
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-slate-200">
+                <MapPin className="w-3.5 h-3.5 text-blue-600 dark:text-[#38BDF8]" />
+                <span>Bharuch, Gujarat, India</span>
+              </span>
+
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-blue-600 dark:text-[#38BDF8]" />
+                <span>saadm.clickncreate@gmail.com</span>
+              </a>
+
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-slate-200">
+                <Phone className="w-3.5 h-3.5 text-blue-600 dark:text-[#38BDF8]" />
+                <span>+91 9265129400 / +44 7927 548123</span>
+              </span>
+
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Open for Worldwide Projects</span>
+              </span>
+            </div>
+
+            {/* Action Buttons Row */}
+            <div className="flex flex-wrap items-center gap-3 pt-3">
+              <button
+                type="button"
+                onClick={handleDownloadCvPdf}
+                disabled={downloadingPdf}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-extrabold uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>{downloadingPdf ? 'GENERATING PDF...' : 'DOWNLOAD CV (PDF)'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={scrollToCv}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-100 font-mono text-xs font-bold uppercase tracking-wider hover:border-cyan-500 transition-all cursor-pointer"
+              >
+                <FileText className="w-4 h-4 text-blue-600 dark:text-[#38BDF8]" />
+                <span>VIEW FULL CV DOCUMENT</span>
+              </button>
+
+              <a
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold tracking-wider transition-all"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>WhatsApp Saad</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Permanent Avatar Frame (NO Camera Button) */}
+          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+            <div className="relative w-64 sm:w-72 aspect-[4/5]">
+              {/* Neon Rim Halo */}
+              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-cyan-400/50 via-purple-500/50 to-pink-500/50 blur-xl opacity-75" />
+              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#06060D] border-2 border-slate-900/20 dark:border-white/15 shadow-2xl">
+                <img
+                  src="/assets/aistudio/profile_photo_under_1mb-1_26da4b57.jpg"
+                  alt="Saad M — Electronics & Communication Engineer and Freelance Web Developer"
+                  className="w-full h-full object-cover object-center select-none pointer-events-none"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
+                <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between">
+                  <div>
+                    <div className="text-sm font-display font-bold text-white leading-tight">
+                      Saad M
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 mt-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>Available for Hire</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </motion.section>
 
-        {/* ===================== NAVIGATION TABS ===================== */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-10 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
-          <button
-            type="button"
-            onClick={() => setActiveTab('projects')}
-            className={`px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'projects'
-                ? 'bg-[#38BDF8] text-[#111318] shadow-[0_6px_18px_rgba(56, 189, 248,0.28)]'
-                : isDark
-                ? 'text-[#94A3B8] hover:text-[#F1F5F9] bg-white/5'
-                : 'text-[#475569] hover:text-[#0F172A] bg-[#F3F6FA]'
-            }`}
-          >
-            <Briefcase className="w-4 h-4" />
-            <span>Featured Projects</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('resume')}
-            className={`px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'resume'
-                ? 'bg-[#38BDF8] text-[#111318] shadow-[0_6px_18px_rgba(56, 189, 248,0.28)]'
-                : isDark
-                ? 'text-[#94A3B8] hover:text-[#F1F5F9] bg-white/5'
-                : 'text-[#475569] hover:text-[#0F172A] bg-[#F3F6FA]'
-            }`}
-          >
-            <FileText className="w-4 h-4" />
-            <span>Curriculum Vitae</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('skills')}
-            className={`px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'skills'
-                ? 'bg-[#38BDF8] text-[#111318] shadow-[0_6px_18px_rgba(56, 189, 248,0.28)]'
-                : isDark
-                ? 'text-[#94A3B8] hover:text-[#F1F5F9] bg-white/5'
-                : 'text-[#475569] hover:text-[#0F172A] bg-[#F3F6FA]'
-            }`}
-          >
-            <Cpu className="w-4 h-4" />
-            <span>Skills &amp; Engineering</span>
-          </button>
-        </div>
-
-        {/* ===================== TAB 1: FEATURED PROJECTS ===================== */}
-        {activeTab === 'projects' && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="space-y-8"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {SAAD_PORTFOLIO.projects.map((proj) => (
-                <div
-                  key={proj.id}
-                  className={`rounded-3xl border overflow-hidden p-6 sm:p-8 flex flex-col justify-between transition-all group ${
-                    isDark
-                      ? 'border-[#252A36] bg-[#0C1222]/90 hover:border-[#38BDF8]/45'
-                      : 'border-[#E6E2D8] bg-white hover:border-[#1D4ED8]/60 shadow-sm'
-                  }`}
-                >
-                  <div className="space-y-4">
-                    {/* Reliable, Never-Broken Interactive Visual */}
-                    <ProjectVisualCard
-                      projectId={proj.id}
-                      title={proj.title}
-                      category={proj.category}
-                      liveUrl={proj.liveUrl}
-                    />
-
-                    <div className="flex items-center justify-between pt-2">
-                      <span className={`text-[10px] font-mono uppercase tracking-wider font-bold ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                        {proj.category}
-                      </span>
-                      <span className={`text-xs font-mono ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                        {proj.timeline}
-                      </span>
-                    </div>
-
-                    <h3
-                      className={`text-xl sm:text-2xl font-bold font-display ${
-                        isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'
-                      }`}
-                    >
-                      {proj.title}
-                    </h3>
-
-                    <p
-                      className={`text-xs sm:text-sm leading-relaxed ${
-                        isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
-                      }`}
-                    >
-                      {proj.description}
-                    </p>
-
-                    <div className="space-y-2 pt-1">
-                      <span className={`text-[11px] font-mono uppercase block font-semibold ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                        Key Accomplishments:
-                      </span>
-                      <ul className="space-y-1 text-xs">
-                        {proj.achievements.map((ach, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                            <span className={isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}>
-                              {ach}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-black/[0.08] dark:border-white/[0.08] mt-6 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {proj.tags.map((t, idx) => (
-                        <span
-                          key={idx}
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded-md ${
-                            isDark
-                              ? 'bg-white/5 text-[#94A3B8]'
-                              : 'bg-[#F3F6FA] text-[#475569]'
-                          }`}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    {proj.liveUrl && (
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`inline-flex items-center gap-1.5 text-xs font-mono font-bold hover:underline ${
-                          isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'
-                        }`}
-                      >
-                        <span>Visit Site</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Technical Specs & Live Gallery Callout */}
-            <div
-              className={`p-6 sm:p-8 rounded-3xl border space-y-6 ${
-                isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
+      {/* ===================== TAB NAVIGATION ===================== */}
+      <div
+        id="portfolio-tab-content"
+        className="flex flex-wrap items-center justify-center gap-3 mb-10 scroll-mt-28"
+      >
+        {(
+          [
+            { id: 'projects', label: 'Featured Projects', icon: Briefcase },
+            { id: 'cv', label: 'Curriculum Vitae', icon: FileText },
+            { id: 'skills', label: 'Skills & Engineering', icon: Settings },
+          ] as const
+        ).map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-mono text-xs font-bold tracking-wider transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/25'
+                  : 'bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-cyan-500'
               }`}
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <Icon className="w-4 h-4" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ===================== TAB CONTENT ===================== */}
+      <AnimatePresence mode="wait">
+        {activeTab === 'projects' && (
+          <motion.div
+            key="projects"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+            className="space-y-12"
+          >
+            {/* Live Built Client Websites (with Front Design Previews) */}
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <span className={`text-xs font-mono uppercase tracking-wider font-bold ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                    Architecture Notes
+                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 dark:text-[#00F0FF]">
+                    Live Client Front Designs
                   </span>
-                  <h3 className={`text-xl font-bold font-display mt-0.5 ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                    Engineering Breakdown of Live Client Deliveries
-                  </h3>
+                  <h2 className="text-2xl sm:text-3xl font-display font-black uppercase text-slate-900 dark:text-white mt-1">
+                    SIGNATURE BUILT WEBSITES
+                  </h2>
                 </div>
                 <button
-                  type="button"
                   onClick={() => onNavigate('/my-works')}
-                  className="px-4 py-2 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#111318] font-mono text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-cyan-700 dark:text-[#00F0FF] hover:underline"
                 >
-                  <span>Inspect Live Captures</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>Open Full My Works Page</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {WORK_ARCHITECTURAL_SPECS.map((spec) => (
+              <div className="space-y-7">
+                {MY_WORKS.map((work) => (
                   <div
-                    key={spec.id}
-                    className={`p-5 rounded-2xl border space-y-3 ${
-                      isDark ? 'border-white/10 bg-white/[0.03]' : 'border-[#E6E2D8] bg-[#F8FAFC]'
-                    }`}
+                    key={work.id}
+                    className="rounded-3xl overflow-hidden bg-white dark:bg-[#0A0F1D]/90 border border-slate-200 dark:border-white/10 shadow-xl hover:border-cyan-500/40 transition-colors"
                   >
-                    <div className="flex items-center justify-between text-xs font-mono">
-                      <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>{spec.client}</span>
-                      <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>{spec.deliveryWindow}</span>
+                    <div className="grid grid-cols-1 lg:grid-cols-12">
+                      <div className="relative w-full overflow-hidden bg-slate-950 group lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(`/projects/${work.slug}`)}
+                          className="w-full h-full block cursor-pointer"
+                          aria-label={`Open full project page for ${work.title}`}
+                        >
+                          <img
+                            src={work.frontImage}
+                            alt={work.imageAlt}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewWork(work)}
+                          className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white text-[10px] font-mono font-bold uppercase hover:bg-slate-900 transition-colors cursor-pointer"
+                        >
+                          <Maximize2 className="w-3 h-3 text-[#00F0FF]" />
+                          Preview
+                        </button>
+                      </div>
+                      <div className="p-6 sm:p-7 space-y-4 flex flex-col justify-between lg:col-span-5">
+                        <div className="space-y-2.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                            <span className="font-bold uppercase tracking-wider text-cyan-700 dark:text-[#00F0FF]">
+                              {work.category}
+                            </span>
+                            <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+                              {work.pagesBreakdown.length} Pages
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate(`/projects/${work.slug}`)}
+                            className="text-left cursor-pointer"
+                          >
+                            <h3 className="text-xl sm:text-2xl font-display font-black text-slate-900 dark:text-white hover:text-cyan-700 dark:hover:text-[#00F0FF] transition-colors">
+                              {work.title}
+                            </h3>
+                          </button>
+                          <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                            {work.clientRole}
+                          </p>
+                          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {work.briefDescription}
+                          </p>
+                        </div>
+
+                        <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-white/10">
+                          <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                            {work.techStack.slice(0, 5).join(' · ')}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <button
+                              type="button"
+                              onClick={() => onNavigate(`/projects/${work.slug}`)}
+                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-[#00F0FF] text-white dark:text-slate-950 font-mono text-xs font-extrabold uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+                            >
+                              <span>Full Project Page</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                            {work.liveUrl && (
+                              <a
+                                href={work.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold uppercase tracking-wider hover:border-cyan-500 transition-colors whitespace-nowrap shrink-0"
+                              >
+                                <Globe className="w-3.5 h-3.5 text-sky-500" />
+                                <span>Live Site</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <p className={`text-xs leading-relaxed ${isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}`}>
-                      <strong>Challenge:</strong> {spec.problemSolved}
-                    </p>
-                    <p className={`text-xs leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                      <strong>Solution:</strong> {spec.architectureDecision}
-                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Launch QA Checklist */}
+            <div className="rounded-3xl p-6 sm:p-8 bg-slate-50 dark:bg-[#0A0F1D]/70 border border-slate-200 dark:border-white/10">
+              <h3 className="text-lg font-display font-black uppercase text-slate-900 dark:text-white mb-4">
+                PORTFOLIO &amp; WEBSITE LAUNCH CHECKLIST
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {PORTFOLIO_LAUNCH_CHECKLIST.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
@@ -771,509 +556,301 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
           </motion.div>
         )}
 
-        {/* ===================== TAB 2: FULL CV RESUME DETAILS ===================== */}
-        {activeTab === 'resume' && (
+        {activeTab === 'cv' && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            key="cv"
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="space-y-10"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-3xl p-6 sm:p-10 bg-white dark:bg-[#0A0F1D]/95 border border-slate-200 dark:border-white/10 shadow-2xl space-y-8"
           >
-            {/* Top CV Action Bar */}
-            <div
-              className={`p-6 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4 ${
-                isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-2xs'
-              }`}
-            >
-              <div className="flex items-center gap-4">
-                <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 shrink-0 shadow-md ${
-                  isDark ? 'border-[#38BDF8]/50 bg-[#1A1D25]' : 'border-[#38BDF8]/40 bg-[#F3F6FA]'
-                }`}>
-                  <img
-                    src={SAAD_PORTFOLIO.cvAvatarImage}
-                    alt="Saad M — Official CV Avatar"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <div>
-                  <h3 className={`font-display font-bold text-lg ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>Curriculum Vitae Credentials</h3>
-                  <p className={`text-xs font-mono mt-0.5 ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                    Imported directly from official CV Resume · Saad M
-                  </p>
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-white/10">
+              <div>
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 dark:text-[#00F0FF]">
+                  Verified Curriculum Vitae
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-900 dark:text-white mt-1">
+                  SAAD M — FULL CV DOCUMENT
+                </h2>
               </div>
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  disabled={downloading}
-                  className="px-4 py-2.5 rounded-xl bg-[#38BDF8] text-[#111318] font-mono font-bold text-xs flex items-center gap-2 hover:bg-[#7DD3FC] cursor-pointer shadow-md"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download CV (PDF)</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowCvModal(true)}
-                  className={`px-4 py-2.5 rounded-xl border text-xs font-mono flex items-center gap-2 cursor-pointer ${
-                    isDark ? 'border-white/15 hover:bg-white/10 text-[#F1F5F9]' : 'border-[#D6CFC2] hover:bg-[#F3F6FA] text-[#0F172A]'
-                  }`}
-                >
-                  <Eye className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                  <span>View Printable CV</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleDownloadCvPdf}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-extrabold uppercase tracking-wider shadow-lg cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download PDF Copy</span>
+              </button>
             </div>
 
-            {/* Structured CV View */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column: Education, Languages & Personal Info */}
-              <div className="lg:col-span-4 space-y-6">
-                {/* Education Card */}
-                <div
-                  className={`p-6 rounded-3xl border space-y-4 ${
-                    isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-                  }`}
-                >
-                  <div className={`flex items-center gap-2 ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                    <GraduationCap className="w-5 h-5" />
-                    <h4 className="font-display font-bold text-base uppercase tracking-wider">
-                      Education
-                    </h4>
-                  </div>
-
-                  {SAAD_PORTFOLIO.education.map((edu, idx) => (
-                    <div key={idx} className={`space-y-1.5 border-l pl-4 ${isDark ? 'border-[#38BDF8]/60' : 'border-[#1D4ED8]/50'}`}>
-                      <span className={`text-[10px] font-mono font-bold ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                        {edu.timeline}
-                      </span>
-                      <h5 className={`font-bold text-sm ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>{edu.degree}</h5>
-                      <div className={`text-xs font-semibold ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                        {edu.field}
-                      </div>
-                      <p className={`text-xs ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                        {edu.institution}
-                      </p>
-                      <p className={`text-[11px] ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                        {edu.location}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Languages Card */}
-                <div
-                  className={`p-6 rounded-3xl border space-y-4 ${
-                    isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-                  }`}
-                >
-                  <div className={`flex items-center gap-2 ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                    <Languages className="w-5 h-5" />
-                    <h4 className="font-display font-bold text-base uppercase tracking-wider">
-                      Languages
-                    </h4>
-                  </div>
-
-                  <div className="space-y-3">
-                    {SAAD_PORTFOLIO.languages.map((lang, idx) => (
-                      <div key={idx} className="flex items-center justify-between text-xs font-mono">
-                        <div className="flex items-center gap-2">
-                          <span className="text-base">{lang.flag}</span>
-                          <span className={`font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>{lang.name}</span>
-                        </div>
-                        <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>{lang.proficiency}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Contact Information */}
-                <div
-                  className={`p-6 rounded-3xl border space-y-3 font-mono text-xs ${
-                    isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-                  }`}
-                >
-                  <h4 className={`font-display font-bold text-sm uppercase mb-2 ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                    Contact Details
-                  </h4>
-                  <div className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>
-                    <span className={`block text-[10px] ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>EMAIL:</span>
-                    <a href={`mailto:${SAAD_PORTFOLIO.email}`} className="hover:text-[#38BDF8]">
-                      {SAAD_PORTFOLIO.email}
-                    </a>
-                  </div>
-                  <div className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>
-                    <span className={`block text-[10px] ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>PHONE (INDIA):</span>
-                    <span>{SAAD_PORTFOLIO.phone}</span>
-                  </div>
-                  <div className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>
-                    <span className={`block text-[10px] ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>PHONE / WHATSAPP (UK):</span>
-                    <span>{SAAD_PORTFOLIO.ukPhone}</span>
-                  </div>
-                  <div className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>
-                    <span className={`block text-[10px] ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>LOCATION:</span>
-                    <span>{SAAD_PORTFOLIO.location}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: About Me, Experience & Internship */}
-              <div className="lg:col-span-8 space-y-6">
-                {/* About Me Section */}
-                <div
-                  className={`p-6 sm:p-8 rounded-3xl border space-y-3 ${
-                    isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-                  }`}
-                >
-                  <div className={`flex items-center gap-2 mb-2 ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                    <UserCheck className="w-5 h-5" />
-                    <h4 className="font-display font-bold text-base uppercase tracking-wider">
-                      About Me
-                    </h4>
-                  </div>
-                  <p
-                    className={`text-xs sm:text-sm leading-relaxed whitespace-pre-line ${
-                      isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'
-                    }`}
-                  >
-                    {SAAD_PORTFOLIO.aboutBio}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              {/* Left CV Column */}
+              <div className="lg:col-span-8 space-y-8">
+                <section className="space-y-2.5">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 dark:text-[#00F0FF]">
+                    01 · Professional Summary
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Independent Freelance Web Developer &amp; Designer (Founder of Click N Create) and Electronics &amp; Communication Engineering undergraduate at Government Engineering College (GEC), Bharuch. Focused on engineering ultra-fast React/TypeScript web applications, Shopify &amp; WooCommerce storefronts, interactive technical portfolios, and clean visual brand identities for clients in the UK, India, and worldwide.
                   </p>
-                </div>
+                </section>
 
-                {/* Dedicated Key Projects Section in CV */}
-                <div
-                  className={`p-6 sm:p-8 rounded-3xl border space-y-6 ${
-                    isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-                  }`}
-                >
-                  <div className="flex items-center justify-between pb-2 border-b border-black/[0.08] dark:border-white/[0.08]">
-                    <div className={`flex items-center gap-2 ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                      <Code2 className="w-5 h-5" />
-                      <h4 className="font-display font-bold text-base uppercase tracking-wider">
-                        Key Projects &amp; Deliveries
+                <section className="space-y-4">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 dark:text-[#00F0FF]">
+                    02 · Education &amp; Certifications
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                          <GraduationCap className="w-4 h-4 text-cyan-600 dark:text-[#00F0FF]" />
+                          B.E. in Electronics &amp; Communication Engineering
+                        </h4>
+                        <span className="text-xs font-mono text-cyan-700 dark:text-[#00F0FF] font-bold">
+                          2023 – 2027
+                        </span>
+                      </div>
+                      <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
+                        Government Engineering College (GEC), Bharuch, Gujarat, India
+                      </p>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
+                        Core focus on Digital Electronics, Signals &amp; Systems, Communication Networks, Embedded C, and VLSI fundamentals—applying hardware engineering discipline directly to software performance.
+                      </p>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-display font-bold text-base text-slate-900 dark:text-white">
+                          IIT Bombay Spoken Tutorial — Circuit Simulation Training
+                        </h4>
+                        <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                          Certified Training
+                        </span>
+                      </div>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
+                        Practical circuit design, SPICE schematic modeling, and live interactive signal simulation using eSim and CircuitJS.
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                <section className="space-y-4">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 dark:text-[#00F0FF]">
+                    03 · Experience
+                  </h3>
+                  <div className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="font-display font-bold text-base text-slate-900 dark:text-white">
+                        Founder &amp; Lead Web Developer — Click N Create
                       </h4>
+                      <span className="text-xs font-mono text-cyan-700 dark:text-[#00F0FF] font-bold">
+                        Independent · UK &amp; Remote
+                      </span>
                     </div>
-                    <span className={`text-[10px] font-mono uppercase ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                      3 Verified Works
-                    </span>
-                  </div>
-
-                  <div className="space-y-6">
-                    {/* Project 1: Owais Academic Portfolio */}
-                    <div className={`border-l pl-4 sm:pl-6 space-y-2 relative ${isDark ? 'border-[#38BDF8]/60' : 'border-[#1D4ED8]/50'}`}>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <h5 className={`font-bold text-base sm:text-lg ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                            Owais Portfolio &amp; Academic Dashboard
-                          </h5>
-                          <span className={`text-xs font-mono ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                            Client Project · Live on Vercel
-                          </span>
-                        </div>
-                        <a
-                          href="https://owaisdashboard.vercel.app"
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`inline-flex items-center gap-1 text-xs font-mono hover:underline ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}
-                        >
-                          <span>owaisdashboard.vercel.app</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-
-                      <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}`}>
-                        Comprehensive personal portfolio and interactive student dashboard built for client Owais to showcase his entire academic background, qualifications, and skill proficiency.
-                      </p>
-
-                      <ul className="space-y-1 text-xs">
-                        <li className="flex items-start gap-2">
-                          <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>•</span>
-                          <span className={isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}>
-                            Engineered complete academic records, degree trajectory, and interactive technical &amp; soft skills matrix.
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>•</span>
-                          <span className={isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}>
-                            Deployed live on Vercel edge infrastructure with sub-second page loads and mobile-responsive layout.
-                          </span>
-                        </li>
-                      </ul>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {['React / Next.js', 'Tailwind CSS', 'Vercel Edge', 'Academic Dashboard', 'Client Delivery'].map((t, idx) => (
-                          <span
-                            key={idx}
-                            className={`text-[10px] font-mono px-2 py-0.5 rounded-md ${
-                              isDark ? 'bg-[#38BDF8]/10 text-[#BAE6FD] border border-[#38BDF8]/30' : 'bg-[#F3E9DC] text-[#1E40AF]'
-                            }`}
+                    <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>
+                          Designed &amp; engineered{' '}
+                          <a
+                            href="https://meridianplanner.vercel.app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-cyan-700 dark:text-[#00F0FF] hover:underline"
                           >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Project 2: Hammad Patel Personal & Engineering Portfolio */}
-                    <div className={`border-l pl-4 sm:pl-6 space-y-2 relative ${isDark ? 'border-[#38BDF8]/60' : 'border-[#1D4ED8]/50'}`}>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <h5 className={`font-bold text-base sm:text-lg ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                            Hammad Patel — Engineering Portfolio &amp; ECE Virtual Lab Studio
-                          </h5>
-                          <span className={`text-xs font-mono ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                            Client Project · Live on Vercel
-                          </span>
-                        </div>
-                        <a
-                          href="https://hammadpatel.vercel.app"
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`inline-flex items-center gap-1 text-xs font-mono hover:underline ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}
-                        >
-                          <span>hammadpatel.vercel.app</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-
-                      <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}`}>
-                        Bespoke personal and engineering portfolio website designed and built for client Hammad Patel, featuring an interactive <strong>ECE Virtual Lab Studio</strong> covering all fundamental Electronics &amp; Communication topics studied in our curriculum (signals, systems, modulation, circuit simulations) along with GEC Bharuch academics and IIT Bombay internship credentials.
-                      </p>
-
-                      <ul className="space-y-1 text-xs">
-                        <li className="flex items-start gap-2">
-                          <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>•</span>
-                          <span className={isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}>
-                            Engineered an interactive ECE Virtual Lab Studio simulating electronics &amp; communication coursework topics studied at GEC Bharuch.
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>•</span>
-                          <span className={isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}>
-                            Deployed live on Vercel (hammadpatel.vercel.app) with dark/light responsive UI, global edge CDN, and sub-second load times.
-                          </span>
-                        </li>
-                      </ul>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {['ECE Virtual Lab Studio', 'React / TypeScript', 'Tailwind CSS', 'Circuit Simulation', 'Vercel Edge', 'Client Delivery'].map((t, idx) => (
-                          <span
-                            key={idx}
-                            className={`text-[10px] font-mono px-2 py-0.5 rounded-md ${
-                              isDark ? 'bg-[#38BDF8]/10 text-[#BAE6FD] border border-[#38BDF8]/30' : 'bg-[#F3E9DC] text-[#1E40AF]'
-                            }`}
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Project 3: Click N Create */}
-                    <div className={`border-l pl-4 sm:pl-6 space-y-2 relative ${isDark ? 'border-[#38BDF8]/60' : 'border-[#1D4ED8]/50'}`}>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <h5 className={`font-bold text-base sm:text-lg ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                            Click N Create Web Platform &amp; Brand System
-                          </h5>
-                          <span className={`text-xs font-mono ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                            Flagship Freelance Platform
-                          </span>
-                        </div>
-                        <a
-                          href="https://clickncreate.co.uk"
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`inline-flex items-center gap-1 text-xs font-mono hover:underline ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}
-                        >
-                          <span>clickncreate.co.uk</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-
-                      <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}`}>
-                        The official digital freelance platform featuring custom geometric vector logo, real-time cost estimator, dark/light theme engine, and direct client quotation pipeline.
-                      </p>
-
-                      <ul className="space-y-1 text-xs">
-                        <li className="flex items-start gap-2">
-                          <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>•</span>
-                          <span className={isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}>
-                            Engineered dynamic instant cost calculator with £35/hr and fixed milestone breakdown.
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>•</span>
-                          <span className={isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}>
-                            Designed complete brand identity, typography wordmark, and multi-device responsive UI.
-                          </span>
-                        </li>
-                      </ul>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {['React 19', 'TypeScript', 'Tailwind CSS', 'Vector Logo', 'Interactive Estimator'].map((t, idx) => (
-                          <span
-                            key={idx}
-                            className={`text-[10px] font-mono px-2 py-0.5 rounded-md ${
-                              isDark ? 'bg-[#38BDF8]/10 text-[#BAE6FD] border border-[#38BDF8]/30' : 'bg-[#F3E9DC] text-[#1E40AF]'
-                            }`}
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                            Meridian — Luxury Global Travel &amp; Itinerary Planner
+                          </a>{' '}
+                          (meridianplanner.vercel.app), covering 140 countries across 7 continents with 2026 cost intelligence, a 7-step multi-country itinerary wizard, 3-country compare studio, 8-category budget splitter, ⌘K quick search, and print-ready dossiers.
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Designed &amp; developed bespoke live websites including Hammad Patel’s ECE Signal Lab Portfolio and Bhola Mohammed Owais’s AI &amp; Data Science Portfolio.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Deliver end-to-end React/TypeScript web apps, WordPress corporate websites, and Shopify/WooCommerce e-commerce stores at £35/hr or fixed milestone scopes.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Manage technical SEO, Schema.org JSON-LD, zero-downtime DNS/SSL deployment, and client handover training videos.</span>
+                      </li>
+                    </ul>
                   </div>
-                </div>
+                </section>
 
-                {/* Experience & Internship Section */}
-                <div
-                  className={`p-6 sm:p-8 rounded-3xl border space-y-6 ${
-                    isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-                  }`}
-                >
-                  <div className={`flex items-center gap-2 mb-2 ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                    <Briefcase className="w-5 h-5" />
-                    <h4 className="font-display font-bold text-base uppercase tracking-wider">
-                      Experience &amp; Internships
-                    </h4>
-                  </div>
-
-                  <div className="space-y-6">
-                    {SAAD_PORTFOLIO.experience.map((exp, idx) => (
+                <section className="space-y-4">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 dark:text-[#00F0FF]">
+                    04 · Flagship Engineered Projects
+                  </h3>
+                  <div className="space-y-4">
+                    {MY_WORKS.map((work) => (
                       <div
-                        key={idx}
-                        className={`border-l pl-4 sm:pl-6 space-y-2 relative ${isDark ? 'border-[#38BDF8]/60' : 'border-[#1D4ED8]/50'}`}
+                        key={work.id}
+                        className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-2.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h5 className={`font-bold text-base sm:text-lg ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                            {exp.role} <span className={isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}>@ {exp.company}</span>
-                          </h5>
-                          <span className={`text-xs font-mono ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                            {exp.timeline}
-                          </span>
-                        </div>
-
-                        <p className={`text-xs font-mono ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                          {exp.type}
-                        </p>
-
-                        <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#F1F5F9]/85' : 'text-[#3A3832]'}`}>
-                          {exp.description}
-                        </p>
-
-                        <ul className="space-y-1.5 pt-1 text-xs">
-                          {exp.keyResponsibilities.map((resp, rIdx) => (
-                            <li key={rIdx} className="flex items-start gap-2">
-                              <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>•</span>
-                              <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>
-                                {resp}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="flex flex-wrap gap-1.5 pt-2">
-                          {exp.techStack.map((tech, tIdx) => (
-                            <span
-                              key={tIdx}
-                              className={`text-[10px] font-mono px-2 py-0.5 rounded-md ${
-                                isDark ? 'bg-white/5 text-[#BAE6FD]' : 'bg-[#F3E9DC] text-[#1E40AF]'
-                              }`}
+                          <h4 className="font-display font-bold text-base text-slate-900 dark:text-white">
+                            {work.title}
+                          </h4>
+                          {work.liveUrl ? (
+                            <a
+                              href={work.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-mono font-bold text-cyan-700 dark:text-[#00F0FF] hover:underline"
                             >
-                              {tech}
+                              <span>{work.liveUrl.replace(/^https?:\/\//, '')}</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ) : (
+                            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                              {work.year}
                             </span>
-                          ))}
+                          )}
                         </div>
+                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {work.overview || work.summary}
+                        </p>
+                        {work.keyFeaturesCraft && (
+                          <ul className="space-y-1.5 pt-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            {work.keyFeaturesCraft.map((feat) => (
+                              <li key={feat.title} className="flex items-start gap-2">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-1" />
+                                <span>
+                                  <strong className="text-slate-900 dark:text-white">{feat.title}:</strong>{' '}
+                                  {feat.detail}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     ))}
                   </div>
+                </section>
+              </div>
+
+              {/* Right CV Sidebar */}
+              <div className="lg:col-span-4 space-y-5">
+                <div className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-3">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    Direct Contact
+                  </h4>
+                  <div className="space-y-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+                    <div>Location: Bharuch, Gujarat, India</div>
+                    <div>Email: saadm.clickncreate@gmail.com</div>
+                    <div>India: +91 9265129400</div>
+                    <div>UK / WhatsApp: +44 7927 548123</div>
+                    <div>Rate: £35/hr or Fixed Milestones</div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <a
+                      href={SITE_CONFIG.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/25 text-blue-600 dark:text-blue-400 text-xs font-mono font-bold"
+                    >
+                      <Linkedin className="w-3.5 h-3.5" />
+                      LinkedIn
+                    </a>
+                    <a
+                      href={SITE_CONFIG.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-500/10 border border-pink-500/25 text-pink-600 dark:text-pink-400 text-xs font-mono font-bold"
+                    >
+                      <Instagram className="w-3.5 h-3.5" />
+                      @saads.125
+                    </a>
+                  </div>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-3">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    Languages &amp; Collaboration
+                  </h4>
+                  <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                    <li>• English (Fluent — UK &amp; Global Clients)</li>
+                    <li>• Hindi &amp; Gujarati (Native)</li>
+                    <li>• Remote GMT/BST, IST &amp; EST overlap</li>
+                  </ul>
                 </div>
               </div>
             </div>
           </motion.div>
         )}
 
-        {/* ===================== TAB 3: TECHNICAL SKILLS MATRIX ===================== */}
         {activeTab === 'skills' && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            key="skills"
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="space-y-8"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+            className="space-y-10"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {SAAD_PORTFOLIO.skillCategories.map((cat, idx) => (
-                <div
-                  key={idx}
-                  className={`p-6 sm:p-8 rounded-3xl border space-y-5 ${
-                    isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-                  }`}
-                >
-                  <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
-                    <h3 className={`font-display font-bold text-base sm:text-lg flex items-center gap-2 ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                      <Cpu className={`w-4 h-4 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                      <span>{cat.title}</span>
-                    </h3>
-                  </div>
-
-                  <div className="space-y-4">
-                    {cat.skills.map((skill, sIdx) => (
-                      <div key={sIdx} className="space-y-1.5">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className={`font-bold ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>{skill.name}</span>
-                          <span className={`font-mono ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>{skill.level}%</span>
-                        </div>
-
-                        {/* Progress Bar */}
-                        <div className="w-full h-2 rounded-full bg-[#E6E2D8] dark:bg-[#222632] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#BAE6FD]"
-                            style={{ width: `${skill.level}%` }}
-                          />
-                        </div>
-
-                        {skill.note && (
-                          <p className={`text-[11px] font-mono ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                            {skill.note}
-                          </p>
-                        )}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {SKILL_GROUPS.map((group) => {
+                const Icon = group.icon;
+                return (
+                  <div
+                    key={group.title}
+                    className="rounded-3xl p-6 bg-white dark:bg-[#0A0F1D]/90 border border-slate-200 dark:border-white/10 shadow-lg space-y-5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-[#00F0FF]">
+                        <Icon className="w-5 h-5" />
                       </div>
-                    ))}
+                      <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                        {group.title}
+                      </h3>
+                    </div>
+
+                    <div className="space-y-4">
+                      {group.skills.map((skill) => (
+                        <div key={skill.name} className="space-y-1.5">
+                          <div className="flex items-center justify-between text-xs font-mono">
+                            <span className="text-slate-700 dark:text-slate-200 font-semibold">
+                              {skill.name}
+                            </span>
+                            <span className="text-cyan-700 dark:text-[#00F0FF] font-bold">
+                              {skill.level}%
+                            </span>
+                          </div>
+                          <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-600"
+                              style={{ width: `${skill.level}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            {/* Academic & ECE Foundation Applied to Software Engineering */}
-            <div
-              className={`p-6 sm:p-8 rounded-3xl border space-y-6 ${
-                isDark ? 'border-[#252A36] bg-[#0C1222]/90' : 'border-[#E6E2D8] bg-white shadow-xs'
-              }`}
-            >
-              <div>
-                <span className={`text-xs font-mono uppercase tracking-wider font-bold ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-                  Academic Foundation · GEC Bharuch &amp; IIT Bombay
-                </span>
-                <h3 className={`text-xl font-bold font-display mt-1 ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                  How Electronics &amp; Communication Engineering Shapes My Web Code
-                </h3>
-              </div>
-
+            {/* ECE Coursework Mapping */}
+            <div className="rounded-3xl p-6 sm:p-8 bg-slate-50 dark:bg-[#0A0F1D]/70 border border-slate-200 dark:border-white/10">
+              <h3 className="text-xl font-display font-black uppercase text-slate-900 dark:text-white mb-2">
+                HOW ELECTRONICS &amp; COMMUNICATION ENGINEERING STRENGTHENS MY WEB WORK
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                Academic foundations from Government Engineering College (GEC) Bharuch &amp; IIT Bombay Spoken Tutorial training applied directly to modern software architecture.
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {ENGINEERING_COURSEWORK_MODULES.map((mod) => (
                   <div
                     key={mod.area}
-                    className={`p-5 rounded-2xl border space-y-2 ${
-                      isDark ? 'border-white/10 bg-white/[0.03]' : 'border-[#E6E2D8] bg-[#F8FAFC]'
-                    }`}
+                    className="p-5 rounded-2xl bg-white dark:bg-[#070B14] border border-slate-200 dark:border-white/10 space-y-1.5"
                   >
-                    <h4 className={`text-sm font-bold font-display ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
+                    <h4 className="font-display font-bold text-base text-slate-900 dark:text-white">
                       {mod.area}
                     </h4>
-                    <p className={`text-xs leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                       {mod.relevance}
                     </p>
                   </div>
@@ -1282,343 +859,94 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
             </div>
           </motion.div>
         )}
+      </AnimatePresence>
 
-        {/* ===================== FINAL CALL TO ACTION ===================== */}
-        <div
-          className={`mt-16 p-8 sm:p-12 rounded-3xl border text-center space-y-5 relative overflow-hidden ${
-            isDark
-              ? 'border-[#252A36] bg-gradient-to-b from-[#0C1222] to-[#0D0F14] shadow-2xl'
-              : 'border-[#E6E2D8] bg-gradient-to-b from-white to-[#F3F6FA] shadow-md'
-          }`}
-        >
-          <span className={`text-xs font-mono uppercase tracking-[0.2em] font-bold block ${isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'}`}>
-            Ready to Work Together
-          </span>
-
-          <h2
-            className={`text-2xl sm:text-4xl font-black font-display tracking-tight max-w-xl mx-auto ${
-              isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'
-            }`}
-          >
-            LET&apos;S BRING YOUR VISION TO LIFE.
+      {/* Bottom Hire CTA */}
+      <div className="mt-16 rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-slate-900 via-[#0B1224] to-slate-950 border border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="space-y-2 text-center md:text-left">
+          <h2 className="text-2xl sm:text-3xl font-display font-black uppercase text-white">
+            READY TO WORK DIRECTLY WITH <span className="text-[#00F0FF]">SAAD M</span>?
           </h2>
-
-          <p className={`text-xs sm:text-sm max-w-lg mx-auto ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-            Whether you need a custom website, an e-commerce shop, or electronics engineering consultation, I am ready to collaborate.
+          <p className="text-sm text-slate-300 max-w-xl">
+            Let’s discuss your website, portfolio, online store, or custom web application—transparent £35/hr rate or fixed milestone quote.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('/contact')}
-              className="px-6 py-3.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#111318] shadow-lg transition-all cursor-pointer flex items-center gap-2"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('/estimator')}
-              className={`px-5 py-3.5 rounded-xl border font-mono text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                isDark ? 'border-white/15 hover:bg-white/10 text-[#F1F5F9]' : 'border-[#D6CFC2] hover:bg-[#F3F6FA] text-[#0F172A]'
-              }`}
-            >
-              <span>Instant Cost Calculator</span>
-            </button>
-          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => onNavigate('/contact')}
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#00F0FF] text-slate-950 font-mono text-xs font-extrabold uppercase tracking-wider hover:bg-cyan-300 transition-colors cursor-pointer"
+          >
+            <span>Start a Project</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => onNavigate('/my-works')}
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-white/20 transition-colors cursor-pointer"
+          >
+            <span>See My Works</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
 
-      {/* ===================== FULL AUTHENTIC DIGITAL CV RESUME MODAL (FULL WHITE ONLY) ===================== */}
+      {/* Screenshot Lightbox */}
       <AnimatePresence>
-        {showCvModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md">
+        {previewWork && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewWork(null)}
+            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center overflow-y-auto"
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative max-w-3xl w-full max-h-[92vh] rounded-3xl border border-zinc-200 bg-white text-zinc-950 overflow-hidden flex flex-col shadow-2xl"
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-5xl rounded-3xl bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden"
             >
-              {/* Modal Top Bar (Full White with Clean Border) */}
-              <div className="px-6 py-4 bg-white border-b border-zinc-200 flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#F3E9DC] border border-[#38BDF8]/40 text-[#1D4ED8] flex items-center justify-center">
-                    <FileText className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="font-display font-bold text-sm text-zinc-950 block leading-tight">
-                      Official Curriculum Vitae · Saad M
-                    </span>
-                    <span className="text-[11px] font-mono text-[#1E40AF]">
-                      Click N Create · Verified Credentials
-                    </span>
-                  </div>
+              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-white/10">
+                <div>
+                  <h3 className="font-display font-black text-base sm:text-lg text-slate-900 dark:text-white">
+                    {previewWork.title}
+                  </h3>
+                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    {previewWork.clientRole}
+                  </p>
                 </div>
-
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
-                    onClick={handleDownloadPdf}
-                    className="px-3.5 py-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1D4ED8] text-white font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                    onClick={() => {
+                      const target = `/projects/${previewWork.slug}`;
+                      setPreviewWork(null);
+                      onNavigate(target);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-[#00F0FF] text-white dark:text-slate-950 font-mono text-xs font-extrabold uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download PDF</span>
+                    <span>Open Project Page</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-
                   <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="px-3.5 py-1.5 rounded-lg border border-zinc-300 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 font-mono text-xs font-medium flex items-center gap-1.5 cursor-pointer hidden sm:flex transition-all"
-                  >
-                    <Printer className="w-3.5 h-3.5" />
-                    <span>Print</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowCvModal(false)}
-                    aria-label="Close CV preview"
-                    className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer"
+                    onClick={() => setPreviewWork(null)}
+                    className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Close preview"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
               </div>
-
-              {/* Full White Printable CV Document Body (Edge to Edge Seamless White) */}
-              <div className="overflow-y-auto p-6 sm:p-10 bg-white text-zinc-900 font-sans text-xs space-y-6">
-                {/* CV Header */}
-                <div className="border-b-2 border-zinc-200 pb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div>
-                    <h1 className="text-3xl sm:text-4xl font-black font-display tracking-tight text-zinc-950">
-                      SAAD M
-                    </h1>
-                    <div className="text-[#1E40AF] font-bold text-sm sm:text-base mt-0.5">
-                      Electronics &amp; Communication Engineer | Web Developer
-                    </div>
-                    <div className="text-xs text-zinc-600 mt-2 flex flex-wrap gap-2 font-mono">
-                      <span>Bharuch, Gujarat, India</span>
-                      <span>•</span>
-                      <a href="mailto:saadm.clickncreate@gmail.com" className="text-[#1E40AF] hover:underline">
-                        saadm.clickncreate@gmail.com
-                      </a>
-                      <span>•</span>
-                      <span>+91 9265129400</span>
-                      <span>•</span>
-                      <span>+44 7927 548123</span>
-                    </div>
-                  </div>
-
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-zinc-200 bg-white shadow-md shrink-0">
-                    <img
-                      src={SAAD_PORTFOLIO.cvAvatarImage}
-                      alt="Saad M — Official CV Avatar"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-
-                {/* Two-Column Resume Layout */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 pt-2">
-                  {/* Left Column: Education, Skills, Languages */}
-                  <div className="sm:col-span-5 space-y-6 border-r-0 sm:border-r border-zinc-200 pr-0 sm:pr-6">
-                    {/* Education */}
-                    <div className="space-y-2">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1.5 flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                        <span>Education</span>
-                      </h4>
-                      <div className="pt-1">
-                        <div className="font-bold text-zinc-950 text-xs">
-                          BE Electronics &amp; Communication Engineering
-                        </div>
-                        <div className="text-[11px] text-zinc-600 font-medium">
-                          Government Engineering College, Bharuch
-                        </div>
-                        <div className="text-[10px] text-[#1E40AF] font-mono font-bold mt-0.5">
-                          2023 – 2027
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Skills */}
-                    <div className="space-y-2">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1.5 flex items-center gap-1.5">
-                        <Code2 className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                        <span>Skills &amp; Capabilities</span>
-                      </h4>
-                      <ul className="space-y-1.5 text-[11px] text-zinc-800 pt-1">
-                        <li>• Web Development (WordPress, Shopify, React)</li>
-                        <li>• E-commerce Setup &amp; Website Optimization</li>
-                        <li>• Google Ads, SEO &amp; UI/UX Basics</li>
-                        <li>• Analog &amp; Digital Signal Conversion</li>
-                        <li>• Communication Systems Fundamentals</li>
-                        <li>• Satellite &amp; Wireless Communication</li>
-                        <li>• Microsoft Office (Word, Excel, PowerPoint)</li>
-                        <li>• Proficiency in AI Tools &amp; Workflows</li>
-                        <li>• Social Media Design &amp; Brand Identity</li>
-                      </ul>
-                    </div>
-
-                    {/* Languages */}
-                    <div className="space-y-2">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1.5 flex items-center gap-1.5">
-                        <Languages className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                        <span>Languages</span>
-                      </h4>
-                      <div className="space-y-1 text-[11px] text-zinc-800 pt-1">
-                        <div>• <strong>English:</strong> Professional Working Proficiency</div>
-                        <div>• <strong>Hindi:</strong> Fluent / Native</div>
-                        <div>• <strong>Gujarati:</strong> Native</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right Column: About Me, Projects, Experience, Internship */}
-                  <div className="sm:col-span-7 space-y-5">
-                    {/* About Me */}
-                    <div className="space-y-1.5">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1 flex items-center gap-1.5">
-                        <UserCheck className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                        <span>About Me</span>
-                      </h4>
-                      <p className="text-[11px] text-zinc-700 leading-relaxed pt-0.5">
-                        Motivated and enthusiastic Electronics &amp; Communication Engineering student with a strong interest in communication technologies, satellite communication, wireless systems, and modern web development. Experienced in developing web applications using WordPress with PHP and CSS customization, React, and responsive UI layouts. Proficient in AI tools for productivity, technical research, and innovative problem-solving.
-                      </p>
-                    </div>
-
-                    {/* Dedicated Key Projects Section */}
-                    <div className="space-y-2">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1 flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <Code2 className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                          <span>Key Projects &amp; Web Deliveries</span>
-                        </div>
-                        <span className="text-[10px] text-zinc-500 font-mono">3 Verified Works</span>
-                      </h4>
-
-                      <div className="space-y-2 pt-0.5">
-                        {/* Project 1: Owais Dashboard */}
-                        <div className="p-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-zinc-950 text-[11px]">
-                              Owais Portfolio &amp; Academic Dashboard
-                            </span>
-                            <a
-                              href="https://owaisdashboard.vercel.app"
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[10px] font-mono text-[#1D4ED8] hover:underline font-bold"
-                            >
-                              owaisdashboard.vercel.app ↗
-                            </a>
-                          </div>
-                          <div className="text-[10px] text-[#1E40AF] font-mono">
-                            Client Delivery · Academic Portfolio &amp; Trajectory Dashboard (Vercel)
-                          </div>
-                          <p className="text-[10.5px] text-zinc-700 leading-tight">
-                            • Designed and deployed comprehensive student portfolio featuring verified academic records, degree milestones, and interactive technical &amp; soft skills matrix with sub-second responsive performance.
-                          </p>
-                        </div>
-
-                        {/* Project 2: Hammad Patel Portfolio & ECE Virtual Lab */}
-                        <div className="p-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-zinc-950 text-[11px]">
-                              Hammad Patel — Engineering Portfolio &amp; ECE Virtual Lab Studio
-                            </span>
-                            <a
-                              href="https://hammadpatel.vercel.app"
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[10px] font-mono text-[#1D4ED8] hover:underline font-bold"
-                            >
-                              hammadpatel.vercel.app ↗
-                            </a>
-                          </div>
-                          <div className="text-[10px] text-[#1E40AF] font-mono">
-                            Client Delivery · ECE Virtual Lab Studio &amp; Engineering Showcase (Vercel)
-                          </div>
-                          <p className="text-[10.5px] text-zinc-700 leading-tight">
-                            • Designed and built custom portfolio for client Hammad Patel featuring an interactive ECE Virtual Lab Studio simulating electronics &amp; communication curriculum concepts (signals, circuits, modulation) alongside IIT Bombay internship credentials.
-                          </p>
-                        </div>
-
-                        {/* Project 3: Click N Create */}
-                        <div className="p-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-zinc-950 text-[11px]">
-                              Click N Create Web Platform &amp; Brand System
-                            </span>
-                            <a
-                              href="https://clickncreate.co.uk"
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[10px] font-mono text-[#1D4ED8] hover:underline font-bold"
-                            >
-                              clickncreate.co.uk ↗
-                            </a>
-                          </div>
-                          <div className="text-[10px] text-[#1E40AF] font-mono">
-                            Flagship Freelance Platform &amp; Vector Brand Identity
-                          </div>
-                          <p className="text-[10.5px] text-zinc-700 leading-tight">
-                            • Built full-stack freelance website featuring custom geometric vector logo, real-time cost estimator (£35/hr &amp; fixed packages), dark/light theme engine, and direct WhatsApp quote automation.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Experience */}
-                    <div className="space-y-1.5">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1 flex items-center gap-1.5">
-                        <Briefcase className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                        <span>Experience</span>
-                      </h4>
-                      <div className="space-y-1 pt-0.5">
-                        <div className="font-bold text-zinc-950 text-xs">
-                          Click N Create – clickncreate.co.uk
-                        </div>
-                        <div className="text-[10px] text-[#1E40AF] font-mono font-bold">
-                          Lead Web Developer &amp; Founder (2025 – Present)
-                        </div>
-                        <ul className="space-y-1 text-[10.5px] text-zinc-700 list-disc pl-4 pt-0.5">
-                          <li>Designed and developed freelance web development website using WordPress, PHP, and modern CSS/React.</li>
-                          <li>Configured web hosting, domain DNS, and website security protocols.</li>
-                          <li>Created responsive pages tested across desktop and mobile devices.</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Internship */}
-                    <div className="space-y-1.5">
-                      <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1 flex items-center gap-1.5">
-                        <Award className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                        <span>Internship</span>
-                      </h4>
-                      <div className="space-y-0.5 pt-0.5">
-                        <div className="font-bold text-zinc-950 text-xs">
-                          Spoken Tutorial Project – IIT Bombay
-                        </div>
-                        <p className="text-[10.5px] text-zinc-700 leading-relaxed">
-                          Electronic Circuit Simulation using <strong>eSim</strong> &amp; <strong>CircuitJS</strong>. Analyzed circuit behavior, signal conversion, and frequency waveforms.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Document Footer */}
-                <div className="border-t-2 border-zinc-200 pt-4 flex items-center justify-between text-[10px] text-zinc-500 font-mono">
-                  <span>Official Curriculum Vitae · Saad M</span>
-                  <span>Click N Create · clickncreate.co.uk</span>
-                </div>
+              <div className="max-h-[75vh] overflow-y-auto bg-slate-950">
+                <img
+                  src={previewWork.frontImage}
+                  alt={previewWork.imageAlt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto object-contain"
+                />
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

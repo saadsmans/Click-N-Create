@@ -586,7 +586,7 @@ export const AdvancedThemeCustomizer: React.FC<AdvancedThemeCustomizerProps> = (
                   <p className="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed"
                     style={{ fontFamily: `'${draft.fontSans}', sans-serif` }}
                   >
-                    Direct freelance collaboration with Saad M. Fast turnaround, 100% mobile perfection, transparent £35/hr rate.
+                    Click N Create by Saad M. Fast turnaround, 100% mobile perfection, transparent £35/hr rate.
                   </p>
                 </div>
 

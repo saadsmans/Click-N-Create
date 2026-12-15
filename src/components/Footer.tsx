@@ -20,11 +20,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   const socialLinks = [
     {
+      id: 'linkedin',
+      name: 'LinkedIn',
+      href: SITE_CONFIG.linkedinUrl,
+      icon: Linkedin,
+      label: 'Saad M on LinkedIn',
+    },
+    {
+      id: 'instagram',
+      name: 'Instagram',
+      href: SITE_CONFIG.instagramUrl,
+      icon: Instagram,
+      label: 'Saad M on Instagram (@saads.125)',
+    },
+    {
       id: 'whatsapp',
       name: 'WhatsApp',
       href: SITE_CONFIG.whatsappUrl,
       icon: MessageSquare,
-      label: 'Chat on WhatsApp',
+      label: 'WhatsApp Saad (+44 7927 548123)',
     },
     {
       id: 'email',
@@ -32,20 +46,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       href: `mailto:${SITE_CONFIG.email}`,
       icon: Mail,
       label: `Email ${SITE_CONFIG.email}`,
-    },
-    {
-      id: 'instagram',
-      name: 'Instagram',
-      href: SITE_CONFIG.instagramUrl,
-      icon: Instagram,
-      label: 'Connect on Instagram (@saads.125)',
-    },
-    {
-      id: 'linkedin',
-      name: 'LinkedIn',
-      href: SITE_CONFIG.linkedinUrl,
-      icon: Linkedin,
-      label: 'LinkedIn Profile',
     },
   ];
 
@@ -158,8 +158,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </a>
 
               <p className={`text-sm max-w-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-                Freelance Web Development operated by Saad M. Offering high-impact websites, e-commerce storefronts, and custom web applications. Standard rate:{' '}
-                <strong className={isDark ? 'text-[#00F0FF]' : 'text-cyan-700'}>£35/hr</strong> or fixed project scope.
+                Click N Create is the independent freelance web development &amp; design studio of{' '}
+                <strong className={isDark ? 'text-white' : 'text-slate-900'}>Saad M</strong> —
+                building high-speed websites, online stores, and custom web applications. Standard
+                rate:{' '}
+                <strong className={isDark ? 'text-[#00F0FF]' : 'text-cyan-700'}>£35/hr</strong> or
+                fixed milestone scopes.
               </p>
             </div>
 
@@ -237,9 +241,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div>
               © {new Date().getFullYear()}{' '}
               <span className={`font-semibold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
-                Click N Create
-              </span>{' '}
-              · Operated by Saad M. All rights reserved.
+                Click N Create · Saad M
+              </span>
+              . All rights reserved.
             </div>
 
             <div className="flex flex-wrap items-center gap-5 sm:gap-6">

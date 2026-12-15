@@ -191,7 +191,7 @@ export const DEFAULT_CUSTOMIZATION: SiteCustomization = {
     backgroundPattern: 'grid',
     showGame: true,
     showGrid: true,
-    customBadge: 'AVAILABLE FOR 2026 CLIENT PROJECTS · £35/HR',
+    customBadge: 'AVAILABLE FOR NEW PROJECTS · £35/HR',
     customLogoUrl: '/uploads/header-logo-1791033749583.png',
     logoDisplayMode: 'image_text',
     logoHeight: 44,
@@ -200,13 +200,13 @@ export const DEFAULT_CUSTOMIZATION: SiteCustomization = {
   pages: {
     home: {
       heroTitle: 'WEBSITES & ONLINE SHOPS',
-      heroHighlight: 'THAT GET YOU CUSTOMERS.',
-      heroSubtitle: 'I help business owners, shops, and creators get more calls and sales with clean websites that open fast on phones, look professional, and are easy for you to edit anytime.',
-      badgeText: 'DIRECT COLLABORATION WITH SAAD M · £35/HR RATE',
+      heroHighlight: 'THAT GROW YOUR BUSINESS.',
+      heroSubtitle: 'Hi, I’m Saad M of Click N Create. I help small businesses, retail brands, and professionals convert more customers with sub-second websites, custom e-commerce stores, and scalable digital platforms.',
+      badgeText: 'INDEPENDENT FREELANCE DEVELOPER · £35/HR',
       primaryCtaText: 'START A PROJECT',
       primaryCtaLink: '/contact',
-      secondaryCtaText: 'EXPLORE SERVICES',
-      secondaryCtaLink: '/services',
+      secondaryCtaText: 'VIEW MY WORKS',
+      secondaryCtaLink: '/my-works',
       stat1Value: '£35/hr',
       stat1Label: 'Transparent Flat Rate',
       stat2Value: '100%',
@@ -215,22 +215,22 @@ export const DEFAULT_CUSTOMIZATION: SiteCustomization = {
       stat3Label: 'Direct Response Time',
       stat4Value: '0.5s',
       stat4Label: 'Mobile Speed Optimization',
-      feature1Title: 'Direct One-on-One Communication',
-      feature1Desc: 'You communicate directly with Saad M from initial discovery to final deployment. No account managers or middle agencies.',
+      feature1Title: 'Direct 1-on-1 Collaboration',
+      feature1Desc: 'Work directly with Saad M—the developer and designer actually building your website—with zero middlemen or agency markups.',
       feature2Title: 'Engineered for Real Conversion',
       feature2Desc: 'Fast load speeds, mobile responsiveness, and clean layouts that turn casual visitors into paying customers.',
       feature3Title: 'Clear & Predictable Pricing',
-      feature3Desc: 'Straightforward £35/hr rate or fixed milestone scopes with zero hidden fees or retainer contracts.',
+      feature3Desc: 'Straightforward £35/hr rate or fixed milestone scopes with zero hidden fees or mandatory retainer contracts.',
     },
     about: {
       heroTitle: 'THE DEVELOPER BEHIND',
       heroHighlight: 'CLICK N CREATE',
-      heroSubtitle: 'Saad M — An independent full-stack web developer and UI designer focused on building ultra-fast, high-converting digital storefronts, custom applications, and clean company websites.',
-      badgeText: 'DIRECT COLLABORATION · £35/HR RATE',
-      bioParagraph1: 'Based in the UK, I work with ambitious business owners, e-commerce brands, and founders across the UK, Europe, and North America. My philosophy is straightforward: build websites that load in under a second, look exceptional across all screens, and generate quantifiable business value.',
-      bioParagraph2: 'With complete full-stack mastery spanning modern React, TypeScript, Node.js, Express, Tailwind CSS, and scalable Cloud architectures, I manage the full development lifecycle from architectural blueprint to live deployment and Google Search indexing.',
-      approachTitle: 'Engineering Principles & Philosophy',
-      approachText: 'Zero bloated templates. Every site is built with clean, type-safe code, semantic HTML for top Google rankings, and intuitive content management.',
+      heroSubtitle: 'I am Saad M — an Electronics & Communication Engineer and Independent Freelance Web Developer crafting high-speed websites, e-commerce stores, custom web apps, and distinctive brand identities.',
+      badgeText: 'SAAD M · INDEPENDENT FREELANCE WEB DEVELOPER',
+      bioParagraph1: 'Based in Bharuch, Gujarat, India and serving clients remotely across the United Kingdom and worldwide, I founded Click N Create to give businesses and professionals agency-grade web engineering without inflated retainers. My philosophy is simple: build websites that load in under a second, perform seamlessly on mobile, and drive real results.',
+      bioParagraph2: 'Alongside my BE in Electronics & Communication Engineering at Government Engineering College (GEC) Bharuch and IIT Bombay Spoken Tutorial circuit simulation training, my full-stack toolkit spans React, TypeScript, Node.js, Express, Tailwind CSS, Shopify, WordPress, and edge cloud infrastructure.',
+      approachTitle: 'Engineering Principles & Standards',
+      approachText: 'Zero bloated templates. Every website is built with clean, maintainable code, semantic HTML for Google rankings, and intuitive content management you can update effortlessly.',
       techStack: ['React 19', 'TypeScript', 'Node.js & Express', 'Tailwind CSS', 'Next.js', 'PostgreSQL & SQLite', 'Stripe & Shopify API', 'Cloudflare & Cloud Run'],
     },
     services: {
@@ -345,37 +345,37 @@ export const DEFAULT_CUSTOMIZATION: SiteCustomization = {
       badgeText: 'VERIFIED CLIENT WORK · 2026 PORTFOLIO',
       projectsList: [
         {
-          id: 'proj_01',
-          title: 'Lumina Luxury Boutique',
-          client: 'Lumina Retail UK',
-          category: 'E-Commerce & Branding',
+          id: 'proj_meridian',
+          title: 'Meridian — Luxury Global Travel & Itinerary Planner',
+          client: 'Meridian Travel Atelier',
+          category: 'Editorial Travel Platform',
           year: '2026',
-          metric: '+180% Mobile Conversion',
-          description: 'Ultra-fast headless commerce storefront with dynamic slide-out cart, multi-currency Stripe checkout, and 99+ mobile Google PageSpeed score.',
-          tags: ['React 19', 'Shopify API', 'Tailwind CSS', 'Stripe'],
-          liveUrl: 'https://clickncreate.co.uk',
+          metric: '140 Countries · 7 Continents',
+          description: 'Refined editorial travel planning platform pairing Playfair Display luxury typography with 2026 cost intelligence, a 7-step multi-country itinerary wizard, 3-country compare studio, 8-category budget splitter, and print-ready dossiers running privately in the browser.',
+          tags: ['React', 'TypeScript', 'Tailwind CSS', '2026 Cost Engine', '⌘K Search'],
+          liveUrl: 'https://meridianplanner.vercel.app',
         },
         {
-          id: 'proj_02',
-          title: 'Vertex Architecture Showcase',
-          client: 'Vertex Studio',
-          category: 'Web Development',
+          id: 'proj_hammad',
+          title: 'Hammad Patel — ECE Engineering Portfolio & Live Signal Lab',
+          client: 'Hammad Patel (GEC Bharuch)',
+          category: 'Engineering Portfolio & Interactive Lab',
           year: '2026',
-          metric: '0.4s First Paint Time',
-          description: 'Interactive architectural portfolio featuring real-time WebGL floor plan previews, smooth physics scrolling, and instant consultation scheduling.',
-          tags: ['TypeScript', 'Three.js', 'Framer Motion', 'Tailwind'],
-          liveUrl: 'https://clickncreate.co.uk',
+          metric: 'Live Signal Lab · RF / VLSI / DSP',
+          description: 'Dark-mode cyber telemetry portfolio built for final-year ECE student Hammad Patel featuring an interactive Live Signal Lab, IIT Bombay CircuitJS & eSim showcase, and one-click PDF CV download.',
+          tags: ['React', 'TypeScript', 'Tailwind CSS', 'Interactive Canvas', 'PDF CV'],
+          liveUrl: 'https://hammadpatel.vercel.app',
         },
         {
-          id: 'proj_03',
-          title: 'Apex Freight Logistics Hub',
-          client: 'Apex Global',
-          category: 'Custom Web App',
+          id: 'proj_owais',
+          title: 'Bhola Mohammed Owais — AI & Data Science Portfolio',
+          client: 'Bhola Mohammed Owais (Parul University)',
+          category: 'AI / Data Engineering Portfolio',
           year: '2026',
-          metric: '40hrs Weekly Admin Saved',
-          description: 'Enterprise fleet dispatch dashboard with live tracking indicators, automated PDF quote generator, and client dispatch management.',
-          tags: ['Node.js', 'Express', 'React', 'TypeScript'],
-          liveUrl: 'https://clickncreate.co.uk',
+          metric: '99.4% PII Masking · 468-pt Mesh',
+          description: 'Crisp light-mode research portfolio spotlighting Privacy-Guard AI Financial RAG Assistant (99.4% PII masking), 468-pt Face Mesh Tracking, <45ms Geo Queries, and an Interactive Data Lab.',
+          tags: ['React', 'TypeScript', 'Tailwind CSS', 'Data Lab UI'],
+          liveUrl: 'https://owaisdashboard.vercel.app',
         },
       ],
     },
@@ -411,15 +411,15 @@ export const DEFAULT_CUSTOMIZATION: SiteCustomization = {
     contact: {
       heroTitle: "LET'S TALK ABOUT YOUR",
       heroHighlight: 'UPCOMING PROJECT.',
-      heroSubtitle: 'You communicate directly with Saad M. Standard rate is £35/hr, with custom milestone scopes available. Messages submit straight to my personal inbox.',
-      badgeText: 'DIRECT INBOUND TO SAAD M',
+      heroSubtitle: 'Connect directly 1-on-1 with Saad M at Click N Create. Standard freelance rate is £35/hr, with custom fixed milestone scopes available.',
+      badgeText: 'DIRECT ACCESS TO SAAD M',
       whatsappNumber: '+44 7927 548123',
-      phoneNumber: '+44 7927 548123',
+      phoneNumber: '+91 9265129400 / +44 7927 548123',
       emailAddress: 'saadm.clickncreate@gmail.com',
       linkedinUrl: 'https://www.linkedin.com/in/saad-m-aa54bb375?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       instagramUrl: 'https://www.instagram.com/saads.125?exln=aXEyZnduNGc3dThj',
       availabilityStatus: 'Active & Open',
-      availabilityText: 'Rate: £35/hr · Open for 2026 Projects',
+      availabilityText: 'Rate: £35/hr · Currently Available for New Projects',
     },
     process: {
       heroTitle: 'A PREDICTABLE 4-STAGE',
@@ -437,7 +437,7 @@ export const DEFAULT_CUSTOMIZATION: SiteCustomization = {
     standards: {
       heroTitle: 'ENGINEERING EXCELLENCE &',
       heroHighlight: 'QUALITY GUARANTEES',
-      heroSubtitle: 'Every website delivered by Click N Create is built according to stringent performance, accessibility, and security standards.',
+      heroSubtitle: 'Every website delivered by Saad M at Click N Create is built according to stringent performance, accessibility, and security standards.',
       guarantee1: '100% Mobile & Tablet Optimization across all screen viewports',
       guarantee2: 'Sub-second First Contentful Paint (<0.8s) for maximum conversions',
       guarantee3: 'Clean Semantic HTML & Structured JSON-LD Schema for Google Search',
@@ -900,9 +900,22 @@ export const CustomizationProvider: React.FC<{ children: React.ReactNode }> = ({
           rawTheme.presetId === 'futuristic_sapphire'
             ? DEFAULT_CUSTOMIZATION.theme
             : rawTheme;
+
+        const rawPages = data.customization.pages || {};
+        const mergedPages: any = { ...DEFAULT_CUSTOMIZATION.pages };
+        for (const key of Object.keys(rawPages)) {
+          if (rawPages[key]) {
+            mergedPages[key] = {
+              ...(mergedPages[key] || {}),
+              ...rawPages[key],
+            };
+          }
+        }
+
         const mergedCustomization = {
           ...data.customization,
           theme: themeToUse,
+          pages: mergedPages,
         };
         setCustomization(mergedCustomization);
         applyThemeToDOM(themeToUse);

@@ -15,9 +15,6 @@ export const HeroEmojiActionWidget: React.FC<HeroEmojiActionWidgetProps> = ({
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  // Permanent official avatar photo (locked, cannot be changed by visitors)
-  const avatarSrc = '/assets/aistudio/profile_photo_under_1mb-1_26da4b57.jpg';
-
   return (
     <div className={`pointer-events-auto select-none z-20 transition-all duration-300 ${className}`}>
       <motion.div
@@ -30,43 +27,45 @@ export const HeroEmojiActionWidget: React.FC<HeroEmojiActionWidgetProps> = ({
             : 'border-slate-300/90 bg-white/92 shadow-[0_18px_45px_rgba(15,23,42,0.14)] text-[#0F172A]'
         }`}
       >
-        {/* Permanent Circular Avatar (User's Photo) */}
+        {/* Permanent Circular Saad M Avatar */}
         <div className="mb-3">
           <div className="relative inline-block">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#38BDF8]/60 bg-zinc-900 shadow-md">
-              <img
-                src={avatarSrc}
-                alt="Saad M — Web Developer"
-                draggable={false}
-                className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
-              />
-            </div>
+            <img
+              src="/assets/aistudio/profile_photo_under_1mb-1_26da4b57.jpg"
+              alt="Saad M — Freelance Web Developer"
+              className="w-12 h-12 rounded-full object-cover border-2 border-[#38BDF8]/70 shadow-[0_0_18px_rgba(56,189,248,0.35)] select-none pointer-events-none"
+            />
+            <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#0C1222]" />
           </div>
         </div>
 
-        {/* Headline & Subtitle */}
+        {/* Headline & Subtitle matching user's exact reference box */}
         <div className="space-y-0.5 mb-2.5">
           <h3 className="text-lg sm:text-xl font-bold font-display tracking-tight leading-snug">
             Remote
           </h3>
-          <p className={`text-xs sm:text-sm font-normal leading-relaxed ${
-            isDark ? 'text-[#94A3B8]' : 'text-stone-600'
-          }`}>
+          <p
+            className={`text-xs sm:text-sm font-normal leading-relaxed ${
+              isDark ? 'text-[#94A3B8]' : 'text-stone-600'
+            }`}
+          >
             Web design with a personal touch.
           </p>
         </div>
 
         {/* Availability Status Line */}
         <div className="flex items-center gap-2 mb-4">
-          <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400 shrink-0" />
-          <span className={`text-xs font-medium ${
-            isDark ? 'text-[#F1F5F9]/85' : 'text-stone-700'
-          }`}>
+          <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400 shrink-0 animate-pulse" />
+          <span
+            className={`text-xs font-medium ${
+              isDark ? 'text-[#F1F5F9]/85' : 'text-stone-700'
+            }`}
+          >
             Currently available for new projects
           </span>
         </div>
 
-        {/* Action Buttons Row: Start your project + Or view pricing */}
+        {/* Action Buttons Row */}
         <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
           <button
             type="button"

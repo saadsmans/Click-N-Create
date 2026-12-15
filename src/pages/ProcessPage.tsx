@@ -22,12 +22,12 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Development Process & Milestones | Click N Create — Saad M"
-        description="Discover Saad M's 5-stage freelance development methodology: Discovery & Scope, Wireframes & UI, Agile Coding, QA Testing, and Final Launch."
+        title="Development Process & Milestones | Saad M · Click N Create"
+        description="Discover Saad M's 5-stage web engineering methodology at Click N Create: Discovery & Scope, Wireframes & UI, Agile Development, QA Testing, and Final Launch."
         canonicalPath="/process"
         keywords={[
-          'web development process',
-          'freelance developer workflow',
+          'freelance web development process',
+          'Saad M workflow',
           'agile development milestones',
           'Click N Create process',
           'website delivery stages'
@@ -136,7 +136,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onNavigate }) => {
           <SectionHeading
             category="Quality Standards"
             title="STANDARDS UPHELD ON EVERY SINGLE PROJECT"
-            subtitle="Regardless of whether you hire me for 5 hours or a full custom application build, these quality benchmarks are non-negotiable."
+            subtitle="Whether you engage Click N Create for a 5-hour optimization sprint or a full custom platform build, these quality benchmarks are non-negotiable."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6">
@@ -184,7 +184,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onNavigate }) => {
             <SectionHeading
               category="Live Collaboration Rhythm"
               title="STAYING IN SYNC DURING THE BUILD"
-              subtitle="Zero week-long radio silence. You review working staging links every 48 hours and message Saad directly."
+              subtitle="Zero week-long radio silence. Review working staging links every 48 hours and communicate directly with Saad M."
               className="mb-4"
             />
             <div className="space-y-4">
@@ -213,7 +213,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onNavigate }) => {
             <SectionHeading
               category="Launch Faster"
               title="WHAT HELPS US KICK OFF QUICKLY"
-              subtitle="Having these four items roughly ready speeds up Stage 01 & Stage 02 — though Saad can help prepare any missing piece."
+              subtitle="Having these four items roughly ready speeds up Stage 01 & Stage 02 — though I can help prepare any missing piece."
               className="mb-4"
             />
             <div className="space-y-4">
@@ -252,7 +252,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onNavigate }) => {
             Let's Start with Discovery.
           </h2>
           <p className={`text-base sm:text-lg leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-            Send your project brief. Saad M will review your requirements and provide an honest estimate.
+            Send your project brief. I will personally review your requirements and provide an honest estimate.
           </p>
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <MagneticButton

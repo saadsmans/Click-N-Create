@@ -109,11 +109,11 @@ export const StickyStackingServices: React.FC<StickyStackingServicesProps> = ({
                                 : 'text-cyan-800 bg-cyan-100 border-cyan-300'
                             }`}
                           >
-                            // 0{index + 1}
+                            0{index + 1}
                           </span>
 
                           <span className="text-[11px] font-mono text-[#00F0FF] font-semibold uppercase tracking-widest">
-                            [{service.categoryTag || 'CORE CAPABILITY'}]
+                            {service.categoryTag || 'CORE CAPABILITY'}
                           </span>
 
                           <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">

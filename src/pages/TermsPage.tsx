@@ -32,7 +32,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
       title: 'Engagement & Operating Structure',
       icon: Scale,
       content:
-        'Click N Create is an independent digital development and engineering practice operated solely by freelance web developer Saad M. All project deliverables, timelines, milestones, and scope specifications are executed on a direct 1-on-1 collaborative basis with no offshore outsourcing or middle-agency markups.',
+        'Click N Create is an independent freelance web development and design studio founded and operated by Saad M. All project deliverables, timelines, milestones, and technical specifications are executed directly by Saad M with clear written accountability and zero middlemen.',
     },
     {
       number: '02',
@@ -102,7 +102,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Terms & Commercial Conditions | Click N Create (Saad M)"
+        title="Terms & Commercial Conditions | Click N Create"
         description="Review Click N Create's commercial terms of service, payment schedules, IP ownership rights, code warranties, and client agreements."
         canonicalPath="/terms"
       />
@@ -120,7 +120,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
 
           <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-800 dark:text-[#94A3B8] font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
-            <span>Commercial Terms · Saad M</span>
+            <span>Commercial Terms · Click N Create</span>
           </div>
         </div>
 
@@ -136,7 +136,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
 
           <div className="flex items-center gap-2 text-xs font-mono text-[#1D4ED8] dark:text-[#7DD3FC] uppercase tracking-wider mb-3 font-bold">
             <FileText className="w-4 h-4" />
-            <span>Freelance Engineering Agreement</span>
+            <span>Commercial Services Agreement</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-black dark:text-[#F1F5F9]">
@@ -148,11 +148,11 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
             <span>·</span>
             <span><strong>Standard Rate:</strong> £35/hour</span>
             <span>·</span>
-            <span><strong>Operator:</strong> Saad M (Click N Create)</span>
+            <span><strong>Operator:</strong> Saad M · Click N Create</span>
           </div>
 
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-black dark:text-[#F1F5F9]/90 max-w-3xl font-medium">
-            These terms establish a transparent, fair, and professional working relationship between you (the Client) and <strong className="font-bold text-[#1D4ED8] dark:text-[#7DD3FC]">Saad M</strong> operating as <strong className="font-bold text-black dark:text-white">Click N Create</strong>. No hidden fees, no confusing legal jargon — just clean engineering agreements.
+            These terms establish a transparent, fair, and professional freelance partnership between you (the Client) and <strong className="font-bold text-[#1D4ED8] dark:text-[#7DD3FC]">Saad M · Click N Create</strong>. No hidden fees, no confusing legal jargon — just clear engineering agreements.
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
                 Have a specific project contract or NDA requirement?
               </h3>
               <p className="text-sm text-black dark:text-[#94A3B8] leading-relaxed font-sans font-medium">
-                I am happy to review and sign mutual Non-Disclosure Agreements (NDAs) and customize milestone deliverables to suit your enterprise or startup requirements.
+                I am happy to review and execute mutual Non-Disclosure Agreements (NDAs) and customize milestone deliverables to suit your enterprise or startup requirements.
               </p>
             </div>
 
@@ -223,7 +223,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
               </button>
 
               <a
-                href="mailto:saadm.clickncreate@gmail.com"
+                href={`mailto:${SITE_CONFIG.email}`}
                 className={`px-5 py-3.5 rounded-xl border font-mono text-xs flex items-center justify-center gap-2 transition-colors ${
                   isDark
                     ? 'border-white/15 hover:bg-white/10 text-[#F1F5F9]'

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, MessageSquareCode, ArrowUpRight, ShieldCheck, Zap, Code2 } from 'lucide-react';
+import { Sparkles, MessageSquareCode, ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from './SectionHeading.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 
@@ -16,7 +16,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContact }) => {
     <section id="about" className="relative py-24 md:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: High-Tech Credentials Matrix (No Cartoon Image) */}
+          {/* Left Column: Company Snapshot Matrix */}
           <div className="lg:col-span-5 flex justify-center w-full">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -42,23 +42,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContact }) => {
 
                 <div className="space-y-4 font-mono text-xs">
                   <div className="flex items-center justify-between py-1.5 border-b border-black/[0.05] dark:border-white/[0.05]">
-                    <span className="text-zinc-500">Founder & Engineer</span>
-                    <span className="font-bold text-sm">Saad M</span>
+                    <span className="text-zinc-500">Founder</span>
+                    <span className="font-bold text-sm text-[#00F0FF]">Saad M</span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5 border-b border-black/[0.05] dark:border-white/[0.05]">
-                    <span className="text-zinc-500">Brand</span>
-                    <span className="font-bold text-[#00F0FF]">Click N Create</span>
+                    <span className="text-zinc-500">Studio</span>
+                    <span className="font-bold">Click N Create</span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5 border-b border-black/[0.05] dark:border-white/[0.05]">
-                    <span className="text-zinc-500">Hourly Rate</span>
+                    <span className="text-zinc-500">Standard Rate</span>
                     <span className="font-bold text-cyan-400">£35 / hr</span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5 border-b border-black/[0.05] dark:border-white/[0.05]">
-                    <span className="text-zinc-500">Turnaround Speed</span>
-                    <span className="font-bold">1–3 Weeks</span>
+                    <span className="text-zinc-500">Base Location</span>
+                    <span className="font-bold">Bharuch, India · UK</span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5">
@@ -68,31 +68,31 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContact }) => {
                 </div>
 
                 <div className="pt-2 border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-zinc-500">
-                  <span>Bharuch, India & UK</span>
+                  <span>UK &amp; Worldwide Remote</span>
                   <span className="text-[#00F0FF]">Direct 1-on-1</span>
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Narrative */}
+          {/* Right Column: Developer Narrative */}
           <div className="lg:col-span-7 space-y-6">
             <SectionHeading
-              category="About"
-              title="THE PERSON BEHIND CLICK N CREATE"
-              subtitle="An independent, transparent approach to freelance web development."
+              category="About Saad M"
+              title="THE DEVELOPER BEHIND CLICK N CREATE"
+              subtitle="A direct, personal, and transparent approach to web engineering and digital design."
               className="mb-6"
             />
 
             <div className={`space-y-4 text-base leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
               <p>
-                Hello, I am <strong className={isDark ? 'text-white font-medium' : 'text-zinc-950 font-semibold'}>Saad M</strong>. Click N Create is my freelance digital development brand, dedicated to building responsive, aesthetically sharp, and high-performance websites and web applications for businesses, creators, and individuals.
+                Hi, I’m <strong className={isDark ? 'text-white font-medium' : 'text-zinc-950 font-semibold'}>Saad M</strong>, founder of <strong className={isDark ? 'text-white font-medium' : 'text-zinc-950 font-semibold'}>Click N Create</strong> — an independent freelance web developer and Electronics &amp; Communication Engineering undergraduate dedicated to building fast, conversion-oriented websites, e-commerce platforms, and interactive web applications worldwide.
               </p>
               <p>
-                As an independent developer, I do not operate as an agency with layers of sales reps or account managers. When you hire Click N Create, you collaborate directly with me. Every line of code, visual layout decision, and mobile responsiveness tweak is handled with personal care and accountability.
+                Unlike traditional bloated agencies that hide developers behind layers of account managers, working with me connects you directly 1-on-1 with the person designing and coding your website. Every architecture choice, interface detail, and mobile responsive breakpoint is handled with clear accountability.
               </p>
               <p>
-                My focus centers on combining modern frontend engineering—utilizing React, TypeScript, and Tailwind CSS—with distinctive glassmorphism and subtle motion design. I am committed to continuous learning, refining my craft, and delivering digital experiences that move people and serve real business needs.
+                My focus combines modern frontend engineering — React, TypeScript, and Tailwind CSS — with refined UI design systems and structured SEO to deliver digital products that perform reliably and scale effortlessly.
               </p>
             </div>
 
@@ -103,8 +103,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContact }) => {
               }`}>
                 <MessageSquareCode className="w-5 h-5 text-cyan-500 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className={`text-sm font-bold font-display ${isDark ? 'text-white' : 'text-zinc-900'}`}>Direct Communication</h4>
-                  <p className="text-xs text-zinc-500 mt-1">Speak directly with the developer building your site from day one.</p>
+                  <h4 className={`text-sm font-bold font-display ${isDark ? 'text-white' : 'text-zinc-900'}`}>Direct 1-on-1 Access</h4>
+                  <p className="text-xs text-zinc-500 mt-1">Collaborate directly with Saad M—the developer building your platform.</p>
                 </div>
               </div>
 
@@ -114,7 +114,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContact }) => {
                 <Sparkles className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
                 <div>
                   <h4 className={`text-sm font-bold font-display ${isDark ? 'text-white' : 'text-zinc-900'}`}>Design + Code Synergy</h4>
-                  <p className="text-xs text-zinc-500 mt-1">Visual aesthetic and performant code developed together in harmony.</p>
+                  <p className="text-xs text-zinc-500 mt-1">Visual aesthetics and performant engineering developed together in harmony.</p>
                 </div>
               </div>
             </div>

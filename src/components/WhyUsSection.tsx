@@ -17,9 +17,9 @@ export const WhyUsSection: React.FC = () => {
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
-          category="Why Click N Create"
+          category="Why Work With Saad M"
           title="PURPOSEFUL DEVELOPMENT, HONEST COLLABORATION"
-          subtitle="How I approach client projects as an independent freelance developer. No agency overhead, no inflated claims—just transparent execution and dedicated craftsmanship."
+          subtitle="How I deliver every client website at Click N Create: zero agency bloat, transparent £35/hr or fixed milestone execution, and direct 1-on-1 engineering craftsmanship."
           align="center"
         />
 

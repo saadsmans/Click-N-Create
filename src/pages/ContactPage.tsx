@@ -15,24 +15,26 @@ export const ContactPage: React.FC = () => {
 
   const emailDisplay = cms.emailAddress || SITE_CONFIG.email;
   const whatsappDisplay = cms.whatsappNumber || SITE_CONFIG.phone;
+  const linkedinDisplay = cms.linkedinUrl || SITE_CONFIG.linkedinUrl;
+  const instagramDisplay = cms.instagramUrl || SITE_CONFIG.instagramUrl;
 
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Contact Saad M | Hire Freelance Web Developer · Click N Create"
-        description="Get in touch directly with Saad M for new web development projects, bespoke quotes, WhatsApp chats, or quick questions. Response within 24 hours."
+        title="Contact Saad M | Click N Create — Freelance Web Developer"
+        description="Get in touch directly with Saad M at Click N Create for custom websites, interactive portfolios, e-commerce stores, bespoke project quotes, or WhatsApp consultations."
         canonicalPath="/contact"
         keywords={[
-          'contact freelance web developer',
-          'hire Saad M developer',
-          'Click N Create contact',
-          'request website quote',
-          'WhatsApp freelance developer'
+          'contact Saad M',
+          'contact Click N Create',
+          'freelance web developer contact',
+          'request website quote UK',
+          'Saad M LinkedIn Instagram'
         ]}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Direct Collaboration Context & Verified Contact Channels */}
+          {/* Left Column: Direct Company Channels */}
           <div className="lg:col-span-5 space-y-8">
             <div>
               <div className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-mono uppercase tracking-wider mb-4 ${
@@ -41,7 +43,7 @@ export const ContactPage: React.FC = () => {
                   : 'border-[#1D4ED8]/30 bg-[#F3E9DC]/75 text-[#1E40AF] shadow-2xs font-semibold'
               }`}>
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{cms.badgeText || 'Direct Inbound to Saad M'}</span>
+                <span>{cms.badgeText || 'Direct 1-on-1 Access · Saad M'}</span>
               </div>
 
               <h1 className={`text-4xl sm:text-5xl md:text-6xl font-black font-display tracking-tight leading-[1.05] ${
@@ -53,7 +55,7 @@ export const ContactPage: React.FC = () => {
               <p className={`mt-5 text-base sm:text-lg leading-relaxed ${
                 isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
               }`}>
-                {cms.heroSubtitle || 'You communicate directly with Saad M. Standard rate is £35/hr, with custom milestone scopes available. Messages submit straight to my personal inbox.'}
+                {cms.heroSubtitle || 'Connect directly 1-on-1 with Saad M at Click N Create. Transparent £35/hr flexible billing or custom fixed-milestone scopes — every message gets a direct personal reply within 24 hours.'}
               </p>
             </div>
 
@@ -75,9 +77,9 @@ export const ContactPage: React.FC = () => {
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className={`text-xs font-mono uppercase block ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>WhatsApp (Direct Chat)</span>
+                    <span className={`text-xs font-mono uppercase block ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>WhatsApp Saad Directly</span>
                     <span className={`text-sm font-bold font-display ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                      {whatsappDisplay}
+                      {whatsappDisplay} / +91 9265129400
                     </span>
                   </div>
                 </div>
@@ -113,7 +115,7 @@ export const ContactPage: React.FC = () => {
 
               {/* LinkedIn Card */}
               <a
-                href={cms.linkedinUrl || SITE_CONFIG.linkedinUrl}
+                href={linkedinDisplay}
                 target="_blank"
                 rel="noreferrer"
                 className={`p-4 rounded-2xl border flex items-center justify-between transition-all group ${
@@ -142,31 +144,27 @@ export const ContactPage: React.FC = () => {
 
               {/* Instagram Card */}
               <a
-                href={cms.instagramUrl || SITE_CONFIG.instagramUrl}
+                href={instagramDisplay}
                 target="_blank"
                 rel="noreferrer"
                 className={`p-4 rounded-2xl border flex items-center justify-between transition-all group ${
                   isDark
-                    ? 'border-white/10 bg-[#0C1222]/85 hover:border-[#38BDF8]/40 hover:bg-[#38BDF8]/5'
-                    : 'border-black/10 bg-white hover:border-[#1D4ED8]/50 hover:bg-[#F3E9DC]/40 shadow-2xs'
+                    ? 'border-white/10 bg-[#0C1222]/85 hover:border-pink-500/40 hover:bg-pink-500/5'
+                    : 'border-black/10 bg-white hover:border-pink-500/50 hover:bg-pink-50/40 shadow-2xs'
                 }`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                    isDark ? 'bg-[#7DD3FC]/10 text-[#7DD3FC]' : 'bg-[#F3E9DC] text-[#1D4ED8]'
-                  }`}>
+                  <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center shrink-0">
                     <Instagram className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className={`text-xs font-mono uppercase block ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Instagram Direct</span>
+                    <span className={`text-xs font-mono uppercase block ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Instagram</span>
                     <span className={`text-sm font-bold font-display ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                      @saads.125 on Instagram
+                      {SITE_CONFIG.instagramHandle}
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className={`w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform ${
-                  isDark ? 'text-[#7DD3FC]' : 'text-[#1D4ED8]'
-                }`} />
+                <ArrowUpRight className="w-4 h-4 text-pink-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </div>
 
@@ -178,13 +176,13 @@ export const ContactPage: React.FC = () => {
             }`}>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>{cms.availabilityText || 'Rate: £35/hr · Open for 2026 Projects'}</span>
+                <span>{cms.availabilityText || 'Rate: £35/hr · Currently Available for New Projects'}</span>
               </div>
               <span className="font-bold">{cms.availabilityStatus || 'Active'}</span>
             </div>
           </div>
 
-          {/* Right Column: Project Enquiry Form (Dispatches to saadm.clickncreate@gmail.com) */}
+          {/* Right Column: Project Enquiry Form */}
           <div className="lg:col-span-7">
             <ContactForm />
           </div>
@@ -233,7 +231,7 @@ export const ContactPage: React.FC = () => {
               </h3>
               <span className={`inline-flex items-center gap-1 text-[11px] font-mono ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
                 <Clock className="w-3.5 h-3.5" />
-                <span>Mon–Sat · UK/EU/IN</span>
+                <span>Mon–Sat · UK & Global</span>
               </span>
             </div>
 

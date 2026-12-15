@@ -57,7 +57,7 @@ export const StandardsPage: React.FC<StandardsPageProps> = ({ onNavigate }) => {
       icon: Gauge,
       title: 'Sub-Second Speed & Core Web Vitals',
       description:
-        'Every millisecond of latency costs conversions. I engineer lightweight modern React builds powered by Vite and Tailwind CSS. By omitting heavy WordPress plugin stacks, page speed scores consistently hit 95–100 across mobile and desktop.',
+        'Every millisecond of latency costs conversions. I craft lightweight modern React builds powered by Vite and Tailwind CSS. By eliminating bloated plugin stacks, page speed scores consistently hit 95–100 across mobile and desktop.',
       checklist: [
         'Automated image conversion to WebP format with responsive srcset',
         'Tree-shaken JavaScript bundles with dynamic route-based code splitting',
@@ -69,7 +69,7 @@ export const StandardsPage: React.FC<StandardsPageProps> = ({ onNavigate }) => {
       icon: Eye,
       title: 'WCAG AA Accessibility & Inclusivity',
       description:
-        'Digital experiences should be accessible to all humans regardless of device, vision, or motor capability. Click N Create builds with strict semantic HTML standards.',
+        'Digital experiences should be accessible to all humans regardless of device, vision, or motor capability. Every site I build adheres to strict semantic HTML standards.',
       checklist: [
         'Keyboard focus states with visible high-contrast ring indicators',
         'Calibrated color contrast ratios (exceeding 4.5:1 for body copy)',
@@ -93,7 +93,7 @@ export const StandardsPage: React.FC<StandardsPageProps> = ({ onNavigate }) => {
       icon: Code2,
       title: 'Type-Safe Architecture & Clean Code',
       description:
-        'Code maintainability is non-negotiable. I write strictly typed TypeScript with modular functional components. This ensures your website can be easily extended by any developer without breaking.',
+        'Code maintainability is non-negotiable. We write strictly typed TypeScript with modular functional components so your platform can be cleanly extended by any engineering team without breaking.',
       checklist: [
         'Strict TypeScript validation preventing runtime errors',
         'Modular atomic component library organized by clear responsibility',
@@ -130,12 +130,12 @@ export const StandardsPage: React.FC<StandardsPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-28 pb-24 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Technical Standards, Core Web Vitals & Speed | Click N Create"
-        description="Review Click N Create's rigorous technical standards: 98+ Google Lighthouse scores, sub-second load times, WCAG AA accessibility, and 100% clean code ownership."
+        title="Technical Standards, Core Web Vitals & Speed | Saad M · Click N Create"
+        description="Review Saad M's rigorous technical standards at Click N Create: 98+ Google Lighthouse scores, sub-second load times, WCAG AA accessibility, and 100% clean code ownership."
         canonicalPath="/standards"
         keywords={[
-          'Core Web Vitals freelance developer',
-          'fast website developer',
+          'Core Web Vitals web developer',
+          'fast website development UK',
           'Google Lighthouse 98 score',
           'accessible web development',
           'clean TypeScript code standards'
@@ -168,7 +168,7 @@ export const StandardsPage: React.FC<StandardsPageProps> = ({ onNavigate }) => {
               isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
             }`}
           >
-            {cms.heroSubtitle || 'Behind the elevated design lies uncompromising frontend engineering. Here is how Saad M builds websites for speed, accessibility, bulletproof security, and seamless long-term scalability.'}
+            {cms.heroSubtitle || 'Behind the elevated design lies uncompromising frontend engineering. Here is how Click N Create engineers websites for speed, accessibility, bulletproof security, and long-term scalability.'}
           </p>
         </div>
 
@@ -385,7 +385,7 @@ export const StandardsPage: React.FC<StandardsPageProps> = ({ onNavigate }) => {
                   : 'border-black/15 bg-[#F3F6FA] hover:bg-[#F3E9DC] text-[#0F172A]'
               }`}
             >
-              Contact Saad M Direct
+              Contact Saad M Directly
             </button>
           </div>
         </div>

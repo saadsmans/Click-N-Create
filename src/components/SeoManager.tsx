@@ -99,7 +99,7 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ seoConfig, onSave }) => 
   // AI Improver State
   const [aiTargetPage, setAiTargetPage] = useState<string>('/');
   const [aiFocusKeyword, setAiFocusKeyword] = useState<string>('freelance web developer UK');
-  const [aiCustomGoals, setAiCustomGoals] = useState<string>('Rank #1 on Google for high-paying freelance web development projects');
+  const [aiCustomGoals, setAiCustomGoals] = useState<string>('Rank #1 on Google for high-value UK freelance web engineering and e-commerce projects');
   const [aiLoading, setAiLoading] = useState(false);
   const [aiResult, setAiResult] = useState<SeoAiImproveResult | null>(null);
   const [aiAppliedSuccess, setAiAppliedSuccess] = useState(false);
@@ -551,13 +551,14 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ seoConfig, onSave }) => 
                 >
                   <option value="/">Home Page (/)</option>
                   <option value="/services">Services Catalog (/services)</option>
-                  <option value="/portfolio">Portfolio & Case Studies (/portfolio)</option>
-                  <option value="/pricing">Pricing & Hourly Rate (/pricing)</option>
+                  <option value="/pricing">Pricing &amp; Hourly Rate (/pricing)</option>
                   <option value="/estimator">Project Cost Estimator (/estimator)</option>
+                  <option value="/my-works">My Works Showcase (/my-works)</option>
+                  <option value="/portfolio">Saad M Portfolio &amp; CV (/portfolio)</option>
                   <option value="/about">About Saad M (/about)</option>
                   <option value="/faq">FAQ Page (/faq)</option>
-                  <option value="/contact">Contact & Hire (/contact)</option>
-                  <option value="/process">Design & Build Process (/process)</option>
+                  <option value="/contact">Contact &amp; Enquiries (/contact)</option>
+                  <option value="/process">Design &amp; Build Process (/process)</option>
                   <option value="/standards">Engineering Standards (/standards)</option>
                 </select>
               </div>
@@ -579,7 +580,7 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ seoConfig, onSave }) => 
                   type="text"
                   value={aiCustomGoals}
                   onChange={(e) => setAiCustomGoals(e.target.value)}
-                  placeholder="e.g. Rank #1 for £35/hr developer"
+                  placeholder="e.g. Rank #1 for UK freelance web developer"
                   className="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/60 text-white"
                 />
               </div>
@@ -590,11 +591,11 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ seoConfig, onSave }) => 
               <span className="text-zinc-500">Quick suggestions:</span>
               {[
                 'freelance web developer UK',
-                'hire React developer London',
-                'Shopify ecommerce expert UK',
-                'WordPress website developer',
-                'affordable web design £35/hr',
-                'custom web app development',
+                'React developer London',
+                'Shopify ecommerce developer UK',
+                'WordPress freelance developer',
+                'transparent web design £35/hr',
+                'Saad M Click N Create',
               ].map((kw) => (
                 <button
                   key={kw}
@@ -1020,14 +1021,13 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ seoConfig, onSave }) => 
                 onChange={(e) => setDraft({ ...draft, jsonLdType: e.target.value as any })}
                 className="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/40 text-white"
               >
-                <option value="ProfessionalService">ProfessionalService (Recommended)</option>
-                <option value="Organization">Organization</option>
-                <option value="Person">Person (Freelancer)</option>
+                <option value="Organization">Organization (Recommended)</option>
+                <option value="ProfessionalService">ProfessionalService</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-zinc-400 uppercase mb-1">Brand / Studio Name</label>
+              <label className="block text-zinc-400 uppercase mb-1">Company Legal Name</label>
               <input
                 type="text"
                 value={draft.companyLegalName}
@@ -1037,7 +1037,7 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ seoConfig, onSave }) => 
             </div>
 
             <div>
-              <label className="block text-zinc-400 uppercase mb-1">Founder / Lead Engineer</label>
+              <label className="block text-zinc-400 uppercase mb-1">Department / Desk Name</label>
               <input
                 type="text"
                 value={draft.founderName}
@@ -1075,13 +1075,12 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ seoConfig, onSave }) => 
                   '@context': 'https://schema.org',
                   '@type': draft.jsonLdType,
                   name: draft.companyLegalName,
-                  alternateName: 'Click N Create',
-                  founder: {
-                    '@type': 'Person',
-                    name: draft.founderName,
-                    jobTitle: 'Lead Full-Stack Web Developer & Designer',
-                    email: 'saadm.clickncreate@gmail.com',
-                  },
+                  alternateName: 'Click N Create — Saad M',
+                  email: 'saadm.clickncreate@gmail.com',
+                  sameAs: [
+                    'https://www.linkedin.com/in/saad-m-aa54bb375?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+                    'https://www.instagram.com/saads.125?exln=aXEyZnduNGc3dThj',
+                  ],
                   url: draft.siteUrl,
                   description: draft.siteDescription,
                   priceRange: draft.priceRange,

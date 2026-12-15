@@ -199,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenT
                         <span className={isDark ? 'text-[#00F0FF] font-bold uppercase tracking-widest' : 'text-cyan-700 font-bold uppercase tracking-widest'}>
                           Studio Directory
                         </span>
-                        <span className="text-slate-400">Saad M</span>
+                        <span className="text-slate-400">Saad M · Click N Create</span>
                       </div>
 
                       {/* Theme Mode Toggle Row */}
@@ -215,22 +215,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenT
 
                       <div className="space-y-1">
                         <a
-                          href="/portfolio"
-                          onClick={(e) => handleLinkClick(e, '/portfolio')}
+                          href="/my-works"
+                          onClick={(e) => handleLinkClick(e, '/my-works')}
                           className={`flex items-center gap-3 p-2.5 rounded-xl text-xs font-mono transition-all group ${
                             isDark ? 'hover:bg-[#38BDF8]/12 text-slate-100' : 'hover:bg-slate-100 text-slate-900'
                           }`}
                         >
-                          <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isDark ? 'bg-[#38BDF8]/15 text-[#38BDF8]' : 'bg-[#2563EB]/12 text-[#1D4ED8]'}`}>
-                            <Sparkles className="w-3.5 h-3.5" />
+                          <div className="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                            <Layers className="w-3.5 h-3.5" />
                           </div>
                           <div className="flex-1">
                             <div className="font-bold flex items-center justify-between">
-                              <span>Portfolio &amp; CV</span>
-                              <span className={`text-[10px] ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>RESUME</span>
+                              <span>My Works</span>
+                              <span className="text-[10px] text-cyan-500">LIVE UI</span>
                             </div>
                             <span className="text-[10px] text-slate-400 block">
-                              Projects &amp; CV PDF Download
+                              Built client website previews
                             </span>
                           </div>
                         </a>
@@ -311,7 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenT
                           <div className="flex-1">
                             <div className="font-bold">About Saad M</div>
                             <span className="text-[10px] text-slate-400 block">
-                              Independent developer
+                              Background &amp; engineering roots
                             </span>
                           </div>
                         </a>
@@ -327,7 +327,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenT
                             <HelpCircle className="w-3.5 h-3.5" />
                           </div>
                           <div className="flex-1">
-                            <div className="font-bold">FAQ Directory (25+)</div>
+                            <div className="font-bold">FAQ Directory (33+)</div>
                             <span className="text-[10px] text-slate-400 block">
                               Full answers database
                             </span>
@@ -407,7 +407,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenT
                         Navigation Menu
                       </span>
                     </div>
-                    <span className="text-slate-400 text-[10px] font-mono">Saad M</span>
+                    <span className="text-slate-400 text-[10px] font-mono">Saad M · Click N Create</span>
                   </div>
 
                   {/* Theme Mode Toggle Row */}

@@ -21,9 +21,10 @@ import { HomePage } from './pages/HomePage.tsx';
 
 const ServicesPage = lazy(() => import('./pages/ServicesPage.tsx').then((m) => ({ default: m.ServicesPage })));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage.tsx').then((m) => ({ default: m.ServiceDetailPage })));
-const AboutPage = lazy(() => import('./pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage })));
 const MyWorksPage = lazy(() => import('./pages/MyWorksPage.tsx').then((m) => ({ default: m.MyWorksPage })));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage.tsx').then((m) => ({ default: m.ProjectDetailPage })));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage.tsx').then((m) => ({ default: m.PortfolioPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage.tsx').then((m) => ({ default: m.PricingPage })));
 const ProcessPage = lazy(() => import('./pages/ProcessPage.tsx').then((m) => ({ default: m.ProcessPage })));
 const FAQPage = lazy(() => import('./pages/FAQPage.tsx').then((m) => ({ default: m.FAQPage })));
@@ -65,11 +66,13 @@ function AppContent() {
   // Idle-prefetch primary navigation chunks so route transitions feel instant
   useEffect(() => {
     const prefetchCoreRoutes = () => {
-      import('./pages/MyWorksPage.tsx').catch(() => {});
-      import('./pages/PortfolioPage.tsx').catch(() => {});
       import('./pages/ServicesPage.tsx').catch(() => {});
+      import('./pages/MyWorksPage.tsx').catch(() => {});
+      import('./pages/ProjectDetailPage.tsx').catch(() => {});
+      import('./pages/PortfolioPage.tsx').catch(() => {});
       import('./pages/EstimatorPage.tsx').catch(() => {});
       import('./pages/AboutPage.tsx').catch(() => {});
+      import('./pages/PricingPage.tsx').catch(() => {});
     };
 
     const w = window as unknown as {
@@ -145,16 +148,16 @@ function AppContent() {
       return <ServicesPage onNavigate={handleNavigate} />;
     }
 
-    if (path === '/about') {
-      return <AboutPage onNavigate={handleNavigate} />;
-    }
-
     if (path === '/my-works' || path === '/works') {
       return <MyWorksPage onNavigate={handleNavigate} />;
     }
 
     if (path === '/portfolio') {
       return <PortfolioPage onNavigate={handleNavigate} />;
+    }
+
+    if (path === '/about') {
+      return <AboutPage onNavigate={handleNavigate} />;
     }
 
     if (path === '/pricing') {
@@ -196,6 +199,21 @@ function AppContent() {
     if (path.startsWith('/services/')) {
       const slug = path.replace('/services/', '').replace(/\/$/, '');
       return <ServiceDetailPage slug={slug} onNavigate={handleNavigate} />;
+    }
+
+    if (path.startsWith('/projects/')) {
+      const slug = path.replace('/projects/', '').replace(/\/$/, '');
+      return <ProjectDetailPage slug={slug} onNavigate={handleNavigate} />;
+    }
+
+    if (path.startsWith('/my-works/')) {
+      const slug = path.replace('/my-works/', '').replace(/\/$/, '');
+      return <ProjectDetailPage slug={slug} onNavigate={handleNavigate} />;
+    }
+
+    if (path.startsWith('/works/')) {
+      const slug = path.replace('/works/', '').replace(/\/$/, '');
+      return <ProjectDetailPage slug={slug} onNavigate={handleNavigate} />;
     }
 
     return <NotFoundPage onNavigate={handleNavigate} />;

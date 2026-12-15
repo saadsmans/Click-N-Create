@@ -361,7 +361,7 @@ const ARCHETYPE_STEP2_CONFIG: Record<string, Step2Config> = {
       {
         id: 'ops-uptime-monitoring',
         name: '24/7 Uptime Checking (Instant Alerts)',
-        description: 'Automatic system checks your website every minute. If it ever goes down, Saad gets an alert immediately to fix it.',
+        description: 'Automatic system checks your website every minute. If it ever goes down, I receive an immediate alert to fix it.',
         hours: 1.0,
         badge: '24/7 CHECKS',
       },
@@ -390,14 +390,14 @@ const ARCHETYPE_STEP2_CONFIG: Record<string, Step2Config> = {
         },
         {
           id: 'needs-refinement',
-          label: 'I Have Rough Drafts',
-          sub: 'I help polish and organize your text (+1.5h)',
+          label: 'We Have Rough Drafts',
+          sub: 'Saad polishes and organizes your copy (+1.5h)',
           hours: 1.5,
         },
         {
           id: 'from-scratch',
           label: 'Need Help from Scratch',
-          sub: 'I write professional words and find great photos (+3h)',
+          sub: 'Saad writes professional copy and sources crisp visuals (+3h)',
           hours: 3,
         },
       ],
@@ -433,8 +433,8 @@ const ARCHETYPE_STEP2_CONFIG: Record<string, Step2Config> = {
       },
       {
         id: 'web-training-video',
-        name: 'Personal Video Guide on How to Edit Words',
-        description: 'A short, easy-to-follow video showing you exactly how to change words, update prices, or add pictures yourself anytime.',
+        name: 'Custom Recorded Team Video Guide',
+        description: 'A short, easy-to-follow video showing your team exactly how to update copy, prices, or images anytime.',
         hours: 1.2,
         badge: 'EASY UPDATES',
       },
@@ -688,7 +688,7 @@ export const EstimatorPage: React.FC<EstimatorPageProps> = ({ onNavigate }) => {
       : 'Standard';
 
     return `CLICK N CREATE · PROJECT PRICE ESTIMATE
-Prepared by Saad M (Freelance Web Developer & Designer)
+Prepared by Click N Create (UK Digital Web Engineering & Design Company)
 --------------------------------------------------
 Service Category: ${currentArchetype.serviceCategory}
 Project Type: ${currentArchetype.name}
@@ -710,9 +710,10 @@ ESTIMATED WORK TIME: ~${totalEstimatedHours} hours
 RATE: £${SITE_CONFIG.hourlyRateNumber}/hour (Fixed milestone package available)
 ESTIMATED TOTAL COST: £${totalCost.toLocaleString()}
 
-Contact Saad directly:
-Email: saadm.clickncreate@gmail.com
-WhatsApp: +44 7927 548123`;
+Contact Click N Create:
+Email: ${SITE_CONFIG.email}
+WhatsApp: ${SITE_CONFIG.phone}
+LinkedIn: ${SITE_CONFIG.linkedinUrl}`;
   };
 
   const saveQuoteToBackend = async () => {
@@ -756,13 +757,13 @@ WhatsApp: +44 7927 548123`;
   return (
     <div className="pt-28 pb-24 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Interactive Project Cost & Hour Estimator | Click N Create"
-        description="Calculate instant upfront website prices, development hours, and milestone scopes with Saad M's transparent £35/hr interactive project estimator."
+        title="Interactive Project Cost & Hour Estimator | Saad M · Click N Create"
+        description="Calculate instant upfront website prices, engineering hours, and milestone scopes with Saad M's transparent £35/hr interactive project estimator at Click N Create."
         canonicalPath="/estimator"
         keywords={[
           'website cost estimator',
           'calculate website price',
-          'freelance developer cost calculator',
+          'freelance web developer cost calculator UK',
           'hourly rate project calculator',
           'Click N Create estimator'
         ]}
@@ -1299,7 +1300,7 @@ WhatsApp: +44 7927 548123`;
                   </span>
                 </div>
                 <p className={`text-[11px] leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                  Clear, honest pricing based on £35/hr. Full ownership of all files and code, zero surprise charges, and direct communication with Saad.
+                  Clear, honest pricing based on £35/hr. Full ownership of all files and code, zero surprise charges, and direct communication with Saad M.
                 </p>
               </div>
 
@@ -1349,7 +1350,7 @@ WhatsApp: +44 7927 548123`;
                     }`}
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    <span>Email Saad</span>
+                    <span>Email Saad M</span>
                   </button>
                 </div>
               </div>
@@ -1374,8 +1375,8 @@ WhatsApp: +44 7927 548123`;
               <ul className="space-y-1.5 pl-6 list-disc">
                 <li>100% full ownership of all website code and graphics</li>
                 <li>Fixed-price milestone agreement so your price never changes</li>
-                <li>Personal video tutorial on how to update words and photos yourself</li>
-                <li>Direct phone & WhatsApp support with Saad</li>
+                <li>Custom recorded video tutorial for effortless team updates</li>
+                <li>Direct phone &amp; WhatsApp support with Saad M (Founder)</li>
               </ul>
             </div>
           </div>

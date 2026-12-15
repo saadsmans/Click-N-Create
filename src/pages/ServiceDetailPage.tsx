@@ -32,7 +32,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
       <div className="pt-40 pb-24 text-center px-4">
         <SEOHead
           title="Service Not Found | Click N Create"
-          description="The requested freelance service could not be located."
+          description="The requested Click N Create service page could not be located."
           canonicalPath="/services"
         />
         <h1 className="text-3xl font-display font-bold mb-4">Service Not Found</h1>
@@ -67,15 +67,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
   return (
     <div className="pt-28 pb-24 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title={`${service.title} | Click N Create — Saad M`}
+        title={`${service.title} | Saad M · Click N Create`}
         description={service.shortDescription}
         canonicalPath={`/services/${service.slug}`}
         keywords={[
           service.title.toLowerCase(),
-          `freelance ${service.title.toLowerCase()}`,
-          `${service.slug} developer`,
+          `${service.title.toLowerCase()} UK`,
+          `${service.slug} freelancer`,
           'Click N Create services',
-          'Saad M web developer',
+          'Saad M freelance web developer',
         ]}
         schemaJson={{
           '@context': 'https://schema.org',
@@ -84,6 +84,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
           provider: {
             '@type': 'ProfessionalService',
             name: 'Click N Create — Saad M',
+            url: 'https://clickncreate.co.uk',
           },
           description: service.shortDescription,
           offers: {
@@ -277,7 +278,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
               {service.typicalTimeline}
             </p>
             <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-              Direct communication with Saad M
+              Direct communication with Saad M (zero middlemen)
             </p>
           </div>
 

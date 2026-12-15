@@ -101,10 +101,12 @@ export const LivePreviewBar: React.FC<LivePreviewBarProps> = ({ currentPath, onN
 
   const pages = [
     { label: 'Home', path: '/' },
+    { label: 'My Works', path: '/my-works' },
+    { label: 'Portfolio', path: '/portfolio' },
     { label: 'Services', path: '/services' },
     { label: 'Pricing', path: '/pricing' },
-    { label: 'Portfolio', path: '/portfolio' },
     { label: 'Estimator', path: '/estimator' },
+    { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];
 

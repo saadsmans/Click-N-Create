@@ -37,17 +37,6 @@ export interface AddonCapability {
   summary: string;
 }
 
-export interface WorkArchitecturalSpec {
-  id: string;
-  client: string;
-  domain: string;
-  problemSolved: string;
-  architectureDecision: string;
-  performanceTarget: string;
-  responsiveScope: string;
-  deliveryWindow: string;
-}
-
 export interface BudgetBenchmark {
   tier: string;
   title: string;
@@ -68,8 +57,8 @@ export interface TimezoneWindow {
 export const PLATFORM_COMPARISON_ROWS: PlatformComparisonRow[] = [
   {
     criterion: 'Best Suited For',
-    reactCustom: 'Custom business sites, interactive tools, SaaS MVPs & modern portfolios',
-    wordpress: 'Content-heavy company sites, blogs & teams editing pages regularly',
+    reactCustom: 'Custom corporate websites, interactive tools, SaaS MVPs & client portals',
+    wordpress: 'Content-heavy company sites, editorial blogs & teams editing pages regularly',
     shopifyWoo: 'Retail brands selling physical or digital products online',
   },
   {
@@ -80,13 +69,13 @@ export const PLATFORM_COMPARISON_ROWS: PlatformComparisonRow[] = [
   },
   {
     criterion: 'Content & Text Editing',
-    reactCustom: 'Clean JSON/CMS sections + step-by-step video walkthrough',
+    reactCustom: 'Clean CMS sections + step-by-step team video walkthrough',
     wordpress: 'Visual block editor with zero code required',
-    shopifyWoo: 'Visual product, price & inventory dashboard (phone app ready)',
+    shopifyWoo: 'Visual product, price & inventory dashboard (mobile app ready)',
   },
   {
     criterion: 'Monthly Platform Software Fee',
-    reactCustom: '£0 hosting tier available (Vercel / Cloudflare free commercial tiers)',
+    reactCustom: '£0 hosting tier available (Vercel / Cloudflare commercial tiers)',
     wordpress: 'Standard shared/cloud PHP hosting (~£5–£15/mo paid directly)',
     shopifyWoo: 'Shopify subscription (from ~£19/mo) or £0 software fee on WooCommerce',
   },
@@ -98,7 +87,7 @@ export const PLATFORM_COMPARISON_ROWS: PlatformComparisonRow[] = [
   },
   {
     criterion: 'Typical Build Timeline',
-    reactCustom: '5 days – 3 weeks depending on interactive tools',
+    reactCustom: '5 days – 3 weeks depending on interactive modules',
     wordpress: '1 – 2 weeks for 4–8 custom pages',
     shopifyWoo: '2 – 3 weeks with catalog, shipping rules & live payment testing',
   },
@@ -111,11 +100,11 @@ export const INDUSTRIES_SERVED: IndustryBlueprint[] = [
     sector: 'Trades & Local Services',
     idealFor: 'Plumbers, Electricians, Builders, Cleaning & Maintenance Firms',
     summary:
-      'Service websites designed to convert mobile local searches into direct phone calls, WhatsApp messages, and quote requests.',
+      'Service websites designed to convert mobile local searches into direct phone calls, WhatsApp messages, and qualified quote requests.',
     keyFeatures: [
       'Click-to-call & WhatsApp sticky action buttons on mobile',
       'Postcode coverage checker & itemized service areas',
-      'Before/after gallery & transparent starting price tables',
+      'Project showcase gallery & transparent starting price tables',
       'LocalBusiness Schema markup for Google Search & Maps visibility',
     ],
     recommendedServiceSlug: 'web-development',
@@ -125,7 +114,7 @@ export const INDUSTRIES_SERVED: IndustryBlueprint[] = [
     id: 'retail-ecommerce',
     index: '02',
     sector: 'Retail & Online Shops',
-    idealFor: 'Clothing Labels, Specialty Food, Electronics & Craft Sellers',
+    idealFor: 'Apparel Brands, Specialty Food, Electronics & DTC Retailers',
     summary:
       'Mobile-first storefronts engineered for fast browsing, variant selection, and frictionless card or Apple Pay checkout.',
     keyFeatures: [
@@ -141,14 +130,14 @@ export const INDUSTRIES_SERVED: IndustryBlueprint[] = [
     id: 'clinics-salons',
     index: '03',
     sector: 'Clinics, Salons & Wellness',
-    idealFor: 'Dental Practices, Aesthetics Studios, Barbers & Fitness Coaches',
+    idealFor: 'Dental Practices, Aesthetics Clinics, Salons & Health Studios',
     summary:
-      'Calm, high-trust digital presences featuring clear treatment menus, practitioner profiles, and instant booking links.',
+      'Calm, high-trust digital presences featuring clear treatment menus, practitioner directories, and instant booking flows.',
     keyFeatures: [
       'Categorized treatment price lists & duration breakdowns',
       'Direct calendar / booking system embed & WhatsApp triage',
       'Accessible typography & WCAG AA contrast across light/dark modes',
-      'Patient/client FAQ accordions addressing common preparation queries',
+      'Patient & client FAQ accordions addressing common preparation queries',
     ],
     recommendedServiceSlug: 'web-development',
     estimatedTurnaround: '1 – 2 Weeks',
@@ -156,15 +145,15 @@ export const INDUSTRIES_SERVED: IndustryBlueprint[] = [
   {
     id: 'hospitality',
     index: '04',
-    sector: 'Restaurants, Cafes & Takeaways',
-    idealFor: 'Independent Restaurants, Specialty Coffee Shops & Catering Brands',
+    sector: 'Restaurants, Cafes & Hospitality',
+    idealFor: 'Independent Restaurants, Specialty Coffee Brands & Catering Groups',
     summary:
       'Fast-loading mobile menus (no heavy PDF pinches), table reservation triggers, and seasonal promotional banners.',
     keyFeatures: [
       'Filterable HTML digital menu with dietary & allergen tags',
       'Embedded Google Maps directions & live opening-hours table',
       'Direct commission-free takeaway or table enquiry routing',
-      'Matched Instagram/print QR flyer assets included if needed',
+      'Matched digital & print QR menu flyer assets included if needed',
     ],
     recommendedServiceSlug: 'branding-and-design',
     estimatedTurnaround: '5 – 12 Days',
@@ -172,13 +161,13 @@ export const INDUSTRIES_SERVED: IndustryBlueprint[] = [
   {
     id: 'consultants-startups',
     index: '05',
-    sector: 'Consultants & Early-Stage Startups',
-    idealFor: 'B2B Advisors, SaaS Founders, Accountants & Boutique Agencies',
+    sector: 'Consultancies & Scaling Startups',
+    idealFor: 'B2B Advisors, SaaS Companies, Accountants & Professional Firms',
     summary:
       'Authority websites paired with interactive cost estimators, intake calculators, or authenticated client dashboards.',
     keyFeatures: [
       'Interactive ROI or project cost calculator tailored to your pricing',
-      'Structured case-study & service methodology breakdowns',
+      'Structured capability & service methodology breakdowns',
       'Lead-qualifying multi-step enquiry forms routed to your CRM/inbox',
       'Strict TypeScript modular codebase ready for internal scaling',
     ],
@@ -186,20 +175,20 @@ export const INDUSTRIES_SERVED: IndustryBlueprint[] = [
     estimatedTurnaround: '2 – 4 Weeks',
   },
   {
-    id: 'portfolios-academics',
+    id: 'b2b-education',
     index: '06',
-    sector: 'Engineers, Academics & Creators',
-    idealFor: 'University Graduates, Researchers, Designers & Independent Creators',
+    sector: 'Logistics, Education & B2B Portals',
+    idealFor: 'Training Providers, Logistics Operators, Property Groups & Agencies',
     summary:
-      'Distinctive interactive portfolios showcasing verified credentials, live demonstrations, and downloadable CV records.',
+      'Structured multi-page corporate sites and role-based web portals designed to streamline operations, bookings, and customer onboarding.',
     keyFeatures: [
-      'Structured academic timeline, coursework & internship showcases',
-      'Interactive demos or virtual lab modules tailored to your field',
-      'Printable CV modal / PDF download + direct recruiter contact links',
-      'Deployed on global edge CDN with custom share preview cards',
+      'Role-based client login portals & document download centers',
+      'Interactive scheduling, quote pipelines & automated PDF exports',
+      'Enterprise-grade HTTPS security & GDPR-ready consent architecture',
+      'Deployed on global edge CDN with crisp LinkedIn & WhatsApp link cards',
     ],
-    recommendedServiceSlug: 'web-development',
-    estimatedTurnaround: '5 – 7 Days',
+    recommendedServiceSlug: 'web-app-development',
+    estimatedTurnaround: '2 – 3 Weeks',
   },
 ];
 
@@ -208,25 +197,25 @@ export const HANDOVER_DELIVERABLES: HandoverItem[] = [
     number: '01',
     title: '100% Code, Domain & Account Ownership',
     description:
-      'Every GitHub repository, domain DNS configuration, and hosting account stays under your credentials. No proprietary lock-in or holding domains hostage.',
+      'Every GitHub repository, domain DNS configuration, and hosting account stays under your company credentials. Zero proprietary lock-in.',
   },
   {
     number: '02',
-    title: 'Custom Recorded Editing Walkthrough',
+    title: 'Custom Recorded Team Walkthrough',
     description:
-      'You receive a clear video walkthrough recorded specifically for your finished site showing how to update copy, swap images, or manage products safely.',
+      'Your staff receives a clear video walkthrough recorded specifically for your finished platform showing how to update copy, swap images, or manage products safely.',
   },
   {
     number: '03',
     title: '30-Day Post-Launch Care Included',
     description:
-      'Every new build carries 30 calendar days of complimentary bug fixes, browser tweaks, and launch support after going live.',
+      'Every new build carries 30 calendar days of complimentary bug fixes, browser refinements, and launch support after going live.',
   },
   {
     number: '04',
     title: 'Google Search Console & Sitemap Check',
     description:
-      'XML sitemap submission, canonical tags, OpenGraph WhatsApp share cards, and Schema.org structured data verified prior to handover.',
+      'XML sitemap submission, canonical tags, OpenGraph LinkedIn & WhatsApp share cards, and Schema.org structured data verified prior to handover.',
   },
   {
     number: '05',
@@ -238,7 +227,7 @@ export const HANDOVER_DELIVERABLES: HandoverItem[] = [
     number: '06',
     title: 'Transparent Support at £35/hr Anytime',
     description:
-      'Need seasonal banners, a new landing page, or feature expansions months later? Message Saad directly on WhatsApp for pay-as-you-go hourly help.',
+      'Need seasonal campaigns, a new landing page, or feature expansions months later? Message Saad directly on WhatsApp or email for pay-as-you-go support.',
   },
 ];
 
@@ -252,7 +241,7 @@ export const SERVICE_SELECTION_MATRIX: ServiceSelectionGuideRow[] = [
     keyOutcome: 'Shopify or WooCommerce store with cart, variants & Apple Pay',
   },
   {
-    goal: 'Launch a fast business website or personal portfolio',
+    goal: 'Launch a fast corporate website or business platform',
     recommendedService: '02. Web Development',
     slug: 'web-development',
     typicalHours: '10 – 25 hrs',
@@ -260,7 +249,7 @@ export const SERVICE_SELECTION_MATRIX: ServiceSelectionGuideRow[] = [
     keyOutcome: 'Sub-second responsive website built with React or WordPress',
   },
   {
-    goal: 'Create a memorable logo, colour system & print flyers',
+    goal: 'Create a memorable logo, brand system & print collateral',
     recommendedService: '03. Branding & Design',
     slug: 'branding-and-design',
     typicalHours: '6 – 14 hrs',
@@ -300,9 +289,9 @@ export const ADDON_CAPABILITIES: AddonCapability[] = [
     summary: 'Compress oversized assets, eliminate render-blocking scripts, and boost mobile Lighthouse performance.',
   },
   {
-    title: 'WhatsApp & Social OpenGraph Card Kit',
+    title: 'LinkedIn & WhatsApp OpenGraph Card Kit',
     estimate: '1.5 – 2 hrs (£52 – £70)',
-    summary: 'Custom share preview images, meta tags, and structured schema so links look sharp in WhatsApp & LinkedIn.',
+    summary: 'Custom share preview images, meta tags, and structured schema so company links look sharp across social channels.',
   },
   {
     title: 'Domain DNS & Zero-Downtime Migration',
@@ -322,57 +311,7 @@ export const ADDON_CAPABILITIES: AddonCapability[] = [
   {
     title: 'Print-Ready Flyer & Business Card Pack',
     estimate: '2 – 4 hrs (£70 – £140)',
-    summary: 'CMYK bleed-calibrated PDFs ready for VistaPrint or local UK/India commercial print houses.',
-  },
-];
-
-export const WORK_ARCHITECTURAL_SPECS: WorkArchitecturalSpec[] = [
-  {
-    id: 'owais-dashboard',
-    client: 'Bhola Mohammed Owais',
-    domain: 'owaisdashboard.vercel.app',
-    problemSolved:
-      'Replace static PDF resumes with a scannable, recruiter-friendly web dashboard organising Parul University AI academics, Privacy-Guard AI project specs, and verified skill depth.',
-    architectureDecision:
-      'Light-first editorial grid engineered with React, TypeScript, and Tailwind CSS — prioritising typographic hierarchy and zero-clutter KPI cards over heavy animations.',
-    performanceTarget: 'Vercel Edge Global CDN · Sub-second First Contentful Paint',
-    responsiveScope: 'Tested across 375px mobile, tablet & 1440px desktop viewports',
-    deliveryWindow: '5 Days (Brief to Live Domain)',
-  },
-  {
-    id: 'hammad-patel',
-    client: 'Hammad Patel',
-    domain: 'hammadpatel.vercel.app',
-    problemSolved:
-      'Unite Electronics & Communication Engineering credentials (GEC Bharuch & IIT Bombay internship) with real-time interactive circuit & signal demonstrations inside the browser.',
-    architectureDecision:
-      'Dark-mode precision engineering UI paired with an interactive ECE Virtual Lab Studio, live signal waveform visualizers, embedded CV document preview, and WhatsApp CTA.',
-    performanceTarget: 'Vercel Edge Global CDN · Hardware-accelerated canvas rendering',
-    responsiveScope: 'Full mobile lab controls & desktop split-pane telemetry view',
-    deliveryWindow: '7 Days (Brief to Live Domain)',
-  },
-];
-
-export const PORTFOLIO_LAUNCH_SPRINT = [
-  {
-    step: 'Day 01',
-    title: 'CV Audit & Content Structuring',
-    detail: 'Gather academic records, certificates, live links, and project highlights into a clean wireframe structure.',
-  },
-  {
-    step: 'Day 02–03',
-    title: 'Bespoke Interface & Theme Design',
-    detail: 'Design custom typography, colour palette, and interactive visualizers (dashboards, virtual labs, or galleries).',
-  },
-  {
-    step: 'Day 04–05',
-    title: 'Responsive Build & Interactive Modules',
-    detail: 'Implement React/TypeScript components, CV viewers, and mobile navigation with fast image loading.',
-  },
-  {
-    step: 'Day 06–07',
-    title: 'Vercel Edge Deployment & Share Testing',
-    detail: 'Configure custom URL, verify OpenGraph recruiter link previews on LinkedIn/WhatsApp, and launch live.',
+    summary: 'CMYK bleed-calibrated PDFs ready for commercial UK and international print houses.',
   },
 ];
 
@@ -380,53 +319,86 @@ export const TIMEZONE_AVAILABILITY: TimezoneWindow[] = [
   {
     region: 'United Kingdom',
     timezone: 'GMT / BST',
-    overlapWindow: '06:00 AM – 06:30 PM UK (Full Business Day Overlap)',
+    overlapWindow: '08:00 AM – 07:00 PM UK (Full Business Day Coverage)',
     supportChannel: 'WhatsApp (+44 7927 548123) & Email',
   },
   {
     region: 'Western & Central Europe',
     timezone: 'CET / CEST',
-    overlapWindow: '07:00 AM – 07:30 PM CET (Full Business Day Overlap)',
+    overlapWindow: '09:00 AM – 08:00 PM CET (Full Business Day Coverage)',
     supportChannel: 'WhatsApp, Video Call & Email',
-  },
-  {
-    region: 'India',
-    timezone: 'IST (UTC+5:30)',
-    overlapWindow: '10:00 AM – 11:00 PM IST (Local Operations)',
-    supportChannel: 'Phone / WhatsApp (+91 9265129400)',
   },
   {
     region: 'Middle East / UAE',
     timezone: 'GST (UTC+4)',
-    overlapWindow: '08:30 AM – 09:30 PM GST',
+    overlapWindow: '10:00 AM – 09:00 PM GST',
     supportChannel: 'WhatsApp & Email',
   },
   {
     region: 'North America (East)',
     timezone: 'EST / EDT',
-    overlapWindow: '07:30 AM – 01:30 PM EST (Morning Collaboration Window)',
+    overlapWindow: '08:00 AM – 02:30 PM EST (Live Morning Overlap)',
     supportChannel: 'Async Staging Links & Scheduled Calls',
+  },
+  {
+    region: 'Asia-Pacific & Global Remote',
+    timezone: 'UTC+5:30 to UTC+10',
+    overlapWindow: 'Structured Milestone Handovers & Dedicated Slack/WhatsApp',
+    supportChannel: 'Async Previews & Scheduled Syncs',
   },
 ];
 
 export const ENGINEERING_COURSEWORK_MODULES = [
   {
-    area: 'Analog & Digital Communication',
-    relevance: 'Signals, noise filtering & bandwidth efficiency directly inform disciplined data payload design on the web.',
+    area: 'Digital Electronics & Logic Design',
+    relevance: 'Builds rigorous state-machine thinking for complex React UI flows, calculators, and zero-bug conditional logic.',
   },
   {
-    area: 'Circuit Simulation (eSim & CircuitJS)',
-    relevance: 'Experience built during the IIT Bombay Spoken Tutorial internship translates into accurate interactive browser tools.',
+    area: 'Analog & Circuit Simulation (IIT Bombay eSim / CircuitJS)',
+    relevance: 'Hands-on SPICE and interactive waveform simulation training from IIT Bombay Spoken Tutorial workshops.',
   },
   {
-    area: 'Satellite & Wireless Systems',
-    relevance: 'System-level thinking around link budgets, latency, and fault tolerance shapes reliable cloud deployments.',
+    area: 'Signals, Systems & Communication Networks',
+    relevance: 'Deep grounding in network protocols, latency budgets, DNS routing, API payloads, and sub-second web delivery.',
   },
   {
-    area: 'Full-Stack Web Engineering',
-    relevance: 'React 19, TypeScript, Tailwind CSS, WordPress/PHP, and Vercel Edge CDN applied to real client businesses.',
+    area: 'Microcontrollers, Embedded C & VLSI Fundamentals',
+    relevance: 'Performance-first engineering mindset where memory, bundle size, and execution speed are treated as first-class constraints.',
   },
 ];
+
+export const WORK_ARCHITECTURAL_STANDARDS = [
+  {
+    number: '01',
+    title: 'Bespoke Visual Identity Per Client',
+    detail: 'Zero recycled templates—each build (from dark neon cyber engineering themes to clean light AI research labs) is crafted around the client’s exact discipline.',
+  },
+  {
+    number: '02',
+    title: 'Interactive Proof-of-Skill Modules',
+    detail: 'Instead of static text resumes, client sites feature live interactive widgets—such as signal labs, RAG/data previews, and instant PDF CV generators.',
+  },
+  {
+    number: '03',
+    title: 'Sub-Second Edge Performance',
+    detail: 'Optimized React/TypeScript bundles, compressed WebP/PNG visual assets, and responsive touch layouts verified from 320px phones to 4K monitors.',
+  },
+  {
+    number: '04',
+    title: 'SEO & Social Share Readiness',
+    detail: 'Structured semantic headings, clean OpenGraph preview cards for LinkedIn/WhatsApp sharing, and fast direct recruiter contact triggers.',
+  },
+];
+
+export const PORTFOLIO_LAUNCH_CHECKLIST = [
+  'Responsive desktop, tablet, and smartphone viewport verification across iOS & Android',
+  'Downloadable PDF CV or case-study export configured and tested',
+  'Custom OpenGraph meta tags for crisp LinkedIn, WhatsApp, and Instagram bio previews',
+  'Direct WhatsApp, email, and LinkedIn call-to-action routing with zero dead links',
+  'Sub-second mobile loading speed and clean Google Search indexing metadata',
+];
+
+export const COMPANY_CORE_DIVISIONS = ENGINEERING_COURSEWORK_MODULES;
 
 export const PRICING_COMPARISON_MODELS = [
   {
@@ -463,7 +435,7 @@ export const MAINTENANCE_PLANS = [
     cadence: 'No Monthly Retainer',
     idealFor: 'Sites needing occasional text edits, seasonal banners, or quarterly updates.',
     features: [
-      'Direct WhatsApp message whenever an edit is needed',
+      'Direct WhatsApp or email message to Saad whenever an edit is needed',
       'Billed strictly for actual time worked (minimum 30 mins)',
       'Zero standing monthly commitment',
     ],
@@ -472,7 +444,7 @@ export const MAINTENANCE_PLANS = [
     name: 'Standard Care Retainer',
     price: '£85 / mo',
     cadence: 'Monthly Peace of Mind',
-    idealFor: 'WordPress or growing business sites needing regular plugin & backup care.',
+    idealFor: 'WordPress or growing business websites needing regular plugin & backup care.',
     features: [
       '2 hours of included updates or design tweaks monthly (£70 value)',
       'Scheduled weekly cloud backups & security/plugin updates',
@@ -483,21 +455,21 @@ export const MAINTENANCE_PLANS = [
     name: 'Priority Store & App Care',
     price: '£175 / mo',
     cadence: 'Active Growth & Storefronts',
-    idealFor: 'Shopify, WooCommerce, or React apps running paid ad campaigns.',
+    idealFor: 'Shopify, WooCommerce, or React apps running active marketing campaigns.',
     features: [
       '4.5 hours of monthly development, CRO tweaks, or new landing sections',
       'Daily encrypted backups + pre-campaign checkout verification',
-      'Same-day priority WhatsApp support with Saad M',
+      'Same-day priority support directly from Saad M',
     ],
   },
 ];
 
 export const INCLUDED_VS_THIRD_PARTY = {
   included: [
-    'Custom UI design, layout architecture, and responsive mobile coding',
+    'Custom UI design, layout architecture, and responsive mobile engineering',
     'Free SSL security certificate setup and cloud DNS routing assistance',
-    'On-page SEO metadata, sitemap.xml, and WhatsApp/social preview cards',
-    'Recorded personalized video tutorial showing how to manage updates',
+    'On-page SEO metadata, sitemap.xml, and LinkedIn/WhatsApp preview cards',
+    'Recorded personalized video tutorial showing how to manage updates yourself',
     '30 days of complimentary bug and responsive polish support post-launch',
   ],
   thirdParty: [
@@ -510,19 +482,19 @@ export const INCLUDED_VS_THIRD_PARTY = {
 
 export const EXTRA_BILLING_FAQS = [
   {
-    question: 'Do I have to pay monthly fees to Click N Create once my site is live?',
+    question: 'Do I have to pay monthly fees to Saad M once my site is live?',
     answer:
       'No. Once your final invoice is settled, you own the site 100% with zero mandatory agency retainers. Static React sites can even run on free Vercel or Cloudflare commercial tiers, while domain renewal (~£10/yr) goes directly to your registrar.',
   },
   {
     question: 'Can I switch from hourly work to a fixed package (or vice versa)?',
     answer:
-      'Yes. Many clients start with a 3-hour speed repair or consultation at £35/hr and then roll into a fixed-price full redesign once we map the full requirements together.',
+      'Yes. Many clients start with a 3-hour speed audit or consultation at £35/hr and then transition into a fixed-price full redesign once we map the complete technical scope together.',
   },
   {
     question: 'What payment methods and currencies do you accept?',
     answer:
-      'Payments are accepted in GBP (£), USD ($), or EUR (€) via UK Bank Transfer (Barclays), Stripe card checkout, or PayPal, complete with itemized formal PDF invoices.',
+      'Payments are accepted in GBP (£), USD ($), EUR (€), or INR (₹) via UK Bank Transfer, International Transfer, UPI, Stripe card checkout, or PayPal, complete with itemized formal PDF invoices.',
   },
 ];
 
@@ -533,8 +505,8 @@ export const BUDGET_BENCHMARKS: BudgetBenchmark[] = [
     hoursRange: '8 – 13 hrs',
     priceRange: '£280 – £455',
     timeline: '3 – 5 Days',
-    bestFor: 'Tradespeople, event launches, Google/Instagram ad campaigns',
-    includes: ['Responsive hero & offer layout', 'Lead form routed to email', 'WhatsApp & SEO basics'],
+    bestFor: 'Tradespeople, product launches, Google & LinkedIn ad campaigns',
+    includes: ['Responsive hero & offer layout', 'Lead form routed to team inbox', 'WhatsApp & SEO basics'],
   },
   {
     tier: 'Tier 02',
@@ -543,7 +515,7 @@ export const BUDGET_BENCHMARKS: BudgetBenchmark[] = [
     priceRange: '£560 – £980',
     timeline: '1 – 2 Weeks',
     bestFor: 'Established companies, clinics, restaurants & service firms',
-    includes: ['4–8 tailored pages', 'Dark & light mode + FAQ blocks', 'Recorded editing tutorial'],
+    includes: ['4–8 tailored pages', 'Dark & light mode + FAQ blocks', 'Recorded team editing tutorial'],
   },
   {
     tier: 'Tier 03',
@@ -569,12 +541,12 @@ export const ESTIMATE_TO_QUOTE_STEPS = [
   {
     step: '01',
     title: 'Interactive Scope Estimate',
-    detail: 'Use the calculator above to pick your service type, feature modules, and preferred pace — giving an immediate transparent cost range.',
+    detail: 'Use the calculator above to select your service type, feature modules, and delivery pace — giving an immediate transparent cost range.',
   },
   {
     step: '02',
-    title: '15-Minute WhatsApp or Call Alignment',
-    detail: 'Send your calculated summary straight to WhatsApp or email. We review your exact text, photos, and any special integrations.',
+    title: '15-Minute Discovery & Scope Alignment',
+    detail: 'Send your calculated summary straight to WhatsApp or email. I review your exact pages, media, and integration needs.',
   },
   {
     step: '03',
@@ -585,20 +557,20 @@ export const ESTIMATE_TO_QUOTE_STEPS = [
 
 export const CLIENT_LAUNCH_CHECKLIST = [
   {
-    item: 'Your Business Name, Logo (or request a new one) & Brand Colours',
-    note: 'If you do not have brand guidelines yet, Saad will propose clean typography and colour palettes during Stage 02.',
+    item: 'Your Company Name, Logo (or request a new one) & Brand Colours',
+    note: 'If your business does not have formal brand guidelines yet, our design team will propose clean typography and colour palettes during Stage 02.',
   },
   {
-    item: 'Core Service Descriptions, Pricing or Product List',
-    note: 'Even rough bullet points or voice notes work — copy refinement is included when needed.',
+    item: 'Core Service Descriptions, Pricing or Product Catalog',
+    note: 'Even rough bullet points or voice notes work — copy structuring and polish are included when needed.',
   },
   {
-    item: 'Real Team, Workspace, or Product Photos',
-    note: 'High-resolution smartphone photos are completely fine; images are colour-balanced and compressed automatically.',
+    item: 'Team, Workspace, or Product Photography',
+    note: 'High-resolution photos are colour-balanced and compressed automatically for fast mobile loading.',
   },
   {
-    item: 'Target Domain Name & Preferred Contact Email',
-    note: 'Share your existing registrar access when ready for launch so DNS switches cleanly with zero downtime.',
+    item: 'Target Domain Name & Preferred Company Email',
+    note: 'Share registrar access when ready for launch so DNS switches cleanly with zero downtime.',
   },
 ];
 
@@ -606,17 +578,17 @@ export const WEEKLY_CADENCE = [
   {
     cadence: 'Every 48 Hours',
     title: 'Live Staging Preview Links',
-    detail: 'Inspect progress on your own phone via private Vercel preview URLs rather than waiting weeks for static mockups.',
+    detail: 'Inspect progress on your own phone via private preview URLs rather than waiting weeks for static screenshots.',
   },
   {
-    cadence: 'Direct WhatsApp',
+    cadence: 'Direct WhatsApp & Email',
     title: 'Rapid Question & Revision Loop',
-    detail: 'Drop feedback screenshots or quick voice notes directly to Saad without ticket queues or waiting days for an account manager.',
+    detail: 'Share feedback screenshots or quick notes directly with your assigned Click N Create engineers without ticket queues.',
   },
   {
     cadence: '30 Days Post-Launch',
     title: 'Complimentary Warranty & Care',
-    detail: 'Every shipped build includes 30 days of free bug fixes, minor spacing tweaks, and domain/search indexing checks.',
+    detail: 'Every shipped build includes 30 days of free bug fixes, minor spacing refinements, and domain/search indexing checks.',
   },
 ];
 
@@ -629,8 +601,8 @@ export const DEVICE_TESTING_MATRIX = [
 
 export const SEO_SCHEMA_CHECKLIST = [
   'Dynamic per-route <title>, canonical URL, and meta description tags',
-  'JSON-LD structured Schema.org objects (ProfessionalService, Service, FAQPage, Person)',
-  'OpenGraph & Twitter/X summary_large_image cards verified for WhatsApp & LinkedIn shares',
+  'JSON-LD structured Schema.org objects (Organization, Service, FAQPage, BreadcrumbList)',
+  'OpenGraph & Twitter/X summary_large_image cards verified for LinkedIn & WhatsApp shares',
   'Clean semantic HTML5 landmark hierarchy (single <h1>, ordered <h2>–<h4>, aria-labels)',
   'Automatic XML sitemap configuration & Google Search Console verification support',
 ];
@@ -645,26 +617,26 @@ export const SECURITY_HEADER_SPECS = [
 export const CONTACT_NEXT_STEPS = [
   {
     step: '01',
-    title: 'Personal Review Within Hours',
-    detail: 'Saad M personally reads every enquiry — usually replying within 2–4 hours on WhatsApp or same-day by email.',
+    title: 'Direct Reply From Saad Within Hours',
+    detail: 'I personally read and reply to every enquiry — typically within 2–4 hours on WhatsApp or same-day via email.',
   },
   {
     step: '02',
     title: 'Scope Clarity & Honest Estimate',
-    detail: 'We clarify your page count, shop features, or design assets and give you a transparent fixed quote or hourly plan.',
+    detail: 'We clarify your page count, store features, or design assets and lock in a transparent fixed quote or hourly plan.',
   },
   {
     step: '03',
-    title: 'Clear Kickoff Date & Preview Link',
-    detail: 'Once agreed, work begins immediately on a private staging link so you can watch your site take shape live.',
+    title: 'Clear Kickoff Date & Staging Link',
+    detail: 'Once agreed, I begin immediately on a private staging link so you can watch your site come together live.',
   },
 ];
 
 export const INQUIRY_PREP_CHECKLIST = [
-  'Type of site needed (Business site, Online store, Portfolio, Logo/Branding, or Custom app)',
-  'Approximate number of pages or initial products you want to start with',
-  'Any reference websites whose layout or clean feel you like',
-  'Your target launch date or whether you need Standard vs Priority turnaround',
+  'Type of digital project needed (Corporate website, E-commerce store, Brand identity, or Custom web app)',
+  'Approximate number of pages or initial products you plan to launch with',
+  'Any reference websites whose layout, structure, or speed you admire',
+  'Your target launch date or preference between Standard vs Priority turnaround',
 ];
 
 export const SERVICE_LAUNCH_TIMELINES: Record<string, { phase: string; window: string; detail: string }[]> = {
@@ -676,7 +648,7 @@ export const SERVICE_LAUNCH_TIMELINES: Record<string, { phase: string; window: s
   'web-development': [
     { phase: 'Stage 01 · Architecture & Wireframe', window: 'Days 1–2', detail: 'Align on page list, navigation structure, copy tone, and React vs WordPress selection.' },
     { phase: 'Stage 02 · Responsive UI Build', window: 'Days 3–8', detail: 'Develop mobile-first layouts, dark/light themes, forms, and interactive components.' },
-    { phase: 'Stage 03 · Speed QA & Go Live', window: 'Days 9–12', detail: 'Verify Lighthouse metrics, SEO tags, cross-browser rendering, DNS launch, and handover video.' },
+    { phase: 'Stage 03 · Speed QA & Go Live', window: 'Days 9–12', detail: 'Verify Lighthouse metrics, SEO tags, cross-browser rendering, DNS launch, and team handover video.' },
   ],
   'branding-and-design': [
     { phase: 'Stage 01 · Creative Direction', window: 'Day 1', detail: 'Define brand voice, competitor contrast, typography style, and colour palette direction.' },
@@ -696,6 +668,6 @@ export const SERVICE_LAUNCH_TIMELINES: Record<string, { phase: string; window: s
   'hosting-and-maintenance': [
     { phase: 'Stage 01 · Infrastructure Audit', window: 'Day 1', detail: 'Audit DNS records, SSL chain, image sizes, plugin bloat, and backup status.' },
     { phase: 'Stage 02 · Hardening & Speed', window: 'Days 2–3', detail: 'Migrate or optimise edge CDN, compress media to WebP, and configure security rules.' },
-    { phase: 'Stage 03 · Monitoring & Care', window: 'Ongoing', detail: 'Verify 24/7 uptime checks, automated safety backups, and handover clear summary report.' },
+    { phase: 'Stage 03 · Monitoring & Care', window: 'Ongoing', detail: 'Verify 24/7 uptime checks, automated safety backups, and deliver a clear summary report.' },
   ],
 };

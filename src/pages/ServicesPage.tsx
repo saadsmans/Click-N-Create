@@ -32,8 +32,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Digital Services & Capabilities | Click N Create — Saad M"
-        description="Explore all 6 core digital services by Saad M at Click N Create: E-Commerce Solutions, Web Development, Branding & Design, Digital Marketing, Web Application Development, and Hosting & Maintenance."
+        title="Digital Services & Capabilities | Saad M · Click N Create"
+        description="Explore all 6 core digital services from Saad M at Click N Create: E-Commerce Solutions, Web Development, Branding & Design, Digital Marketing, Web Application Development, and Hosting & Maintenance."
         canonicalPath="/services"
         keywords={[
           'e-commerce solutions UK',
@@ -43,7 +43,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
           'web application development React',
           'website hosting and maintenance',
           'Click N Create services',
-          'Saad M web developer',
+          'freelance web developer UK',
         ]}
         schemaJson={{
           '@context': 'https://schema.org',

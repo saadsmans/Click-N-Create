@@ -829,7 +829,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab }) 
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen pt-32 pb-24 flex items-center justify-center px-4 relative bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-300">
-        <SEOHead title="Admin Operations Console | Click N Create" description="Saad M Master Business Management Console" />
+        <SEOHead title="Admin Operations Console | Click N Create" description="Click N Create Company Operations & Management Console" />
 
         <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl border border-zinc-200 dark:border-[#00F0FF]/30 bg-white dark:bg-[#0A0A16]/95 shadow-2xl backdrop-blur-2xl relative">
           <div className="text-center space-y-3 mb-8">
@@ -837,7 +837,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab }) 
               <ShieldCheck className="w-7 h-7 stroke-[2.2]" />
             </div>
             <h1 className="text-2xl font-black font-display tracking-tight text-zinc-950 dark:text-white">
-              Saad M Studio Control
+              Click N Create Control
             </h1>
             <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
               Enter master owner passcode or admin credentials
@@ -901,14 +901,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab }) 
 
   return (
     <div className="pt-32 sm:pt-36 md:pt-36 pb-24 relative min-h-screen px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-300">
-      <SEOHead title="Admin Console — Saad M Studio" description="Complete digital studio operational control center." />
+      <SEOHead title="Admin Console — Click N Create" description="Complete Click N Create company operations control center." />
 
       {/* Main Top Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200 dark:border-white/10 mb-6">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-cyan-600 dark:text-[#00F0FF] font-bold uppercase tracking-wider mb-1">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>STUDIO OPERATIONS COMMAND · SAAD M</span>
+            <span>COMPANY OPERATIONS COMMAND · CLICK N CREATE</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black font-display tracking-tight text-zinc-950 dark:text-white">
             Admin Master Dashboard

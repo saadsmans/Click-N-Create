@@ -70,14 +70,14 @@ interface PageMeta {
 const PAGES_CATALOG: PageMeta[] = [
   { id: 'home', name: 'Home Landing Page', path: '/', category: 'core', description: 'Hero banner, 4 stats metrics, value props, services preview', icon: Layout },
   { id: 'services', name: 'Services & Capabilities', path: '/services', category: 'commercial', description: '6 full service cards with deliverables, pricing, turnaround', icon: Briefcase },
-  { id: 'portfolio', name: 'Portfolio & Case Studies', path: '/portfolio', category: 'core', description: 'Curated commercial client builds, metrics, tags, and live links', icon: FolderGit2 },
+  { id: 'portfolio', name: 'Portfolio & CV Showcase', path: '/portfolio', category: 'commercial', description: 'Saad M credentials, featured projects, CV and skills', icon: FolderGit2 },
   { id: 'pricing', name: 'Pricing & Packages', path: '/pricing', category: 'commercial', description: '£35/hr transparent rate breakdown and 3 client launch packages', icon: DollarSign },
   { id: 'estimator', name: 'Interactive Estimator', path: '/estimator', category: 'commercial', description: '3-step instant price calculation tool headlines and copy', icon: Sliders },
-  { id: 'about', name: 'About Saad M', path: '/about', category: 'company', description: 'Developer biography, engineering principles, and tech stack tags', icon: Type },
-  { id: 'process', name: 'Development Process', path: '/process', category: 'company', description: '4-stage project workflow: Discovery, Design, Build, Launch', icon: Layers },
+  { id: 'about', name: 'About Saad M', path: '/about', category: 'company', description: 'Founder bio, engineering education, and technology stack', icon: Type },
+  { id: 'process', name: 'Development Process', path: '/process', category: 'company', description: '5-stage project workflow: Discovery, Design, Build, QA, Launch', icon: Layers },
   { id: 'standards', name: 'Standards & Guarantees', path: '/standards', category: 'company', description: 'Performance, mobile responsiveness, and code ownership guarantees', icon: ShieldCheck },
   { id: 'faq', name: 'Frequently Asked Questions', path: '/faq', category: 'company', description: 'Interactive Q&A accordion items, rates, and timelines', icon: HelpCircle },
-  { id: 'contact', name: 'Contact & Inbound', path: '/contact', category: 'core', description: 'Direct contact info, WhatsApp number, email, and availability status', icon: Phone },
+  { id: 'contact', name: 'Contact & Inbound', path: '/contact', category: 'core', description: 'Direct contact info, WhatsApp, email, and availability status', icon: Phone },
   { id: 'terms', name: 'Terms of Service', path: '/terms', category: 'legal', description: 'Client agreement, payment terms, and 100% code ownership policy', icon: FileText },
   { id: 'privacy', name: 'Privacy Policy', path: '/privacy', category: 'legal', description: 'Data privacy, security standards, and zero third-party tracking', icon: ShieldCheck },
 ];
@@ -558,7 +558,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({ onNavigate }) => {
                     type="text"
                     value={formData.badgeText || ''}
                     onChange={(e) => handleFieldChange('badgeText', e.target.value)}
-                    placeholder="e.g. DIRECT COLLABORATION WITH SAAD M · £35/HR RATE"
+                    placeholder="e.g. UK FREELANCE WEB DEVELOPER · £35/HR RATE"
                     className={`flex-1 px-3 py-2 text-xs rounded-xl border transition-all font-mono ${
                       isDark
                         ? 'bg-black/50 border-white/10 text-white focus:border-cyan-400'
@@ -1008,7 +1008,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({ onNavigate }) => {
                 </div>
               )}
 
-              {/* ABOUT SAAD M SPECIFICS */}
+              {/* ABOUT CLICK N CREATE SPECIFICS */}
               {selectedPageId === 'about' && (
                 <div className="space-y-4">
                   <div>
@@ -1145,7 +1145,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({ onNavigate }) => {
 
                   <div>
                     <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
-                      Personal Direct Email
+                      Direct Email Address
                     </label>
                     <input
                       type="text"
@@ -1261,10 +1261,10 @@ export const PageEditor: React.FC<PageEditorProps> = ({ onNavigate }) => {
                   </span>
                 </div>
                 <h4 className="text-base text-cyan-400 font-medium hover:underline cursor-pointer truncate">
-                  {formData.heroTitle || activeMeta.name} | Click N Create · Saad M
+                  {formData.heroTitle || activeMeta.name} | Click N Create
                 </h4>
                 <p className="text-xs text-zinc-400 line-clamp-2 mt-1 leading-relaxed">
-                  {formData.heroSubtitle || activeMeta.description} Direct freelance web developer collaboration at £35/hr.
+                  {formData.heroSubtitle || activeMeta.description} Transparent web engineering &amp; design at £35/hr.
                 </p>
               </div>
 

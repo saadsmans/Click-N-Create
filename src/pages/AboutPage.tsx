@@ -8,6 +8,7 @@ import {
   Instagram,
   Mail,
   Sparkles,
+  FileText,
 } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading.tsx';
 import { MagneticButton } from '../components/MagneticButton.tsx';
@@ -30,15 +31,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="About Saad M | Click N Create Founder & Full-Stack Developer"
-        description="Learn about Saad M, the founder and independent engineer behind Click N Create. Background in Electronics & Communication Engineering, WordPress, and modern React."
+        title="About Saad M | Click N Create — Freelance Web Developer & Designer"
+        description="Meet Saad M, Founder of Click N Create — Electronics & Communication Engineering undergraduate and independent freelance web developer crafting high-speed React websites, e-commerce stores, and bespoke web applications."
         canonicalPath="/about"
         keywords={[
-          'about Saad M',
-          'freelance developer bio',
-          'Click N Create founder',
-          'independent web developer UK India',
-          'full stack freelance engineer'
+          'Saad M',
+          'about Click N Create',
+          'freelance web developer UK',
+          'GEC Bharuch ECE developer',
+          'React TypeScript freelancer',
+          'e-commerce web developer'
         ]}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -51,13 +53,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 : 'border-[#1D4ED8]/30 bg-[#F3E9DC]/75 text-[#1E40AF] shadow-2xs font-semibold'
             }`}>
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{cms.badgeText || 'Independent Freelance Web Developer'}</span>
+              <span>{cms.badgeText || 'Saad M · Independent Freelance Web Developer'}</span>
             </div>
 
             <h1 className={`text-4xl sm:text-6xl md:text-7xl font-black font-display tracking-tight leading-[1.05] ${
               isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'
             }`}>
-              {cms.heroTitle || 'ABOUT'} <span className="text-luxury-gradient">{cms.heroHighlight || 'SAAD M'}</span>
+              {cms.heroTitle || 'THE DEVELOPER BEHIND'} <span className="text-luxury-gradient">{cms.heroHighlight || 'CLICK N CREATE'}</span>
             </h1>
 
             <p className={`mt-5 text-base sm:text-xl leading-relaxed ${
@@ -65,7 +67,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             }`}>
               {cms.heroSubtitle || (
                 <>
-                  Freelance web developer and founder of <strong className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>Click N Create</strong>. Engineering high-performance React websites, e-commerce storefronts, and bespoke digital tools with direct 1-on-1 personal accountability.
+                  I am <strong className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>Saad M</strong> — an Electronics &amp; Communication Engineering undergraduate at GEC Bharuch and independent web developer building high-speed React websites, conversion-focused e-commerce stores, and custom web applications with transparent pricing and direct 1-on-1 collaboration.
                 </>
               )}
             </p>
@@ -79,7 +81,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs transition-colors shadow-2xs"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>WhatsApp: +44 7927 548123</span>
+                <span>WhatsApp: {SITE_CONFIG.phone}</span>
               </a>
 
               <a
@@ -101,7 +103,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 }`}
               >
                 <Linkedin className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                <span>LinkedIn Profile</span>
+                <span>Saad M on LinkedIn</span>
                 <ArrowUpRight className="w-3 h-3 text-[#94A3B8]" />
               </a>
 
@@ -110,49 +112,57 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 target="_blank"
                 rel="noreferrer"
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-mono transition-colors ${
-                  isDark ? 'border-white/15 bg-[#0C1222] hover:border-[#38BDF8]/40 text-[#F1F5F9]' : 'border-black/15 bg-white hover:border-[#1D4ED8]/40 text-[#0F172A] shadow-2xs'
+                  isDark ? 'border-white/15 bg-[#0C1222] hover:border-pink-400/50 text-[#F1F5F9]' : 'border-black/15 bg-white hover:border-pink-500/50 text-[#0F172A] shadow-2xs'
                 }`}
               >
-                <Instagram className={`w-3.5 h-3.5 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
-                <span>Instagram (@saads.125)</span>
+                <Instagram className="w-3.5 h-3.5 text-pink-500" />
+                <span>{SITE_CONFIG.instagramHandle}</span>
                 <ArrowUpRight className="w-3 h-3 text-[#94A3B8]" />
               </a>
             </div>
           </div>
 
-          {/* Clean Architectural Developer Overview Bento Card */}
+          {/* Permanent Saad M Profile Card (NO Camera Button) */}
           <div className="lg:col-span-4">
             <div className={`p-6 sm:p-7 rounded-3xl border space-y-5 shadow-xl ${
               isDark ? 'border-[#38BDF8]/25 bg-[#0C1222]/95' : 'border-black/10 bg-white'
             }`}>
-              <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
-                <div className="flex items-center gap-2">
-                  <span className={`w-2.5 h-2.5 rounded-full ${isDark ? 'bg-[#38BDF8]' : 'bg-[#1D4ED8]'}`} />
-                  <span className={`font-mono text-xs font-bold uppercase tracking-wider ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>
-                    Saad M · Click N Create
-                  </span>
+              <div className="flex items-center gap-4 pb-4 border-b border-black/[0.08] dark:border-white/[0.08]">
+                <img
+                  src="/assets/aistudio/profile_photo_under_1mb-1_26da4b57.jpg"
+                  alt="Saad M — Founder of Click N Create"
+                  className="w-16 h-16 rounded-2xl object-cover border-2 border-[#38BDF8]/60 shadow-md select-none pointer-events-none shrink-0"
+                />
+                <div>
+                  <div className="font-display font-black text-lg text-slate-900 dark:text-white leading-tight">
+                    Saad M
+                  </div>
+                  <div className="text-[11px] font-mono text-[#38BDF8] font-semibold">
+                    ECE Engineer · Web Dev
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-500 font-bold mt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>AVAILABLE FOR HIRE</span>
+                  </div>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-500 font-bold">
-                  ACTIVE
-                </span>
               </div>
 
               <div className="space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between py-1 border-b border-black/[0.05] dark:border-white/[0.05]">
-                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Role</span>
-                  <span className="font-bold">Lead Developer & Founder</span>
+                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Education</span>
+                  <span className="font-bold">B.E. ECE · GEC Bharuch</span>
                 </div>
                 <div className="flex items-center justify-between py-1 border-b border-black/[0.05] dark:border-white/[0.05]">
-                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Hourly Rate</span>
+                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Standard Rate</span>
                   <span className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>£35 / hour</span>
                 </div>
                 <div className="flex items-center justify-between py-1 border-b border-black/[0.05] dark:border-white/[0.05]">
-                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Specialty</span>
-                  <span className="font-bold">React, TypeScript, E-Com</span>
+                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Location</span>
+                  <span className="font-bold">Bharuch, India · UK</span>
                 </div>
                 <div className="flex items-center justify-between py-1 border-b border-black/[0.05] dark:border-white/[0.05]">
-                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Direct Contact</span>
-                  <span className="font-bold">1-on-1 No Middlemen</span>
+                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Collaboration</span>
+                  <span className="font-bold">Direct 1-on-1</span>
                 </div>
                 <div className="flex items-center justify-between py-1">
                   <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Delivery</span>
@@ -162,43 +172,43 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
               <button
                 type="button"
-                onClick={() => onNavigate('/contact')}
+                onClick={() => onNavigate('/portfolio')}
                 className={`w-full py-2.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md ${
                   isDark
                     ? 'bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#060913]'
-                    : 'bg-[#1D4ED8] hover:bg-[#1D4ED8] text-white'
+                    : 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white'
                 }`}
               >
-                <span>Hire Saad Directly</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <FileText className="w-3.5 h-3.5" />
+                <span>View Portfolio &amp; CV</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* ===================== BIOGRAPHY & CORE VALUES ===================== */}
+        {/* ===================== PERSONAL STORY & CORE VALUES ===================== */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-20 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div className="lg:col-span-7 space-y-6">
             <SectionHeading
-              category="Background & Vision"
-              title="CRAFTING DIGITAL EXPERIENCES WITHOUT AGENCY FRICTION"
-              subtitle="Why Click N Create was founded as an independent digital practice."
+              category="My Story & Approach"
+              title="ENGINEERING MODERN WEBSITES WITHOUT AGENCY FRICTION"
+              subtitle="How I combine Electronics & Communication Engineering discipline with full-stack web craft."
               className="mb-6"
             />
 
             <div className={`space-y-4 text-base sm:text-lg leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
               <p>
-                {cms.bioParagraph1 || 'Click N Create was born out of a clear observation in the web design industry: traditional agencies are often bogged down by excessive overhead, layers of account managers, bloated turnaround times, and inflated fees that do not correlate to superior code quality.'}
+                {cms.bioParagraph1 || 'I founded Click N Create to solve a recurring problem across the web industry: traditional legacy agencies often burden clients with layers of account bureaucracy, slow turnaround cycles, and inflated retainers that rarely translate into faster, higher-converting websites.'}
               </p>
               <p>
                 {cms.bioParagraph2 || (
                   <>
-                    As an independent developer, I offer an honest and straightforward alternative. When you engage Click N Create, you work directly with me—<strong className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>Saad M</strong>. I personally architect the technical structure, write every component in TypeScript and React, calibrate the responsive layout for mobile screens, and manage your cloud deployment.
+                    As an independent developer and <strong className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>B.E. Electronics &amp; Communication Engineering</strong> student at Government Engineering College (GEC) Bharuch (2023–2027) with IIT Bombay Spoken Tutorial circuit simulation training (eSim &amp; CircuitJS), I bring systematic engineering precision directly into every website, storefront, and web application I deliver.
                   </>
                 )}
               </p>
               <p>
-                My rate is transparently set at <strong className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>£35 per hour</strong> for flexible development, or structured as custom fixed-milestone pricing depending upon project scope. You know precisely what you are paying for, with itemized clarity and zero hidden fees.
+                My standard freelance rate is transparently published at <strong className={`font-bold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>£35 per hour</strong> for agile tasks and ongoing upgrades, alongside locked fixed-milestone quotes for complete websites, portfolios, online stores, and bespoke applications.
               </p>
             </div>
 
@@ -210,7 +220,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <Terminal className={`w-6 h-6 mb-3 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} />
                 <h4 className={`text-base font-bold font-display ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>Clean Code Guarantee</h4>
                 <p className={`text-xs mt-1 leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                  No spaghetti code or unmaintainable templates. Only modern React, TypeScript, and clean semantic markup.
+                  Zero fragile templates or bloated plugin stacks. Every project ships with maintainable React, TypeScript, and semantic markup.
                 </p>
               </div>
 
@@ -220,22 +230,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <ShieldCheck className="w-6 h-6 text-emerald-500 mb-3" />
                 <h4 className={`text-base font-bold font-display ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>100% Asset Ownership</h4>
                 <p className={`text-xs mt-1 leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                  You own your code, domain accounts, and design files upon final settlement. Zero lock-in.
+                  Your company retains full ownership of source code, domain accounts, cloud hosting, and brand files upon final settlement.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Developer Stats & Working Model */}
+          {/* Right Column: Company Operating Model */}
           <div className="lg:col-span-5 space-y-6">
             <div className={`rounded-3xl border p-8 backdrop-blur-2xl ${
               isDark ? 'border-white/15 bg-[#0C1222]/95 shadow-xl' : 'border-black/10 bg-white shadow-md'
             }`}>
               <span className={`text-xs font-mono uppercase tracking-wider block mb-2 font-semibold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>
-                Working Parameters
+                Working With Saad M
               </span>
               <h3 className={`text-2xl font-bold font-display tracking-tight mb-6 ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                Freelance Collaboration Model
+                Freelance Engagement Model
               </h3>
 
               <div className="space-y-4 text-sm font-mono">
@@ -246,12 +256,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
                 <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
                   <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Fixed Milestone Pricing</span>
-                  <span className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>Custom by Scope</span>
+                  <span className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>Tailored by Scope</span>
                 </div>
 
                 <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
-                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Direct Channel</span>
-                  <span className="text-emerald-500 font-semibold">WhatsApp & Email</span>
+                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Direct Channels</span>
+                  <span className="text-emerald-500 font-semibold">WhatsApp &amp; Email</span>
                 </div>
 
                 <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
@@ -260,10 +270,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Current Status</span>
+                  <span className={isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}>Project Intake</span>
                   <span className="text-emerald-500 flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    Available for 2026
+                    Available Now
                   </span>
                 </div>
               </div>
@@ -276,7 +286,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                     isDark ? 'bg-[#F1F5F9] text-[#060913] hover:bg-[#38BDF8]' : 'bg-[#0F172A] text-white hover:bg-[#2a2b30]'
                   }`}
                 >
-                  <span>Book a Consultation with Saad</span>
+                  <span>Start a Project With Saad</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
@@ -289,7 +299,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div>
                 <span className={`text-xs font-mono uppercase block ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>Prefer Instant Messaging?</span>
                 <span className={`text-sm font-bold font-display ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-                  Message Saad on WhatsApp
+                  Message Saad Directly on WhatsApp
                 </span>
               </div>
               <a
@@ -299,7 +309,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono flex items-center gap-1.5 shrink-0 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>+44 7927 548123</span>
+                <span>{SITE_CONFIG.phone}</span>
               </a>
             </div>
           </div>
@@ -310,7 +320,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <SectionHeading
             category="Technical Stack"
             title="TOOLS & METHODOLOGY"
-            subtitle="The modern, rock-solid technologies I use to build fast, scalable, and responsive digital products."
+            subtitle="The modern, battle-tested technologies our engineers use to build fast, scalable, and responsive digital products."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-6">
@@ -378,13 +388,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* ===================== ENGINEERING BACKGROUND & GLOBAL TIMEZONE AVAILABILITY ===================== */}
+        {/* ===================== ECE ENGINEERING FOUNDATIONS & GLOBAL TIMEZONE AVAILABILITY ===================== */}
         <div className="py-20 border-b border-black/[0.08] dark:border-white/[0.08] space-y-16">
           <div className="space-y-6">
             <SectionHeading
-              category="Education & Academic Track"
-              title="ENGINEERING RIGOUR APPLIED TO WEB SOFTWARE"
-              subtitle="Studying BE Electronics & Communication Engineering at GEC Bharuch (2023–2027) alongside circuit simulation training with IIT Bombay Spoken Tutorial."
+              category="Academic & Technical Roots"
+              title="ELECTRONICS & COMMUNICATION ENGINEERING FOUNDATION"
+              subtitle="B.E. Electronics & Communication Engineering (GEC Bharuch, 2023–2027) & IIT Bombay Spoken Tutorial circuit simulation applied to web software."
               className="mb-4"
             />
 
@@ -411,7 +421,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <SectionHeading
               category="Working Hours & Overlapping Support"
               title="TIMEZONE COVERAGE & RESPONSE WINDOWS"
-              subtitle="Full business-day overlap with clients across the United Kingdom, Europe, Middle East, and India."
+              subtitle="Direct 1-on-1 collaboration windows with clients across the United Kingdom, India, Europe, Middle East, and North America."
               className="mb-4"
             />
 
@@ -445,15 +455,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         {/* ===================== CTA ===================== */}
         <div className="py-20 text-center max-w-3xl mx-auto space-y-6">
           <span className={`text-xs font-mono tracking-widest uppercase block font-semibold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>
-            Ready to Collaborate?
+            Ready to Work Directly With Saad M?
           </span>
           <h2 className={`text-3xl sm:text-5xl font-extrabold font-display tracking-tight ${
             isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'
           }`}>
-            Let's Discuss Your Project Directly.
+            Let's Build Something Fast &amp; Memorable.
           </h2>
           <p className={`text-base sm:text-lg leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-            Rate: £35/hr or tailored fixed-scope quote. Reach out via form, email, or WhatsApp.
+            Standard rate: £35/hr or tailored fixed-scope milestone quote. Reach out via form, email, LinkedIn, Instagram (@saads.125), or WhatsApp.
           </p>
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <MagneticButton
@@ -463,11 +473,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/contact')}
             />
             <MagneticButton
-              text="View Transparent Pricing"
+              text="Explore My Works"
               size="lg"
               variant="secondary"
               showArrow={false}
-              onClick={() => onNavigate('/pricing')}
+              onClick={() => onNavigate('/my-works')}
             />
           </div>
         </div>

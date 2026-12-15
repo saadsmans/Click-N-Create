@@ -11,7 +11,6 @@ import {
 import { HeroMotionGraphics } from '../components/HeroMotionGraphics.tsx';
 import { StickyStackingServices } from '../components/StickyStackingServices.tsx';
 import { CapabilitiesSection } from '../components/CapabilitiesSection.tsx';
-import { RecentWorksSection } from '../components/RecentWorksSection.tsx';
 import { WhyUsSection } from '../components/WhyUsSection.tsx';
 import { ProcessSection } from '../components/ProcessSection.tsx';
 import { FAQAccordion } from '../components/FAQAccordion.tsx';
@@ -28,6 +27,7 @@ import { useTheme } from '../context/ThemeContext.tsx';
 import { useCustomization } from '../context/CustomizationContext.tsx';
 import { SEOHead } from '../components/SEOHead.tsx';
 import { HeroEmojiActionWidget } from '../components/HeroEmojiActionWidget.tsx';
+import { RecentWorksSection } from '../components/RecentWorksSection.tsx';
 
 const CyberBreakout = lazy(() =>
   import('../components/CyberBreakout.tsx').then((m) => ({ default: m.CyberBreakout }))
@@ -55,71 +55,46 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div className="relative overflow-x-clip">
       <SEOHead
-        title="Click N Create | Saad M — Freelance Web Developer UK (£35/hr)"
-        description="Hire Saad M at Click N Create. Top-rated UK freelance web developer building ultra-fast React websites, Shopify stores, WordPress, and branding at honest £35/hr pricing."
+        title="Click N Create | Saad M — Freelance Web Developer & Designer"
+        description="Click N Create by Saad M — Independent freelance web developer & designer building high-speed React websites, Shopify & WooCommerce stores, custom web apps, and brand identities at transparent £35/hr pricing."
         canonicalPath="/"
         keywords={[
-          'freelance web developer UK',
           'Click N Create',
+          'Saad M',
           'clickncreate.co.uk',
-          'Saad M freelance developer',
-          'hire web developer UK',
+          'freelance web developer UK',
+          'independent web developer',
           'custom React website developer',
-          'WordPress website design UK',
-          'Shopify ecommerce developer UK',
-          'affordable website designer',
-          'freelance full stack developer London UK',
+          'WordPress developer UK',
+          'Shopify ecommerce developer',
+          'web application development',
+          'brand identity design',
           'sub-second fast website development',
         ]}
         schemaJson={{
           '@context': 'https://schema.org',
           '@type': 'ProfessionalService',
-          '@id': 'https://clickncreate.co.uk/#localbusiness',
-          name: 'Click N Create — Freelance Web Development by Saad M',
-          image: 'https://clickncreate.co.uk/file_00000000440061f7b67bc59e52b0df8e.png',
-          url: 'https://clickncreate.co.uk',
-          email: 'saadm.clickncreate@gmail.com',
-          telephone: '+447927548123',
-          priceRange: '£35/hr',
-          currenciesAccepted: 'GBP, USD, EUR',
-          paymentAccepted: 'Bank Transfer, Stripe, Credit Card, PayPal',
+          '@id': 'https://clickncreate.co.uk/#organization',
+          name: 'Click N Create',
           founder: {
             '@type': 'Person',
             name: 'Saad M',
-            jobTitle: 'Founder & Full-Stack Web Developer',
-            url: 'https://clickncreate.co.uk/about',
-            sameAs: [
-              'https://www.linkedin.com/in/saad-m-aa54bb375?utm_source=share_via&utm_content=profile&utm_medium=member_android',
-              'https://www.instagram.com/saads.125?exln=aXEyZnduNGc3dThj',
-            ],
+            jobTitle: 'Lead Developer & Founder',
           },
+          image: 'https://clickncreate.co.uk/file_00000000440061f7b67bc59e52b0df8e.png',
+          url: 'https://clickncreate.co.uk',
+          email: SITE_CONFIG.email,
+          telephone: '+447927548123',
+          priceRange: '£35/hr',
+          sameAs: [SITE_CONFIG.linkedinUrl, SITE_CONFIG.instagramUrl],
           address: {
             '@type': 'PostalAddress',
-            addressCountry: 'GB',
-            addressRegion: 'United Kingdom',
-          },
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: '51.5074',
-            longitude: '-0.1278',
-          },
-          openingHoursSpecification: [
-            {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-              opens: '09:00',
-              closes: '20:00',
-            },
-          ],
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '5.0',
-            reviewCount: '28',
-            bestRating: '5',
-            worstRating: '1',
+            addressLocality: 'Bharuch',
+            addressRegion: 'Gujarat',
+            addressCountry: 'IN',
           },
           description:
-            'Specialized freelance web development brand creating high-speed websites, e-commerce storefronts, and custom interactive digital solutions.',
+            'Independent freelance web development and design studio founded by Saad M, engineering high-speed websites, e-commerce storefronts, and custom web applications.',
         }}
       />
 
@@ -160,9 +135,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>{cms.badgeText || `${SITE_CONFIG.freelancer} · Web Developer & Designer`}</span>
+            <span>{cms.badgeText || 'Independent Freelance Web Developer · £35/hr'}</span>
             <span aria-hidden="true">·</span>
-            <span>{SITE_CONFIG.brand}</span>
+            <span>{SITE_CONFIG.founder} · {SITE_CONFIG.brand}</span>
           </div>
 
           {/* Main Headline */}
@@ -175,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           >
             {cms.heroTitle || 'WEBSITES & ONLINE SHOPS'}{' '}
             <span className="text-cyber-gradient">
-              {cms.heroHighlight || 'THAT GET YOU CUSTOMERS.'}
+              {cms.heroHighlight || 'THAT GROW YOUR BUSINESS.'}
             </span>
           </h1>
 
@@ -188,7 +163,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             }`}
           >
             {cms.heroSubtitle ||
-              'I help business owners, shops, and creators get more calls and sales with clean websites that open fast on phones, look professional, and are easy for you to edit anytime.'}
+              'Hi, I’m Saad M of Click N Create. I help small businesses, retail brands, and professionals convert more customers with sub-second websites, custom e-commerce stores, and scalable digital platforms.'}
           </p>
 
           {/* Primary Actions */}
@@ -208,15 +183,28 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             <button
               type="button"
-              onClick={scrollToServices}
+              onClick={() => onNavigate('/my-works')}
               className={`px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl border font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider backdrop-blur-md transition-all cursor-pointer inline-flex items-center gap-2 ${
                 isDark
                   ? 'border-[#00F0FF]/40 bg-[#080816]/85 hover:bg-[#00F0FF]/15 text-white'
                   : 'border-cyan-400 bg-white/90 hover:bg-cyan-50 text-slate-900 shadow-sm'
               }`}
             >
-              <span>{cms.secondaryCtaText || 'Explore Services'}</span>
-              <ArrowDown className="w-4 h-4 text-[#00F0FF]" />
+              <span>View My Works</span>
+              <ArrowUpRight className="w-4 h-4 text-[#00F0FF]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={scrollToServices}
+              className={`px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border font-mono text-xs sm:text-sm font-medium backdrop-blur-md transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                isDark
+                  ? 'border-white/15 bg-[#080816]/80 hover:bg-white/10 text-zinc-200'
+                  : 'border-slate-300 bg-white/90 hover:bg-slate-50 text-slate-800 shadow-sm'
+              }`}
+            >
+              <span>Explore Services</span>
+              <ArrowDown className="w-4 h-4" />
             </button>
 
             <button
@@ -300,6 +288,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         onExploreAll={() => onNavigate('/services')}
       />
 
+      {/* ===================== MY RECENT CLIENT WORKS ===================== */}
+      <RecentWorksSection onNavigate={onNavigate} />
+
       {/* ===================== TRANSPARENT PRICING SNAPSHOT ===================== */}
       <section
         className={`py-20 border-y transition-colors ${
@@ -328,8 +319,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
                 }`}
               >
-                Work directly with Saad M. Whether you need a quick business website, an online
-                shop, or logo and banner designs, pricing is transparent with zero hidden fees.
+                Work directly 1-on-1 with Saad M at Click N Create. Whether you need a high-speed
+                business website, a standout portfolio, an online store, or a brand identity,
+                pricing is transparent with zero hidden fees.
               </p>
             </div>
 
@@ -361,14 +353,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
               <button
                 type="button"
-                onClick={() => onNavigate('/process')}
+                onClick={() => onNavigate('/pricing')}
                 className={`py-3.5 px-5 rounded-xl border text-xs font-mono transition-colors cursor-pointer ${
                   isDark
                     ? 'border-white/15 hover:bg-white/10 text-[#F1F5F9]'
                     : 'border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] shadow-2xs'
                 }`}
               >
-                How We Work
+                Pricing Plans
               </button>
 
               <button
@@ -508,7 +500,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <SectionHeading
               category="Tailored Industry Solutions"
-              title="WHO WE BUILD WEBSITES FOR"
+              title="WHO I BUILD WEBSITES FOR"
               subtitle="Practical website structures, booking flows, and payment tools designed around how different businesses win customers."
               className="mb-0"
             />
@@ -600,9 +592,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
         </div>
       </section>
-
-      {/* ===================== RECENT CLIENT WORKS & DELIVERIES ===================== */}
-      <RecentWorksSection onNavigate={onNavigate} />
 
       {/* ===================== WHY CLICK N CREATE ===================== */}
       <WhyUsSection />

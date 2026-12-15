@@ -113,11 +113,11 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ invoice, onBack, onUpd
               <ClickNCreateLogo size="lg" />
             </div>
             <div className="text-xs font-mono text-zinc-500 space-y-1">
-              <p className="font-bold text-zinc-800 dark:text-zinc-200">Click N Create Digital Studio</p>
-              <p>Lead Engineer: Saad M</p>
+              <p className="font-bold text-zinc-800 dark:text-zinc-200">Saad M · Click N Create</p>
+              <p>Freelance Web Developer &amp; Digital Designer</p>
               <p>Email: saadm.clickncreate@gmail.com</p>
-              <p>WhatsApp: +44 7927 548123</p>
-              <p>Web: clickncreate.co.uk · London, United Kingdom</p>
+              <p>WhatsApp: +44 7927 548123 / +91 9265129400</p>
+              <p>Web: clickncreate.co.uk · UK &amp; Worldwide</p>
             </div>
           </div>
 

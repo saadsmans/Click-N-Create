@@ -51,11 +51,11 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           />
 
           <MagneticButton
-            text="Explore Services"
+            text="View My Works"
             size="md"
             variant="secondary"
             showArrow={false}
-            onClick={() => onNavigate('/services')}
+            onClick={() => onNavigate('/my-works')}
           />
         </div>
 

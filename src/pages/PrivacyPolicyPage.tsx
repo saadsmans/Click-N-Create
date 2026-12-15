@@ -43,7 +43,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Privacy Policy | Click N Create (Saad M)"
+        title="Privacy Policy | Click N Create"
         description="Review Click N Create's UK GDPR and Data Protection Act 2018 compliance, data processing standards, and privacy safeguards."
         canonicalPath="/privacy-policy"
       />
@@ -87,13 +87,13 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-900 dark:text-[#94A3B8] font-medium">
             <span><strong>Effective Date:</strong> September 2026</span>
             <span>·</span>
-            <span><strong>Brand:</strong> Click N Create (Saad M)</span>
+            <span><strong>Controller:</strong> Saad M · Click N Create</span>
             <span>·</span>
             <span><strong>Jurisdiction:</strong> United Kingdom &amp; European Union</span>
           </div>
 
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-black dark:text-[#F1F5F9]/90 max-w-3xl font-medium">
-            This Privacy Policy sets out how <strong className="font-bold text-[#1D4ED8] dark:text-[#7DD3FC]">Click N Create</strong> (operated by independent freelance web developer Saad M) collects, protects, processes, and respects your personal data in strict compliance with the <strong className="font-bold text-black dark:text-white">UK General Data Protection Regulation (UK GDPR)</strong>, the <strong className="font-bold text-black dark:text-white">Data Protection Act 2018</strong>, and the <strong className="font-bold text-black dark:text-white">EU GDPR</strong>.
+            This Privacy Policy sets out how <strong className="font-bold text-[#1D4ED8] dark:text-[#7DD3FC]">Click N Create</strong> (operated independently by Saad M, Freelance Web Developer &amp; Designer) collects, protects, processes, and respects your personal data in strict compliance with the <strong className="font-bold text-black dark:text-white">UK General Data Protection Regulation (UK GDPR)</strong>, the <strong className="font-bold text-black dark:text-white">Data Protection Act 2018</strong>, and the <strong className="font-bold text-black dark:text-white">EU GDPR</strong>.
           </p>
         </div>
 
@@ -149,13 +149,12 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
                   The data controller responsible for the processing of your personal information collected via this website (<code className="text-[#1D4ED8] dark:text-[#7DD3FC] font-mono font-bold">clickncreate.co.uk</code>) is:
                 </p>
                 <div className="p-4 rounded-2xl bg-[#F3F6FA] dark:bg-white/5 border border-[#E6E2D8] dark:border-white/10 space-y-1 text-xs font-mono">
-                  <p className="font-bold text-black dark:text-white">Click N Create (Sole Freelance Practice)</p>
-                  <p className="text-black dark:text-white">Saad M</p>
-                  <p className="text-[#1D4ED8] dark:text-[#7DD3FC] font-bold">saadm.clickncreate@gmail.com</p>
-                  <p className="text-black dark:text-white">United Kingdom (Available Worldwide)</p>
+                  <p className="font-bold text-black dark:text-white">Saad M — Click N Create (Independent Freelance Studio)</p>
+                  <p className="text-[#1D4ED8] dark:text-[#7DD3FC] font-bold">{SITE_CONFIG.email}</p>
+                  <p className="text-black dark:text-white">Bharuch, Gujarat, India · Serving UK &amp; Worldwide Clients</p>
                 </div>
                 <p>
-                  Because Click N Create operates as a direct independent freelance practice, you work directly with Saad M without agency intermediaries, offshore subcontractors, or unaccountable data brokers.
+                  All client enquiries, project communications, and commercial documentation are handled directly by Saad M without selling or brokering data to third-party advertisers.
                 </p>
               </div>
             </div>
@@ -210,7 +209,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
                 </h2>
               </div>
               <div className="space-y-3 text-sm text-black dark:text-white leading-relaxed font-sans font-medium">
-                <p>We strictly limit data collection to what is essential for freelance software engineering:</p>
+                <p>We strictly limit data collection to what is essential for web engineering and digital project delivery:</p>
                 <div className="space-y-3">
                   <div className="p-4 rounded-2xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">
                     <h3 className="font-bold text-black dark:text-white text-sm mb-1">A. Contact & Proposal Data</h3>
@@ -321,7 +320,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
               </div>
               <div className="space-y-3 text-sm text-black dark:text-white leading-relaxed font-sans font-medium">
                 <p>
-                  This site uses only essential first-party cookies and local storage tokens (<code className="text-[#1D4ED8] dark:text-[#7DD3FC] font-mono font-bold">saad_theme</code>, <code className="text-[#1D4ED8] dark:text-[#7DD3FC] font-mono font-bold">saad_admin_token</code>) required to remember your Dark/Light mode theme preferences and authenticate admin sessions.
+                  This site uses only essential first-party cookies and local browser storage preferences required to remember your Dark/Light mode theme selection and authenticate administrative sessions.
                 </p>
                 <p>
                   We do not use intrusive third-party cross-site advertising cookies or invasive tracking beacons.
@@ -377,7 +376,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
                   <li><strong className="text-black dark:text-white">Right to Data Portability:</strong> Receive your data in a structured, machine-readable format.</li>
                 </ul>
                 <p className="text-xs text-black dark:text-white pt-1">
-                  To exercise any statutory right, simply email Saad M at <a href="mailto:saadm.clickncreate@gmail.com" className="text-[#1D4ED8] dark:text-[#7DD3FC] font-bold hover:underline">saadm.clickncreate@gmail.com</a>. Requests will be fulfilled free of charge within 30 calendar days.
+                  To exercise any statutory right, simply email Saad M directly at <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#1D4ED8] dark:text-[#7DD3FC] font-bold hover:underline">{SITE_CONFIG.email}</a>. Requests will be fulfilled free of charge within 30 calendar days.
                 </p>
               </div>
             </div>
@@ -421,7 +420,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
               </div>
               <div className="space-y-3 text-sm text-black dark:text-white leading-relaxed font-sans font-medium">
                 <p>
-                  If you have questions regarding this Privacy Policy, please contact Saad M directly at <a href="mailto:saadm.clickncreate@gmail.com" className="text-[#1D4ED8] dark:text-[#7DD3FC] font-bold hover:underline">saadm.clickncreate@gmail.com</a>.
+                  If you have questions regarding this Privacy Policy, please contact Saad M directly at <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#1D4ED8] dark:text-[#7DD3FC] font-bold hover:underline">{SITE_CONFIG.email}</a>.
                 </p>
                 <p className="text-xs text-black dark:text-white">
                   You also hold the statutory right to lodge a complaint with the UK supervisory authority: Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noreferrer" className="text-[#1D4ED8] dark:text-[#7DD3FC] font-bold hover:underline">ico.org.uk</a>.

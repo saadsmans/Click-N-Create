@@ -6955,6 +6955,223 @@
           "dwellSeconds": 1
         }
       ]
+    },
+    {
+      "id": "log_1797342616235_pqwx",
+      "sessionId": "sess_1797342492882_21hqu",
+      "path": "/portfolio",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "mobile",
+      "browser": "Chrome",
+      "os": "Android",
+      "screen": "552x1755",
+      "referrer": "https://ais-dev-nxdvfwymrltyryjugtbifv-253746061940.asia-southeast1.run.app/",
+      "source": "Referral: ais-dev-nxdvfwymrltyryjugtbifv-253746061940.asia-southeast1.run.app",
+      "localTime": "19:20:15",
+      "timestamp": "2026-12-15T13:50:16.235Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/portfolio",
+          "timestamp": "2026-12-15T13:50:16.235Z",
+          "dwellSeconds": 1
+        }
+      ]
+    },
+    {
+      "id": "log_1797343144303_sf88",
+      "sessionId": "sess_1797343080375_efpc9",
+      "path": "/my-works",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "mobile",
+      "browser": "Chrome",
+      "os": "Android",
+      "screen": "384x619",
+      "referrer": "https://aistudio.google.com/",
+      "source": "Google Organic Search",
+      "localTime": "19:29:03",
+      "timestamp": "2026-12-15T13:59:04.303Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/my-works",
+          "timestamp": "2026-12-15T13:59:04.303Z",
+          "dwellSeconds": 1
+        }
+      ]
+    },
+    {
+      "id": "log_1797343187511_p1c9",
+      "sessionId": "sess_1797342492882_21hqu",
+      "path": "/portfolio",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "mobile",
+      "browser": "Chrome",
+      "os": "Android",
+      "screen": "552x1755",
+      "referrer": "https://aistudio.google.com/",
+      "source": "Google Organic Search",
+      "localTime": "19:29:46",
+      "timestamp": "2026-12-15T13:59:47.511Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/portfolio",
+          "timestamp": "2026-12-15T13:50:16.235Z",
+          "dwellSeconds": 1
+        },
+        {
+          "path": "/portfolio",
+          "timestamp": "2026-12-15T13:59:47.511Z",
+          "dwellSeconds": 1
+        }
+      ]
+    },
+    {
+      "id": "log_1797346083099_k8cd",
+      "sessionId": "sess_1797346070804_mljfq",
+      "path": "/my-works",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "screen": "1536x646",
+      "referrer": "https://aistudio.google.com/",
+      "source": "Google Organic Search",
+      "localTime": "08:18:02 PM",
+      "timestamp": "2026-12-15T14:48:03.099Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/my-works",
+          "timestamp": "2026-12-15T14:48:03.099Z",
+          "dwellSeconds": 1
+        }
+      ]
+    },
+    {
+      "id": "log_1797346117049_42vv",
+      "sessionId": "sess_1797346070804_mljfq",
+      "path": "/portfolio",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "screen": "1536x815",
+      "referrer": "https://aistudio.google.com/",
+      "source": "Google Organic Search",
+      "localTime": "08:18:36 PM",
+      "timestamp": "2026-12-15T14:48:37.049Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/my-works",
+          "timestamp": "2026-12-15T14:48:03.099Z",
+          "dwellSeconds": 1
+        },
+        {
+          "path": "/portfolio",
+          "timestamp": "2026-12-15T14:48:37.049Z",
+          "dwellSeconds": 1
+        }
+      ]
+    },
+    {
+      "id": "log_1797347161991_3ipp",
+      "sessionId": "sess_1797346070804_mljfq",
+      "path": "/portfolio",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "screen": "1536x815",
+      "referrer": "https://aistudio.google.com/",
+      "source": "Google Organic Search",
+      "localTime": "08:36:00 PM",
+      "timestamp": "2026-12-15T15:06:01.991Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/my-works",
+          "timestamp": "2026-12-15T14:48:03.099Z",
+          "dwellSeconds": 1
+        },
+        {
+          "path": "/portfolio",
+          "timestamp": "2026-12-15T15:06:01.991Z",
+          "dwellSeconds": 1
+        }
+      ]
+    },
+    {
+      "id": "log_1797347179100_ri8s",
+      "sessionId": "sess_1797346070804_mljfq",
+      "path": "/projects/vanguard-capital-partners",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "screen": "1536x815",
+      "referrer": "https://aistudio.google.com/",
+      "source": "Google Organic Search",
+      "localTime": "08:36:18 PM",
+      "timestamp": "2026-12-15T15:06:19.100Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/my-works",
+          "timestamp": "2026-12-15T14:48:03.099Z",
+          "dwellSeconds": 1
+        },
+        {
+          "path": "/projects/vanguard-capital-partners",
+          "timestamp": "2026-12-15T15:06:19.100Z",
+          "dwellSeconds": 1
+        }
+      ]
+    },
+    {
+      "id": "log_1797347193367_biiz",
+      "sessionId": "sess_1797346070804_mljfq",
+      "path": "/portfolio",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "screen": "1536x815",
+      "referrer": "https://aistudio.google.com/",
+      "source": "Google Organic Search",
+      "localTime": "08:36:32 PM",
+      "timestamp": "2026-12-15T15:06:33.367Z",
+      "dwellTimeSeconds": 1,
+      "pageHistory": [
+        {
+          "path": "/my-works",
+          "timestamp": "2026-12-15T14:48:03.099Z",
+          "dwellSeconds": 1
+        },
+        {
+          "path": "/portfolio",
+          "timestamp": "2026-12-15T15:06:33.367Z",
+          "dwellSeconds": 1
+        }
+      ]
     }
   ],
   "activeSessions": {
@@ -7582,6 +7799,76 @@
         "/"
       ],
       "totalDwellSeconds": 17
+    },
+    "sess_1797342492882_21hqu": {
+      "sessionId": "sess_1797342492882_21hqu",
+      "path": "/portfolio",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "mobile",
+      "browser": "Chrome",
+      "os": "Android",
+      "source": "Google Organic Search",
+      "lastSeen": 1797343187513,
+      "startedAt": "2026-12-15T13:50:16.186Z",
+      "pageHistory": [
+        "/portfolio"
+      ],
+      "totalDwellSeconds": 1
+    },
+    "sess_1797343080375_efpc9": {
+      "sessionId": "sess_1797343080375_efpc9",
+      "path": "/my-works",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "mobile",
+      "browser": "Chrome",
+      "os": "Android",
+      "source": "Google Organic Search",
+      "lastSeen": 1797343246095,
+      "startedAt": "2026-12-15T13:59:04.303Z",
+      "pageHistory": [
+        "/my-works"
+      ],
+      "totalDwellSeconds": 102
+    },
+    "sess_1797343456536_w7cc9": {
+      "sessionId": "sess_1797343456536_w7cc9",
+      "path": "/my-works",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "mobile",
+      "browser": "Browser Client",
+      "os": "Desktop / Mobile",
+      "source": "Direct Traffic",
+      "lastSeen": 1797346308519,
+      "startedAt": "2026-12-15T14:44:48.868Z",
+      "pageHistory": [
+        "/my-works"
+      ],
+      "totalDwellSeconds": 2433
+    },
+    "sess_1797346070804_mljfq": {
+      "sessionId": "sess_1797346070804_mljfq",
+      "path": "/portfolio",
+      "country": "India",
+      "countryCode": "IN",
+      "city": "Mumbai",
+      "device": "desktop",
+      "browser": "Chrome",
+      "os": "Windows",
+      "source": "Google Organic Search",
+      "lastSeen": 1797347328396,
+      "startedAt": "2026-12-15T14:48:03.099Z",
+      "pageHistory": [
+        "/my-works",
+        "/portfolio",
+        "/projects/vanguard-capital-partners"
+      ],
+      "totalDwellSeconds": 135
     }
   },
   "auditLogs": [
@@ -8074,52 +8361,54 @@
         "badgeText": "PROVEN PRODUCTION CASE STUDIES",
         "projectsList": [
           {
-            "id": "proj-1",
-            "title": "Nexus Commerce Engine",
-            "client": "Apex Retail UK",
-            "category": "E-commerce & Full-Stack",
-            "year": "2025",
-            "metric": "+310% Conversion Lift",
-            "description": "Custom headless storefront with instant sub-100ms search, instant cart drawer, and 99.8% checkout completion.",
+            "id": "proj-meridian",
+            "title": "Meridian — Luxury Global Travel & Itinerary Planner",
+            "client": "Meridian Travel Atelier",
+            "category": "Editorial Travel Platform",
+            "year": "2026",
+            "metric": "140 Countries · 7 Continents",
+            "description": "A refined editorial travel planning platform covering 140 countries across seven continents with 2026 cost intelligence, a 7-step multi-country itinerary wizard, 3-country compare studio, 8-category budget splitter, ⌘K search, and print-ready dossiers.",
             "tags": [
               "React",
               "TypeScript",
-              "Shopify API",
-              "Tailwind CSS"
-            ],
-            "liveUrl": "https://example.com/nexus"
-          },
-          {
-            "id": "proj-2",
-            "title": "Vanguard Capital Partners",
-            "client": "Vanguard UK",
-            "category": "Corporate Web Platform",
-            "year": "2025",
-            "metric": "100/100 Core Web Vitals",
-            "description": "Luxury financial advisory website with interactive ROI forecasting tools and GDPR-compliant client intake.",
-            "tags": [
-              "Next.js",
               "Tailwind CSS",
-              "Framer Motion",
-              "TypeScript"
+              "Playfair Display",
+              "2026 Cost Engine"
             ],
-            "liveUrl": "https://example.com/vanguard"
+            "liveUrl": "https://meridianplanner.vercel.app"
           },
           {
-            "id": "proj-3",
-            "title": "Aura Studio Visual Identity",
-            "client": "Aura Collective",
-            "category": "Brand & Creative Portfolio",
-            "year": "2024",
-            "metric": "Featured on DesignSpire",
-            "description": "Immersive dark-mode spatial portfolio with custom WebGL shader background and smooth kinetic typography.",
+            "id": "proj-hammad",
+            "title": "Hammad Patel — ECE Engineering Portfolio & Live Signal Lab",
+            "client": "Hammad Patel (GEC Bharuch)",
+            "category": "Engineering Portfolio & Interactive Lab",
+            "year": "2026",
+            "metric": "Live Signal Lab · RF / VLSI / DSP",
+            "description": "Dark-mode cyber telemetry portfolio engineered for final-year ECE student Hammad Patel featuring a built-in Live Signal Lab, IIT Bombay CircuitJS & eSim showcase, and instant PDF CV download.",
             "tags": [
-              "Three.js",
               "React",
-              "GLSL Shaders",
-              "Web Audio"
+              "TypeScript",
+              "Tailwind CSS",
+              "Interactive Canvas",
+              "PDF CV Export"
             ],
-            "liveUrl": "https://example.com/aura"
+            "liveUrl": "https://hammadpatel.vercel.app"
+          },
+          {
+            "id": "proj-owais",
+            "title": "Bhola Mohammed Owais — AI & Data Science Portfolio",
+            "client": "Bhola Mohammed Owais (Parul University)",
+            "category": "AI / Data Engineering Portfolio",
+            "year": "2026",
+            "metric": "99.4% PII Masking · 468-pt Mesh",
+            "description": "Crisp light-mode research portfolio spotlighting Privacy-Guard AI Financial RAG Assistant (99.4% PII masking), 468-pt Face Mesh Tracking, <45ms Geo Query Latency, and an Interactive Data Lab.",
+            "tags": [
+              "React",
+              "TypeScript",
+              "Tailwind CSS",
+              "Data Lab UI"
+            ],
+            "liveUrl": "https://owaisdashboard.vercel.app"
           }
         ]
       },

@@ -91,7 +91,7 @@ export const AdaptiveServiceImage: React.FC<AdaptiveServiceImageProps> = ({
                 <div className="mt-3.5 space-y-2.5 font-mono text-xs">
                   <div className={`flex items-center gap-2 font-bold ${isDark ? 'text-[#BAE6FD]' : 'text-[#1E40AF]'}`}>
                     <Code2 className="w-4 h-4 text-[#38BDF8]" />
-                    <span>&lt;SaadM.Build /&gt;</span>
+                    <span>&lt;ClickNCreate.Build /&gt;</span>
                   </div>
                   <div className="w-3/4 h-2.5 rounded bg-black/10 dark:bg-white/20" />
                   <div className="flex gap-2">

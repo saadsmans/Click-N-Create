@@ -64,7 +64,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onStartProject, onExploreSer
             isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
           }`}
         >
-          Tell me what you're building and let's start the conversation. Direct collaboration, custom engineering, and refined modern aesthetics.
+          Tell me what you're building and let's start the conversation. Direct 1-on-1 engineering with Saad M, modern UI architecture, and measurable business outcomes.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -92,7 +92,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onStartProject, onExploreSer
         </motion.div>
 
         <div className={`mt-12 text-xs font-mono ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-          Direct communication with Saad M · Independent freelance delivery
+          Click N Create · Saad M · Independent Freelance Web Developer &amp; Designer
         </div>
       </div>
     </section>

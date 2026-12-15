@@ -71,15 +71,15 @@ export const FAQPage: React.FC<FAQPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Frequently Asked Questions (FAQ) | Click N Create — Saad M"
-        description="Get instant answers to 33 frequently asked questions about pricing (£35/hr), turnarounds, contracts, intellectual property rights, maintenance, and working directly with Saad M."
+        title="Frequently Asked Questions (FAQ) | Saad M — Click N Create"
+        description="Get instant answers to 33 frequently asked questions about hiring Saad M at Click N Create — pricing (£35/hr), timelines, contracts, intellectual property ownership, and ongoing support."
         canonicalPath="/faq"
         keywords={[
-          'freelance web development FAQ',
-          'website developer pricing questions',
-          'freelance developer contract terms',
+          'freelance web developer FAQ',
+          'website development pricing questions',
+          'Saad M Click N Create terms',
           'Click N Create questions',
-          'hire Saad M FAQ'
+          'UK freelance web design FAQ'
         ]}
         schemaJson={{
           '@context': 'https://schema.org',
@@ -108,7 +108,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ onNavigate }) => {
           <p className={`mt-4 text-base sm:text-lg leading-relaxed ${
             isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
           }`}>
-            {cms.heroSubtitle || 'Straightforward, honest details about working with Saad M at Click N Create. No hidden fees, no agency runarounds.'}
+            {cms.heroSubtitle || 'Straightforward, honest details about working directly with Saad M at Click N Create. Clear pricing, structured milestones, and zero hidden fees.'}
           </p>
         </div>
 
@@ -188,12 +188,12 @@ export const FAQPage: React.FC<FAQPageProps> = ({ onNavigate }) => {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono">
               {[
+                { label: 'My Works (Live Previews)', path: '/my-works' },
+                { label: 'Full Portfolio & CV', path: '/portfolio' },
                 { label: 'Instant Cost Calculator', path: '/estimator' },
                 { label: 'Transparent Pricing (£35/hr)', path: '/pricing' },
-                { label: 'My Works (Live Previews)', path: '/my-works' },
-                { label: '5-Stage Build Process', path: '/process' },
-                { label: 'Speed & Security Standards', path: '/standards' },
-                { label: 'Full Portfolio & CV', path: '/portfolio' },
+                { label: 'Explore All 6 Services', path: '/services' },
+                { label: 'About Saad M', path: '/about' },
               ].map((link) => (
                 <button
                   key={link.path}
@@ -239,7 +239,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ onNavigate }) => {
             Have a question not listed here?
           </h3>
           <p className={`text-sm max-w-md mx-auto ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-            I am happy to discuss your specific project requirements directly. Send me a message and I will reply personally.
+            I’m happy to answer any specific questions about your project directly. Send me a message and I’ll respond within 24 hours.
           </p>
           <div className="pt-2">
             <MagneticButton

@@ -17,8 +17,8 @@ export interface ContactFormData {
 }
 
 /**
- * Dispatches the enquiry directly to saadm.clickncreate@gmail.com
- * Uses formsubmit.co API with JSON payload and automatic fallback to mailto.
+ * Dispatches the enquiry directly to the Click N Create project team.
+ * Stores in backend Express API and dispatches via FormSubmit with mailto fallback.
  */
 export async function submitContactForm(data: ContactFormData): Promise<{ success: boolean; message: string }> {
   if (!data.name || !data.email || !data.projectDetails) {
@@ -36,9 +36,9 @@ export async function submitContactForm(data: ContactFormData): Promise<{ succes
     console.warn('Backend storage note:', backendErr);
   }
 
-  // 2. Dispatch directly to personal inbox via FormSubmit API
+  // 2. Dispatch directly to company desk via FormSubmit API
   try {
-    const response = await fetch('https://formsubmit.co/ajax/saadm.clickncreate@gmail.com', {
+    const response = await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.email}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -64,7 +64,7 @@ export async function submitContactForm(data: ContactFormData): Promise<{ succes
     if (response.ok && result.success !== 'false' && result.success !== false) {
       return {
         success: true,
-        message: 'Your project enquiry has been stored and dispatched directly to Saad M at saadm.clickncreate@gmail.com.',
+        message: `Your project enquiry has been stored and dispatched directly to Saad M at ${SITE_CONFIG.email}.`,
       };
     }
   } catch (err) {
@@ -76,11 +76,11 @@ export async function submitContactForm(data: ContactFormData): Promise<{ succes
   const mailtoBody = encodeURIComponent(
     `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || 'N/A'}\nBusiness: ${data.business || 'N/A'}\nService: ${data.service}\nBudget: ${data.budget}\nTimeline: ${data.timeline}\n\nProject Details:\n${data.projectDetails}`
   );
-  window.open(`mailto:saadm.clickncreate@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`, '_blank');
+  window.open(`mailto:${SITE_CONFIG.email}?subject=${mailtoSubject}&body=${mailtoBody}`, '_blank');
 
   return {
     success: true,
-    message: 'Your enquiry has been saved and prepared for saadm.clickncreate@gmail.com.',
+    message: `Your enquiry has been saved and prepared for ${SITE_CONFIG.email}.`,
   };
 }
 
@@ -167,7 +167,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
       await submitContactForm(formData);
       setIsSuccess(true);
     } catch (err: any) {
-      setApiError(err?.message || 'Something went wrong. You can also email saadm.clickncreate@gmail.com directly.');
+      setApiError(err?.message || `Something went wrong. You can also email ${SITE_CONFIG.email} directly.`);
     } finally {
       setIsLoading(false);
     }
@@ -204,11 +204,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
             </div>
 
             <h3 className={`text-2xl sm:text-3xl font-display font-extrabold ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
-              Enquiry Sent to Saad M
+              Message Received by Saad M
             </h3>
 
             <p className={`text-sm sm:text-base max-w-md mx-auto leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-              Thank you, <strong className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>{formData.name}</strong>. Your project enquiry was sent to <strong className={isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}>saadm.clickncreate@gmail.com</strong>. Saad will personally review your specifications and reply within 24 business hours.
+              Thank you, <strong className={isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}>{formData.name}</strong>. Your project enquiry has been routed to <strong className={isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}>{SITE_CONFIG.email}</strong>. Saad will personally review your brief and reply within 24 hours.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
@@ -260,13 +260,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
                 isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'
               }`}>
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Direct Inbound to saadm.clickncreate@gmail.com</span>
+                <span>Direct to Saad M · {SITE_CONFIG.email}</span>
               </div>
               <h3 className={`text-2xl font-bold font-display tracking-tight ${isDark ? 'text-[#F1F5F9]' : 'text-[#0F172A]'}`}>
                 Start Your Project with Saad M
               </h3>
               <p className={`text-xs sm:text-sm mt-1 ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                Fill in the details below. Data is delivered straight to my personal inbox. Rate: £35/hr or custom scope.
+                Share your goals below and I’ll respond directly with an itemized scope &amp; timeline. Rate: £35/hr or fixed milestone packages.
               </p>
             </div>
 
@@ -427,18 +427,18 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
                 {isLoading ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Sending to saadm.clickncreate@gmail.com...</span>
+                    <span>Sending to Saad M...</span>
                   </>
                 ) : (
                   <>
-                    <span>Submit Enquiry to Saad M</span>
+                    <span>Send Message to Saad</span>
                     <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </>
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-4 text-xs font-mono text-zinc-500 pt-1">
-                <span>Direct email: saadm.clickncreate@gmail.com</span>
+              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-zinc-500 pt-1">
+                <span>Direct email: {SITE_CONFIG.email}</span>
                 <span>·</span>
                 <a
                   href={SITE_CONFIG.whatsappUrl}
@@ -447,7 +447,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ preselectedService }) 
                   className="text-emerald-500 hover:underline flex items-center gap-1 font-semibold"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
-                  WhatsApp: +44 7927 548123
+                  WhatsApp: {SITE_CONFIG.phone}
                 </a>
               </div>
             </div>

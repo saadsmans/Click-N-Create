@@ -74,7 +74,7 @@ export const InvoiceEditor: React.FC<InvoiceEditorProps> = ({ initialInvoice, on
 
   // Bank Info
   const [bankName, setBankName] = useState(initialInvoice?.bankName || 'Barclays Bank UK');
-  const [accountName, setAccountName] = useState(initialInvoice?.accountName || 'Saad Mansuri / Click N Create');
+  const [accountName, setAccountName] = useState(initialInvoice?.accountName || 'Saad M - Click N Create');
   const [sortCode, setSortCode] = useState(initialInvoice?.sortCode || '20-00-00');
   const [accountNumber, setAccountNumber] = useState(initialInvoice?.accountNumber || '83920194');
   const [iban, setIban] = useState(initialInvoice?.iban || 'GB29BARC20000083920194');

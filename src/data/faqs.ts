@@ -10,210 +10,209 @@ export const FAQS: FaqItem[] = [
   {
     id: 'hourly-rate-details',
     category: 'Pricing & Rates',
-    question: 'What is your standard rate and what is included?',
-    answer: 'My standard rate is £35 per hour. This includes everything: custom website design, writing clean code, mobile phone testing, Google search setup, and direct consulting. You only pay for actual time spent, with a clear breakdown of every task.'
+    question: 'What is Saad M’s standard hourly rate and what is included?',
+    answer: 'My standard freelance rate is £35 per hour. This covers custom UI/UX design, clean frontend and backend engineering, multi-device QA testing, technical SEO setup, and direct 1-on-1 consulting. You only pay for logged work with a clear itemized breakdown.'
   },
   {
     id: 'custom-project-pricing',
     category: 'Pricing & Rates',
     question: 'How do fixed-price packages work for complete websites?',
-    answer: 'If you know what pages and features you need (for example, a 5-page business site or an online shop), I provide an exact fixed price quote before we begin. This guarantees that your price will never increase unexpectedly.'
+    answer: 'Once we define the required pages and features (such as a multi-page business website, personal portfolio, or full online store), I issue a written fixed-price milestone quote before work begins. Your agreed budget never increases unexpectedly.'
   },
   {
     id: 'payment-milestones-terms',
     category: 'Pricing & Rates',
-    question: 'When and how do I pay?',
-    answer: 'For fixed projects, payment is split into simple milestones: typically a 50% deposit to get started, and the final 50% only when you have reviewed the website, tested it on your phone, and are 100% happy with it before we launch live.'
+    question: 'When and how do milestone payments work?',
+    answer: 'For fixed-scope projects, billing is split cleanly across milestones: typically a 50% deposit to initiate architecture and design, with the remaining 50% due only after you review the staging build and approve it for launch.'
   },
   {
     id: 'accepted-payment-methods',
     category: 'Pricing & Rates',
-    question: 'Which payment methods do you accept?',
-    answer: 'I accept UK bank transfers (BACS / Faster Payments), international bank transfers (IBAN / SWIFT), and online credit/debit card payments via Stripe. An official invoice with receipt is provided for every payment.'
+    question: 'Which payment methods and currencies do you accept?',
+    answer: 'I accept UK bank transfers (BACS / Faster Payments), international bank transfers (IBAN / SWIFT), UPI/Indian bank transfers, and online card payments via Stripe or PayPal in GBP, USD, EUR, or INR. Formal itemized PDF invoices are issued for every transaction.'
   },
   {
     id: 'hidden-costs-check',
     category: 'Pricing & Rates',
-    question: 'Are there any hidden costs or surprise monthly bills?',
-    answer: 'None from Click N Create. You only pay for the work we agree on. Standard small third-party costs (like registering your web domain name for ~£10/year) are registered directly in your name so you retain full ownership.'
+    question: 'Are there any hidden costs or mandatory monthly retainers?',
+    answer: 'No. You only pay for the scope agreed in writing. Standard third-party infrastructure items—such as domain registration (~£10–£15/year) or a Shopify software subscription if chosen—are registered directly under your own account.'
   },
   {
     id: 'small-fixes-and-budget-options',
     category: 'Pricing & Rates',
-    question: 'Do you take on smaller jobs or quick fixes without a full redesign?',
-    answer: 'Yes! Whether you need a broken layout fixed, a new landing page added, speed optimization, or a fresh logo, you can book just a few hours at £35/hr without committing to a large package.'
+    question: 'Do you handle smaller upgrades or fixes without a full rebuild?',
+    answer: 'Yes. Whether you need a broken responsive layout repaired, a campaign landing page added, Core Web Vitals speed optimization, or refreshed brand assets, you can book me on an hourly basis at £35/hr.'
   },
 
   // ===================== SERVICES & SCOPE (6) =====================
   {
     id: 'services-breakdown-summary',
     category: 'Services & Scope',
-    question: 'What services does Click N Create offer in simple terms?',
-    answer: 'I offer six core services: 1) Clean, modern business websites, 2) Online shops to sell products (Shopify & WooCommerce), 3) Logo and graphic design (banners, flyers, business cards), 4) Fast website hosting and daily backups, 5) Google search and marketing setup, and 6) Custom online tools (like instant quote calculators). Everything is available at £35/hr or as a fixed package.'
+    question: 'What core services does Click N Create provide?',
+    answer: 'I work across six core disciplines: 1) Custom business & personal portfolio websites, 2) E-commerce stores (Shopify & WooCommerce), 3) Brand identity & graphic design (logos, banners, print collateral), 4) Managed hosting & maintenance, 5) Technical SEO & digital marketing, and 6) Custom web applications and interactive client portals.'
   },
   {
     id: 'landing-page-vs-multipage',
     category: 'Services & Scope',
-    question: 'Should I choose a one-page site or a multi-page website?',
-    answer: 'A single-page website is great if you want to promote one specific service, run ads, or launch a quick offer with a clear contact form. A multi-page website (4–8 pages) is ideal for businesses that need separate pages for About Us, multiple Services, customer reviews, photo galleries, and contact details.'
+    question: 'Should I choose a single-page site or a multi-page website?',
+    answer: 'A single-page site works well for promoting one flagship offer, launching a personal profile, or converting paid ad clicks. A multi-page website (4–8+ pages) is ideal for businesses needing dedicated service pages, case studies, FAQs, and stronger multi-keyword Google SEO.'
   },
   {
     id: 'existing-site-redesign-upgrade',
     category: 'Services & Scope',
-    question: 'Can you update or redesign my old, slow website?',
-    answer: 'Yes! If you currently have an old or slow website that doesn\'t work well on mobile phones, I can take your existing content and branding, modernize the design, speed it up drastically, and make sure it functions smoothly across all smartphones and laptops.'
+    question: 'Can you modernize or redesign my existing slow website?',
+    answer: 'Yes. I audit your existing content, SEO URLs, and brand assets, then rebuild the platform with modern responsive layouts, sub-second page loads, and clean accessibility across smartphones, tablets, and desktops.'
   },
   {
     id: 'ecommerce-payment-gateway-setup',
     category: 'Services & Scope',
     question: 'How do customers pay on my online store?',
-    answer: 'Customers can pay securely using their debit/credit cards, Apple Pay, Google Pay, or PayPal. All payments deposit directly into your business bank account automatically.'
+    answer: 'I integrate PCI-compliant checkout gateways supporting debit/credit cards, Apple Pay, Google Pay, and PayPal via Stripe or Shopify Payments—depositing revenue directly into your business bank account.'
   },
   {
     id: 'custom-web-apps-features',
     category: 'Services & Scope',
-    question: 'Can you build custom online calculators or tools for my business?',
-    answer: 'Yes! If you want an instant quote calculator on your website so clients can calculate a price, an online booking form, or a private client portal, I can build it specifically for your business workflow.'
+    question: 'Can you engineer custom pricing calculators, booking flows, or client portals?',
+    answer: 'Yes. I build bespoke TypeScript web applications including interactive quote calculators, authenticated customer portals, automated PDF generators, and real-time interactive labs or dashboards.'
   },
   {
-    id: 'portfolios-and-brand-identity',
+    id: 'brand-identity-and-collateral',
     category: 'Services & Scope',
-    question: 'Do you also design logos, social graphics, and personal portfolios?',
-    answer: 'Absolutely. Alongside business websites and online stores, I create clean vector logos, social media banners, and standout personal or engineering portfolios (such as academic dashboards and interactive showcases) tailored to help you get hired or win clients.'
+    question: 'Do you also design logos, brand guidelines, and marketing collateral?',
+    answer: 'Yes. Alongside web development, I produce scalable vector logos, cohesive typography and colour systems, Instagram & LinkedIn social media graphics, packaging concepts, and print-ready brochures or business cards.'
   },
 
   // ===================== PROCESS & DELIVERY (6) =====================
   {
     id: 'live-preview-and-prototypes',
     category: 'Process & Delivery',
-    question: 'How do I know what my website will look like before I commit?',
-    answer: 'You can explore the live client works and interactive previews right on this website. When we begin your project, I also provide design layout previews and a private, interactive testing link so you can test everything on your own phone before the site goes live.'
+    question: 'How will I review the website before it goes live?',
+    answer: 'Every build progresses on a private live staging URL. You can open the link on your own phone and computer at every milestone, test interactive flows, and sign off before DNS switches to production.'
   },
   {
     id: 'project-timeline-expectations',
     category: 'Process & Delivery',
-    question: 'How long does it take to build a website?',
-    answer: 'A single-page website or personal portfolio usually takes 5 to 7 days. A complete 4–8 page business website takes around 2 to 3 weeks. An online store or custom web tool usually takes 3 to 4 weeks.'
+    question: 'How long does it typically take to design and launch a website?',
+    answer: 'A focused campaign landing page, personal portfolio, or brand identity package typically takes 3 to 7 days. A multi-page business website takes 1 to 2 weeks, while e-commerce platforms and custom web applications usually require 2 to 4 weeks.'
   },
   {
     id: 'how-to-kickoff-project',
     category: 'Process & Delivery',
-    question: 'How do we get started?',
-    answer: 'Just send a quick message on WhatsApp (+44 7927 548123) or fill out the contact form. We will have a friendly chat about what you need, agree on a price, and get started right away.'
+    question: 'How do I get started on a new project with Saad M?',
+    answer: 'Reach out via the Contact page, message me directly on WhatsApp (+44 7927 548123), or use the Interactive Estimator to map your scope. We align on your goals, confirm your quote, and begin kickoff immediately.'
   },
   {
     id: 'revisions-and-review-cycles',
     category: 'Process & Delivery',
-    question: 'Can I see the website and make changes before it goes live?',
-    answer: 'Yes, absolutely! I send you a private preview link that you can open on your own phone and computer. You can click around, test everything, and tell me any tweaks or adjustments you want before the site is launched to the public.'
+    question: 'Are design and staging revision rounds included?',
+    answer: 'Yes. Fixed-scope packages include structured revision rounds during both visual design and live staging review so you can refine wording, imagery, and spacing before launch.'
   },
   {
     id: 'what-client-needs-to-provide',
     category: 'Process & Delivery',
-    question: 'What do I need to give you before we begin?',
-    answer: 'Just your company name, any logo you have, photos of your work, and the basic information about your services. If you do not have photos or text ready yet, don\'t worry—I can help write the text and source clean, professional imagery for you.'
+    question: 'What materials do I need to provide before kickoff?',
+    answer: 'Simply share your business or personal overview, logo (if you have one), service or product details, and any reference websites you like. If your copy or imagery is still in draft form, I can help structure the messaging and source clean visuals.'
   },
   {
     id: 'post-launch-warranty',
     category: 'Process & Delivery',
-    question: 'Do you offer support after the website is launched?',
-    answer: 'Yes! Every project comes with 30 days of free post-launch support. If you spot anything that needs adjusting or have a question after going live, I fix it right away at zero extra cost.'
+    question: 'What post-launch support is included once my site goes live?',
+    answer: 'Every new website includes 30 calendar days of complimentary post-launch care covering bug fixes, cross-browser polish, and search indexing verification at zero extra cost.'
   },
 
   // ===================== COMMUNICATION & AVAILABILITY (5) =====================
   {
     id: 'direct-communication-channels',
     category: 'Communication & Availability',
-    question: 'How will we communicate during the project?',
-    answer: 'You talk directly with Saad M via WhatsApp (+44 7927 548123) for quick questions and updates, and email (saadm.clickncreate@gmail.com) for sending files and final reviews. You will never have to wait for an agency call center.'
+    question: 'How will we communicate during the build?',
+    answer: 'You communicate directly 1-on-1 with Saad M via WhatsApp (+44 7927 548123 / +91 9265129400) for fast updates, email (saadm.clickncreate@gmail.com) for asset transfers and formal quotes, or LinkedIn and Instagram (@saads.125).'
   },
   {
-    id: 'freelancer-vs-agency-difference',
+    id: 'freelancer-vs-bloated-agency',
     category: 'Communication & Availability',
-    question: 'Why choose Click N Create instead of an expensive agency?',
-    answer: 'Agencies charge thousands extra just to pay for overhead, office rent, and account managers. With Click N Create, you get the dedicated attention of the developer personally building your website from scratch with modern technologies, transparent milestone progress, and a fair £35/hr rate.'
+    question: 'Why hire Saad M instead of a traditional large agency?',
+    answer: 'Traditional agencies add heavy markups to cover multi-tier account managers and large office overhead. Working directly with me through Click N Create gives you dedicated full-stack engineering and design craft at a transparent £35/hr rate with zero middlemen.'
   },
   {
     id: 'timezone-and-response-time',
     category: 'Communication & Availability',
-    question: 'How quickly do you reply to messages?',
-    answer: 'I reply promptly on WhatsApp and email throughout the day, typically within a couple of hours, and keep you updated with clear progress previews at every milestone.'
+    question: 'How quickly do you respond to messages and support requests?',
+    answer: 'Based in India and serving UK & worldwide clients remotely, I maintain wide overlap with UK, European, and global time zones—typically replying within 2 to 4 hours on WhatsApp and same-day via email.'
   },
   {
     id: 'current-availability-slots',
     category: 'Communication & Availability',
-    question: 'Are you currently available to take on new projects?',
-    answer: 'Yes! I am currently accepting new website projects, portfolios, redesigns, and online store builds. Reach out on WhatsApp or the Contact page to lock in your start date.'
+    question: 'Are you currently available for new freelance projects?',
+    answer: 'Yes. I am currently accepting new websites, personal portfolios, e-commerce builds, brand identity systems, and custom web applications. Message me directly to reserve your kickoff slot.'
   },
   {
     id: 'international-remote-clients',
     category: 'Communication & Availability',
-    question: 'Do you work with clients outside the United Kingdom?',
-    answer: 'Yes! I work remotely with clients across the UK, Europe, the Middle East, India, North America, and worldwide. Everything from planning and design reviews to final launch is handled smoothly online.'
+    question: 'Do you work with clients outside India and the United Kingdom?',
+    answer: 'Yes. I collaborate remotely with clients across the UK, India, Europe, the Middle East, and North America using clear milestone schedules, live staging links, and multi-currency invoicing.'
   },
 
   // ===================== TECHNICAL & TECHNOLOGY (6) =====================
   {
     id: 'tech-stack-advantages',
     category: 'Technical & Technology',
-    question: 'Why do you build clean custom websites instead of slow templates?',
-    answer: 'Heavy template builders are stuffed with messy code that makes websites slow and clunky on phones. By building clean, custom code (or lean WordPress/Shopify themes), your website opens in under 1 second, looks crisp on iPhones and Androids, and never breaks when updates happen.'
+    question: 'Why do you engineer custom websites instead of relying on heavy templates?',
+    answer: 'Bloated multipurpose templates load unnecessary scripts that slow down mobile browsing and hurt conversion rates. By engineering clean React/TypeScript builds or lean WordPress and Shopify themes, your site loads in under a second and scales cleanly.'
   },
   {
     id: 'dark-light-mode-architecture',
     category: 'Technical & Technology',
-    question: 'Can visitors read my website in dark mode and light mode?',
-    answer: 'Yes! If you would like dual-theme support, I can include a clean toggle button that lets visitors switch seamlessly between a comfortable dark mode and a crisp light mode.'
+    question: 'Can my website support both Dark Mode and Light Mode?',
+    answer: 'Yes. I engineer dual-palette theme systems with WCAG AA contrast verification so visitors can switch effortlessly between light and dark appearances without visual glitches.'
   },
   {
     id: 'mobile-responsiveness-standards',
     category: 'Technical & Technology',
-    question: 'Will my website work properly on all mobile phones?',
-    answer: 'Yes, 100%. Over 70% of people view websites on their phones today. Every button, menu, picture, and text block is tested on real iPhones, Android phones, tablets, and laptops so it is always easy to read and tap.'
+    question: 'Will my website perform seamlessly across all smartphones and tablets?',
+    answer: 'Yes. Every layout, navigation menu, form, and checkout drawer is tested across compact and large iOS/Android viewports, tablets, and desktop screens to guarantee clean readability and tap targets.'
   },
   {
     id: 'performance-speed-seo',
     category: 'Technical & Technology',
-    question: 'Will my website load fast and show up on Google?',
-    answer: 'Yes! Every website is built to load in under 1 to 2 seconds, and includes technical Google search settings (meta titles, descriptions, OpenGraph preview cards, sitemaps, and structured schema) so search engines can easily index and rank your site.'
+    question: 'Will my website load fast and be structured properly for Google Search?',
+    answer: 'Yes. Every project is optimized for sub-second First Contentful Paint and ships with semantic HTML headings, dynamic meta titles, OpenGraph cards, XML sitemaps, and Schema.org JSON-LD structured data.'
   },
   {
     id: 'domain-hosting-ssl-email',
     category: 'Technical & Technology',
-    question: 'Do you help set up my domain name, hosting, SSL security, and business email?',
-    answer: 'Yes! I handle connecting your custom domain (like yourbusiness.co.uk or .com), configuring fast cloud hosting (such as Vercel or managed WordPress), activating free HTTPS/SSL security padlocks, and pointing your professional email address.'
+    question: 'Do you handle domain DNS, cloud hosting, SSL certificates, and email routing?',
+    answer: 'Yes. I manage zero-downtime DNS configuration, fast cloud/edge hosting deployment, automated HTTPS/SSL certificates, and preserve or configure your professional email records (MX/SPF/DKIM).'
   },
   {
     id: 'self-editing-content-handover',
     category: 'Technical & Technology',
-    question: 'Can I edit text, prices, and photos myself after launch?',
-    answer: 'Yes! For WordPress and Shopify sites—and custom sites with editable sections—you get a simple dashboard plus a short walkthrough guide showing how to update wording, swap photos, or adjust prices anytime with zero coding.'
+    question: 'Can I edit text, prices, and imagery myself after launch?',
+    answer: 'Yes. Whether built on WordPress, Shopify, or a custom CMS-backed React platform, I deliver intuitive editing controls along with a personalized handover video walkthrough.'
   },
 
   // ===================== OWNERSHIP & LEGAL (4) =====================
   {
     id: 'intellectual-property-ownership',
     category: 'Ownership & Legal',
-    question: 'Who owns the website and domain once it is finished?',
-    answer: 'You own 100% of everything. Your website source code, files, images, graphics, and domain name belong completely to you. There are no monthly lock-in contracts or penalty fees.'
+    question: 'Who owns the source code, brand assets, and domain upon completion?',
+    answer: 'You retain 100% ownership of all deliverables—including source code repositories, vector design files, content, and domain registrations—upon final milestone settlement.'
   },
   {
     id: 'contracts-and-ndas',
     category: 'Ownership & Legal',
-    question: 'Do you provide a written agreement or sign an NDA if needed?',
-    answer: 'Yes. Before we start, we agree on a clear written scope detailing everything included, the exact price, and the completion deadline. If your project involves confidential business ideas, I am happy to sign a Non-Disclosure Agreement (NDA).'
+    question: 'Do you provide written project agreements and sign NDAs?',
+    answer: 'Yes. Every engagement starts with a clear written scope detailing deliverables, milestone pricing, and timelines. I routinely sign mutual Non-Disclosure Agreements (NDAs) for confidential commercial projects.'
   },
   {
     id: 'ongoing-maintenance-retainers',
     category: 'Ownership & Legal',
-    question: 'Can you help update and maintain the website in the future?',
-    answer: 'Yes! You can message me on WhatsApp anytime you need a text change, new section, or fresh photos at my simple £35/hr rate, or opt into an affordable monthly care plan where I handle updates, monitoring, and backups for you.'
+    question: 'Can you provide ongoing maintenance and feature growth after launch?',
+    answer: 'Yes. You can request ad-hoc enhancements anytime at £35/hr with no retainer, or opt into a monthly Care Plan covering scheduled backups, security updates, uptime monitoring, and priority support.'
   },
   {
     id: 'gdpr-privacy-security-backups',
     category: 'Ownership & Legal',
-    question: 'Are your websites secure and GDPR / UK privacy compliant?',
-    answer: 'Yes. Every website is deployed over encrypted HTTPS, hardened against common form spam and vulnerabilities, and can include clean GDPR / UK DPA cookie consent banners, privacy policy pages, and automated backups.'
+    question: 'Are your websites built with security and UK GDPR / privacy compliance in mind?',
+    answer: 'Yes. All deployments run over TLS 1.3 HTTPS with sanitized form inputs, clean cookie consent banners, privacy and terms documentation, and automated encrypted cloud backups.'
   }
 ];
-

@@ -40,16 +40,16 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
   return (
     <div className="pt-28 pb-20 md:pt-36 relative overflow-x-clip w-full max-w-full">
       <SEOHead
-        title="Web Development Pricing & Hourly Rates UK (£35/hr) | Click N Create"
-        description="Transparent freelance web development pricing by Saad M (£35/hr). Calculate project investment, view starter packages, and get fixed milestone quotations with zero hidden fees."
+        title="Web Development Pricing & Hourly Rates UK (£35/hr) | Saad M · Click N Create"
+        description="Transparent freelance web development pricing from Saad M at Click N Create (£35/hr). Calculate project investment, explore fixed milestone packages, and get clear upfront quotes with zero hidden fees."
         canonicalPath="/pricing"
         keywords={[
           'freelance web developer rates UK',
           'website development cost UK',
-          'hire freelance developer hourly rate £35',
+          'web developer hourly rate £35',
           'custom website quote UK',
           'affordable website pricing UK',
-          'Click N Create pricing',
+          'Saad M Click N Create pricing',
           'fixed price web design quote'
         ]}
         schemaJson={{
@@ -104,7 +104,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
               <span className={`text-xs font-mono tracking-widest uppercase font-semibold ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`}>
-                Direct Freelancer Rate
+                Standard Engineering Rate
               </span>
               <h2 className="text-3xl sm:text-5xl font-black font-display tracking-tight">
                 £35 <span className={`text-lg sm:text-2xl font-normal ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>/ hour</span>
@@ -119,10 +119,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
                 type="button"
                 onClick={() => onNavigate('/contact')}
                 className={`py-3.5 px-6 rounded-xl font-display font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  isDark ? 'bg-[#38BDF8] text-[#060913] hover:bg-[#7DD3FC]' : 'bg-[#1D4ED8] text-white hover:bg-[#1D4ED8]'
+                  isDark ? 'bg-[#38BDF8] text-[#060913] hover:bg-[#7DD3FC]' : 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF]'
                 }`}
               >
-                <span>Hire Saad at £35/hr</span>
+                <span>Hire Saad M at £35/hr</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
@@ -144,7 +144,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
           <SectionHeading
             category="Interactive Calculator"
             title="ESTIMATE YOUR PROJECT INVESTMENT"
-            subtitle="Use this interactive estimator based on my £35/hr rate to get an immediate realistic cost range for your build."
+            subtitle="Use this interactive estimator based on my £35/hr engineering rate to get an immediate realistic cost range for your build."
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-6">
@@ -303,7 +303,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
                     isDark ? 'bg-[#F1F5F9] text-[#060913] hover:bg-[#38BDF8]' : 'bg-[#0F172A] text-white hover:bg-[#2a2b30]'
                   }`}
                 >
-                  <span>Lock in Estimate with Saad</span>
+                  <span>Lock in Estimate with Saad M</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
 
@@ -320,7 +320,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
           <SectionHeading
             category="Clear Package Options"
             title="SIMPLE, PREDICTABLE PACKAGES"
-            subtitle="For complete websites with clear requirements, I offer fixed-price packages so you know the exact cost upfront."
+            subtitle="For complete websites with clear requirements, I offer fixed-price packages so you know the exact investment upfront."
             align="center"
           />
 
@@ -380,7 +380,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Customer FAQ dropdowns & photo galleries</span></div>
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Customer inquiries sent straight to your email</span></div>
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Domain connection, security lock & fast cloud hosting</span></div>
-                  <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Personal video guide on how to change text yourself</span></div>
+                  <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Custom recorded video guide for easy team editing</span></div>
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Typical delivery: 1 – 2 weeks</span></div>
                 </div>
               </div>
@@ -412,7 +412,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Slide-out shopping cart & card payments (Apple Pay, PayPal)</span></div>
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Interactive price calculator or client booking portal</span></div>
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Customer accounts & order tracking</span></div>
-                  <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Direct priority WhatsApp support with Saad</span></div>
+                  <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Direct priority WhatsApp support with Saad M</span></div>
                   <div className="flex items-center gap-2"><CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'}`} /><span>Typical delivery: 2 – 3 weeks</span></div>
                 </div>
               </div>
@@ -574,14 +574,14 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
             <div className={`p-6 rounded-2xl border ${isDark ? 'border-white/10 bg-[#0C1222]/85' : 'border-black/10 bg-white'}`}>
               <h4 className="text-base font-bold font-display mb-2">How does the £35/hr rate work in practice?</h4>
               <p className={`text-sm leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                For hourly tasks (such as website tweaks, new component additions, performance tuning, or consultations), I track time transparently in 15-minute increments. You receive itemized activity reports showing exactly what was built.
+                For hourly tasks (such as website enhancements, new component additions, performance tuning, or consultations), I track time transparently in 15-minute increments. You receive itemized activity reports showing exactly what was built.
               </p>
             </div>
 
             <div className={`p-6 rounded-2xl border ${isDark ? 'border-white/10 bg-[#0C1222]/85' : 'border-black/10 bg-white'}`}>
-              <h4 className="text-base font-bold font-display mb-2">When do I pay? What is your deposit structure?</h4>
+              <h4 className="text-base font-bold font-display mb-2">When do we pay? What is your deposit structure?</h4>
               <p className={`text-sm leading-relaxed ${isDark ? 'text-[#94A3B8]' : 'text-[#475569]'}`}>
-                For fixed projects, I request a 50% deposit upon contract agreement and discovery sign-off. The remaining 50% is due only upon final QA approval before live domain deployment. For hourly retainers, invoices are sent bi-weekly or monthly.
+                For fixed projects, I request a 50% deposit upon agreement and discovery sign-off. The remaining 50% is due only upon final QA approval before live domain deployment. For hourly retainers, itemized invoices are sent bi-weekly or monthly.
               </p>
             </div>
 
